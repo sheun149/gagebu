@@ -2,7 +2,7 @@
 
 부부가 함께 쓰는 가계부 PWA입니다. 수현님의 가계부 1안 v2 디자인을 실제 앱으로 옮긴 뒤, 직접 써 보고 주신 피드백으로 v3까지 다듬었습니다.
 
-- **앱 주소**: https://sheun149.github.io/gagebu/?v=3
+- **앱 주소**: https://sheun149.github.io/gagebu/?v=4
 - **홈 화면에 추가**: iPhone Safari에서 열고 `공유 → 홈 화면에 추가` (오프라인에서도 열립니다)
 - **아이콘**: 1안 파스텔 돼지저금통 (icon-512 / icon-192 / apple-touch-icon 180 / favicon 32). iOS는 홈 화면 아이콘을 새로 바꾸려면 앱을 지우고 다시 추가해야 합니다.
 
