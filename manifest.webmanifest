@@ -4,7 +4,7 @@
   "description": "부부가 함께 쓰는 우리집 가계부 — 달력, 자동 분류, 고정·변동·필수·선택 분석",
   "lang": "ko",
   "dir": "ltr",
-  "start_url": "./?v=12",
+  "start_url": "./?v=13",
   "scope": "./",
   "id": "./",
   "display": "standalone",

@@ -190,7 +190,8 @@
   .daybar .all{margin-left:auto;font-size:10px;color:var(--blue);font-weight:700;display:flex;align-items:center;gap:2px}
 
   /* ── 내역 리스트 ── */
-  main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 12px 66px;scrollbar-width:none}
+  /* v3.10: 목록 마지막 행·빈 상태 CTA가 FAB(아래 78px + 42px)에 가리지 않도록 */
+  main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 12px calc(124px + env(safe-area-inset-bottom, 0px));scrollbar-width:none}
   main::-webkit-scrollbar{display:none}
   .rec,.an{display:none}
   .rec.on,.an.on{display:block}
@@ -493,7 +494,6 @@
   }
   .tab{height:auto;min-height:38px}
   .fab{bottom:calc(78px + env(safe-area-inset-bottom, 0px))}
-  .toast{bottom:calc(136px + env(safe-area-inset-bottom, 0px))}
   .sync{cursor:pointer;white-space:nowrap;min-width:0;flex:none}
   .sync #syncPillText{overflow:hidden;text-overflow:ellipsis;max-width:92px}
   @media (max-width:365px){
@@ -514,8 +514,10 @@
   /* 빈 상태 · 안내 카드 */
   .hintcard{background:#fff;border-radius:14px;padding:16px 14px;text-align:center;margin:2px 0 6px;box-shadow:0 1px 2px rgba(23,31,40,.04)}
   .hintcard .em{font-size:22px;line-height:1.2;margin-bottom:6px}
-  .hintcard b{display:block;font-size:13px;margin-bottom:4px;letter-spacing:-.03em}
+  /* v3.10: 제목 <b>만 블록 — 문단 속 <b>가계부 등록</b>은 한 줄로 이어지게 */
+  .hintcard>b{display:block;font-size:13px;margin-bottom:4px;letter-spacing:-.03em}
   .hintcard p{margin:0 0 10px;font-size:11px;color:var(--ink3);line-height:1.55;font-weight:500}
+  .hintcard p b{display:inline;font-size:inherit;letter-spacing:inherit;margin:0;color:var(--ink2);font-weight:700}
   .hintcard .acts{display:flex;gap:6px;justify-content:center}
   .btn{height:34px;padding:0 13px;border-radius:10px;background:#F2F5F9;color:var(--ink2);font-size:11.5px;font-weight:700;white-space:nowrap}
   .btn.primary{background:var(--blue);color:#fff}
@@ -597,7 +599,7 @@
 
   /* ── 토스트 ── */
   .toast{
-    position:absolute;left:50%;bottom:calc(112px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+    position:absolute;left:50%;bottom:calc(136px + env(safe-area-inset-bottom, 0px));transform:translate(-50%,14px);
     background:rgba(25,31,40,.94);color:#fff;font-size:11.5px;font-weight:600;padding:9px 14px;border-radius:20px;
     opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:40;max-width:86vw;
     display:flex;align-items:center;gap:9px;line-height:1.4;
@@ -1262,7 +1264,7 @@ const SEED_RAW = [
   const V2_SYNC_KEY = 'woorijip-gagebu-v2-sync';
   const OLD_KEY = 'woorijip-gagebu-v1';
   const OLD_SYNC_KEY = 'woorijip-gagebu-sync';
-  const APP_VERSION = 'v3.9';
+  const APP_VERSION = 'v3.10';
 
   /* 기본 연결값 없음 — 설정에 직접 넣거나 공유 링크로 받아야만 연결됩니다. */
   const DEFAULT_SYNC = { url: '', key: '', room: '' };
@@ -1575,11 +1577,44 @@ const SEED_RAW = [
   const FIXED_RE = /관리비|통신|보험|원비|구독|용돈|대출|정기|자동이체|월세|세금|핸드폰|인터넷/;
   const ESS_RE = /장보기|관리비|통신|병원|주유|원비|보험|용돈|대출|생활용품|기관|약국|기저귀|물티슈|분유|교통|가스/;
 
+  /* v3.10: 빠른 입력 금액 읽기 — `4,500원` 표기를 먼저, 없으면 마지막 숫자.
+     이름에서는 인식한 금액 숫자만 빼고 수량·시간(2잔, 3시, 1+1)은 남깁니다. */
+  function parseAmount(raw) {
+    const s = String(raw || '');
+    const won = s.match(/(\d[\d,]*)\s*원/);
+    if (won) {
+      return { amount: Number(won[1].replace(/,/g, '')), start: won.index, end: won.index + won[0].length, needConfirm: false };
+    }
+    const nums = [];
+    const re = /\d[\d,]*/g;
+    let m;
+    while ((m = re.exec(s))) nums.push({ v: Number(m[0].replace(/,/g, '')), start: m.index, end: m.index + m[0].length });
+    if (!nums.length) return { amount: 0, start: -1, end: -1, needConfirm: false };
+    if (nums.length === 1) {
+      const one = nums[0];
+      const ok = one.v >= 100;
+      return { amount: ok ? one.v : 0, start: ok ? one.start : -1, end: ok ? one.end : -1, needConfirm: !ok };
+    }
+    const last = nums[nums.length - 1], prev = nums[nums.length - 2];
+    /* 마지막 숫자가 100 이상이고 앞 숫자(수량·시간)보다 크면 그게 금액 */
+    if (last.v >= 100 && last.v >= prev.v) {
+      return { amount: last.v, start: last.start, end: last.end, needConfirm: false };
+    }
+    /* 애매함 — 가장 큰 숫자를 후보로 두고 저장 전 정식 입력에서 확인 */
+    const big = nums.reduce((a, b) => (b.v > a.v ? b : a));
+    const ok = big.v >= 100;
+    return { amount: ok ? big.v : 0, start: ok ? big.start : -1, end: ok ? big.end : -1, needConfirm: true };
+  }
+
   function classify(text) {
     const raw = String(text || '');
-    const t = raw.replace(/[\d,]+\s*원?/g, ' ').trim();
+    const ap = parseAmount(raw);
+    const nm = ap.amount && ap.start >= 0 ? raw.slice(0, ap.start) + ' ' + raw.slice(ap.end) : raw;
+    /* 이름은 금액만 뺀 원문 — 수량·시간은 남겨 이력 매칭과 저장 이름에 그대로 */
+    const name = nm.replace(/\s+/g, ' ').trim() || raw.trim();
+    const t = name.replace(/[\d,]+\s*원?/g, ' ').trim();
     /* 1순위: 예전에 직접 고르고 저장했던 내역 */
-    const h = histMatch(t);
+    const h = histMatch(name);
     let out, fx, es;
     if (h) {
       const income = h.kind === '수입' || !!h.income;
@@ -1594,9 +1629,9 @@ const SEED_RAW = [
     }
     out.fx = fx;
     out.es = es;
-    const am = raw.match(/([\d,]+)\s*원?/);
-    out.amount = am ? Number(am[1].replace(/,/g, '')) : 0;
-    out.name = raw.replace(/[\d,]+\s*원?/g, ' ').replace(/\s+/g, ' ').trim() || raw.trim();
+    out.amount = ap.amount;
+    out.needConfirm = ap.needConfirm;
+    out.name = name;
     return out;
   }
 
@@ -1795,7 +1830,7 @@ const SEED_RAW = [
     if (state.vess !== 'all') p.push(b.t);
     return p.length ? p.join('+') : '전체';
   }
-  const volFiltered = mo => expOf(mo || state.mo).filter(passFilter);
+  const volFiltered = mo => expOf(mo || state.mo).filter(passFilter).filter(e => inCut(e, mo || state.mo));
   /* 소분류가 비어 있는 옛 항목은 '기타'로 묶어 계층에서 빠지지 않게 */
   const subKey = e => e.s || '기타';
   /* 지난달 같은 기간(이번 달이면 1~오늘)을 같은 조건으로 합산 */
@@ -1980,6 +2015,8 @@ const SEED_RAW = [
   const cutDay = mo => isCurMo(mo) ? TODAY_DAY : 31;
   const inCut = (e, mo) => Number(e.d.slice(8, 10)) <= cutDay(mo);
   const catVal = (mo, k) => sum(expOf(mo).filter(e => e.m === k && inCut(e, mo)).map(e => e.a));
+  /* v3.10: 이번 달과 비교할 때는 지난달도 1~오늘일까지만 — 위 카드와 표의 증감 기준 통일 */
+  const catValToDay = (mo, k, dd) => sum(expOf(mo).filter(e => e.m === k && Number(e.d.slice(8, 10)) <= dd).map(e => e.a));
   const incCatVal = (mo, k) => sum(incOf(mo).filter(e => (e.s || '기타수입') === k && inCut(e, mo)).map(e => e.a));
   const totVal = mo => sum(expOf(mo).filter(e => inCut(e, mo)).map(e => e.a));
   const incTotVal = mo => sum(incOf(mo).filter(e => inCut(e, mo)).map(e => e.a));
@@ -2045,7 +2082,7 @@ const SEED_RAW = [
     const rows = data.map(d => {
       const cells = d.vals.map((v, j) => {
         const prevM = months[j] === first ? prevMonthKey(first) : months[j - 1];
-        const prev = catVal(prevM, d.k);
+        const prev = isCurMo(months[j]) ? catValToDay(prevM, d.k, TODAY_DAY) : catVal(prevM, d.k);
         let cls = 'cval', ar = '';
         if (v === 0) cls += ' zero';
         else if (prev === 0) { cls += ' up'; ar = '<span class="ar">▲</span>'; }
@@ -2071,7 +2108,10 @@ const SEED_RAW = [
       + '<span class="cval av">' + shortWon(totAvg) + '</span></div>';
 
     const cur = isCurMo(last) ? Number(last.slice(5)) + '월은 ' + TODAY_DAY + '일까지' : '';
-    const cmp = isCurMo(last) ? ' · 증감은 ' + Number(months[months.length - 2].slice(5)) + '월 1~' + TODAY_DAY + '일과 비교' : '';
+    /* v3.10: '직접'에서 한 달만 고르면 months.length===1 — 앞 달이 없으므로 가드 */
+    const cmp = isCurMo(last) && months.length > 1
+      ? ' · 이번 달 화살표는 ' + Number(months[months.length - 2].slice(5)) + '월 1~' + TODAY_DAY + '일과 비교'
+      : '';
     return '<div class="block">'
       + '<div class="chead"><h3>카테고리별 월 수입·지출</h3></div>'
       + '<div class="crmy"><div class="segr crng">'
@@ -2082,7 +2122,7 @@ const SEED_RAW = [
       + '<div class="ctable">' + head + incRows
       + (incRows ? '<div class="ctsec exp"><span class="cname stick">지출</span></div>' : '')
       + rows + foot + '</div>'
-      + '<div class="note"><i></i>' + Number(first.slice(5)) + '~' + Number(last.slice(5)) + '월 · '
+      + '<div class="note"><i></i>' + (first === last ? Number(first.slice(5)) + '월' : Number(first.slice(5)) + '~' + Number(last.slice(5)) + '월') + ' · '
       + (activeMonths.length ? '평균 · 기록 있는 ' + activeMonths.length + '개월 기준' : '기록이 쌓이면 평균이 나와요')
       + (cur ? ' · ' + cur : '') + cmp + '</div>'
       + '<div class="lg" style="margin-top:3px"><b class="up">▲증가</b><b class="dn">▼감소</b> 전월 대비 · 만원 단위<i></i>칸을 누르면 그 달 항목이 바로 아래에 펼쳐져요</div>'
@@ -2253,6 +2293,7 @@ const SEED_RAW = [
        v3.8: 6개월 표의 달 칸을 누르면 그 달이 펼쳐지므로 달 줄은 두지 않는다. */
     const pills = '';
     const fl = src === 'vol' && filterOn() ? ' · ' + filterLabel() : '';
+    const kw = src === 'inc' ? '수입' : '지출';
     const rows = items.length ? items.map(e => {
       const dd = e.d.slice(8).replace(/^0/, '');
       const itg = (g, on, onT, offT) => '<span class="itg ' + (on ? g : (g === 'fx' ? 'va' : 'op')) + '" data-g="' + g + '" data-id="' + esc(e.id) + '">' + (on ? onT : offT) + '</span>';
@@ -2263,7 +2304,7 @@ const SEED_RAW = [
         + (e.kind === '수입' ? '' : itg('fx', !!e.fx, '고정', '변동') + itg('es', !!e.es, '필수', '선택')) + '</span></span>'
         + '<span class="da">' + num(e.a) + '원</span>'
         + '</button>';
-    }).join('') : '<div class="dempty">' + (fl ? '이 조건에 맞는 ' : '이 달에는 ') + (sub ? esc(sub) : esc(nm)) + ' 지출이 없어요</div>';
+    }).join('') : '<div class="dempty">' + (fl ? '이 조건에 맞는 ' : '이 달에는 ') + (sub ? esc(sub) : esc(nm)) + ' ' + kw + '이 없어요</div>';
     const ti = sub ? esc(nm) + ' · ' + esc(sub) : esc(nm);
     return '<div class="cinh"><b>' + ti + ' · ' + monthLabel(mo) + '</b>'
       + '<span class="m">' + (items.length ? items.length + '건 · ' + won(total) + fl : '내역 없음') + '</span>'
@@ -2313,7 +2354,7 @@ const SEED_RAW = [
         + '<span class="ds">' + esc(e.s) + '<span class="who ' + (e.by === '아내' ? 'w' : 'h') + '">' + e.by + '</span>' + (e.fx ? '<span class="tag fx">고정</span>' : '') + (e.es ? '' : '<span class="tag op">선택</span>') + '</span></span>'
         + '<span class="da">' + num(e.a) + '원</span>'
         + '</button>';
-    }).join('') : '<div class="dempty">이 달에는 ' + esc(k) + ' 지출이 없어요</div>';
+    }).join('') : '<div class="dempty">이 달에는 ' + esc(k) + (INCOME.indexOf(k) >= 0 ? ' 수입' : ' 지출') + '이 없어요</div>';
     $$('#dList .drow').forEach(b => b.onclick = () => {
       const e = entries.find(x => x.id === b.dataset.id);
       if (e) { closeSheets(); openForm(null, e); }
@@ -2369,14 +2410,16 @@ const SEED_RAW = [
       $('#chips').style.display = 'none';
       $('#chips').innerHTML = '';
       hideSugg('#qSugg');
+      st.amount = 0; st.name = '';
       return;
     }
     const r = classify(txt);
     if (!st.typed) {
       st.m = r.m; st.s = r.s; st.fx = r.fx; st.es = r.es; st.income = r.income;
     }
-    st.amount = r.amount || st.amount;
-    st.name = r.name || st.name;
+    /* v3.10: 칸을 비우거나 숫자 없는 내용으로 바뀌면 이전 금액이 남지 않게 매번 다시 읽음 */
+    st.amount = r.amount;
+    st.name = r.name;
     bar.classList.add('on');
     const chip = $('#mchip');
     chip.classList.toggle('income', st.income);
@@ -2396,10 +2439,12 @@ const SEED_RAW = [
   $('#qsave').onclick = () => {
     const txt = q.value.trim();
     if (!txt) { q.focus(); return; }
-    if (!st.amount) { openForm(classify(txt)); return; }
+    const r = classify(txt);
+    /* v3.10: 금액이 없거나 애매하면 조용히 저장하지 않고 정식 입력에서 금액 확인 */
+    if (!r.amount || r.needConfirm) { openForm(r); return; }
     const e = {
-      id: uid(), d: state.mo + '-' + pad(state.day), t: st.name || '지출', m: st.income ? '' : st.m, s: st.s,
-      a: st.amount, kind: st.income ? '수입' : '지출', fx: st.income ? 0 : (st.fx ? 1 : 0), es: st.income ? 0 : (st.es ? 1 : 0),
+      id: uid(), d: state.mo + '-' + pad(state.day), t: r.name || '지출', m: st.income ? '' : st.m, s: st.s,
+      a: r.amount, kind: st.income ? '수입' : '지출', fx: st.income ? 0 : (st.fx ? 1 : 0), es: st.income ? 0 : (st.es ? 1 : 0),
       by: store.settings.me, memo: '', up: Date.now(), del: 0, ex: 0
     };
     const ne = normEntry(e);
@@ -3206,7 +3251,7 @@ const SEED_RAW = [
     try {
       const ok = await useRowsMode();
       if (ok) { toast('항목 단위 동기화로 연결했어요'); syncNow(true); }
-      else { setStatus('ok'); toast('아직 gagebu_entries 테이블이 없어요 · SQL을 먼저 실행해 주세요'); }
+      else { setStatus('setup'); toast('아직 gagebu_entries 테이블이 없어요 · SQL을 먼저 실행해 주세요'); }
     } catch (e) {
       setStatus('auth');
       toast('연결하지 못했어요 · anon 키를 확인해 주세요');
@@ -3554,7 +3599,7 @@ const SEED_RAW = [
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-    navigator.serviceWorker.register('sw.js?v=12').then(reg => {
+    navigator.serviceWorker.register('sw.js?v=13').then(reg => {
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;
         if (!w) return;
