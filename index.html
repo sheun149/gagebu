@@ -827,7 +827,7 @@
           <span class="sl">이 기기 작성자</span>
           <div class="seg2" id="setMe"><button data-v="아내" class="on">아내</button><button data-v="남편">남편</button></div>
         </div>
-        <div class="srow"><span class="sl">방 코드</span><input id="setRoom" placeholder="우리집" autocomplete="off"></div>
+        <div class="srow"><span class="sl">방 코드</span><input id="setRoom" placeholder="방 이름 입력" autocomplete="off"></div>
         <div class="srow"><span class="sl">Supabase URL</span><input id="setUrl" placeholder="https://xxxx.supabase.co" autocomplete="off" inputmode="url"></div>
         <div class="srow"><span class="sl">anon 키</span><input id="setKey" placeholder="eyJhbGci..." autocomplete="off"></div>
         <div class="conn" id="connState"><span class="dot"></span><span class="txt" id="connText">공유 설정을 확인하고 있어요</span></div>
@@ -1174,13 +1174,10 @@ const SEED_RAW = [
   const V2_SYNC_KEY = 'woorijip-gagebu-v2-sync';
   const OLD_KEY = 'woorijip-gagebu-v1';
   const OLD_SYNC_KEY = 'woorijip-gagebu-sync';
-  const APP_VERSION = 'v3.5';
+  const APP_VERSION = 'v3.6';
 
-  const DEFAULT_SYNC = {
-    url: 'https://oagkbgwttywmkyiilxnw.supabase.co',
-    key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9hZ2tiZ3d0dHl3bWt5aWlseG53Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMTM5MTcsImV4cCI6MjExMTU4OTkxN30.74OAsbSCyph46bdusZUBACrJseNLm9NGWYdiBmooydI',
-    room: '우리집'
-  };
+  /* 기본 연결값 없음 — 설정에 직접 넣거나 공유 링크로 받아야만 연결됩니다. */
+  const DEFAULT_SYNC = { url: '', key: '', room: '' };
 
   const store = {
     version: 2,
@@ -2767,7 +2764,7 @@ const SEED_RAW = [
   ].join('\n');
 
   const SYNC = {
-    cfg: { url: DEFAULT_SYNC.url, key: DEFAULT_SYNC.key, room: DEFAULT_SYNC.room, enabled: true },
+    cfg: { url: '', key: '', room: '', enabled: false },
     mode: 'doc', busy: false, pending: false, timer: null, status: 'idle', lastOk: 0, lastErr: '', msg: ''
   };
   function loadSyncCfg() {
@@ -2775,11 +2772,15 @@ const SEED_RAW = [
     try { saved = JSON.parse(localStorage.getItem(V2_SYNC_KEY) || 'null'); } catch (e) { saved = null; }
     try { old = JSON.parse(localStorage.getItem(OLD_SYNC_KEY) || 'null'); } catch (e) { old = null; }
     const base = saved || old || null;
+    const url = (base && base.url) ? String(base.url) : '';
+    const key = (base && base.key) ? String(base.key) : '';
+    const room = (base && base.room) ? String(base.room) : '';
     SYNC.cfg = {
-      url: (base && base.url) || DEFAULT_SYNC.url,
-      key: (base && base.key) || DEFAULT_SYNC.key,
-      room: (base && base.room) || DEFAULT_SYNC.room,
-      enabled: base ? base.enabled !== false : true
+      url: url,
+      key: key,
+      room: room,
+      /* 저장된 설정이 있고 주소·키·방이 모두 있을 때만 연결 */
+      enabled: !!(base && base.enabled !== false && url && key && room)
     };
   }
   function saveSyncCfg() {
@@ -2916,7 +2917,11 @@ const SEED_RAW = [
   async function syncNow(manual) {
     syncSoon.cancel && syncSoon.cancel();
     if (!SYNC.cfg.enabled) { setStatus('off'); if (manual) toast('공유가 꺼져 있어요'); return false; }
-    if (!SYNC.cfg.url || !SYNC.cfg.key) { setStatus('setup'); return false; }
+    if (!SYNC.cfg.url || !SYNC.cfg.key || !SYNC.cfg.room) {
+      setStatus('off');
+      if (manual) toast('방 코드·Supabase URL·anon 키를 모두 입력해 주세요');
+      return false;
+    }
     if (SYNC.busy) { SYNC.pending = true; return false; }
     SYNC.busy = true;
     setStatus('syncing');
@@ -3002,11 +3007,13 @@ const SEED_RAW = [
     toast('이 기기 기록은 ' + store.settings.me + ' 이름으로 남아요');
   });
   function applySyncInputs() {
-    const room = $('#setRoom').value.trim() || DEFAULT_SYNC.room;
-    const url = $('#setUrl').value.trim() || DEFAULT_SYNC.url;
-    const key = $('#setKey').value.trim() || DEFAULT_SYNC.key;
+    const room = $('#setRoom').value.trim();
+    const url = $('#setUrl').value.trim();
+    const key = $('#setKey').value.trim();
     const changed = room !== SYNC.cfg.room || url !== SYNC.cfg.url || key !== SYNC.cfg.key;
     SYNC.cfg.room = room; SYNC.cfg.url = url; SYNC.cfg.key = key;
+    /* 직접 입력해 세 값이 다 채워지면 공유를 켭니다 (기본값은 없음) */
+    if (url && key && room) SYNC.cfg.enabled = true;
     if (changed) SYNC.mode = 'doc';
     saveSyncCfg();
     return changed;
@@ -3307,20 +3314,22 @@ const SEED_RAW = [
       if (!list.length) {
         let oc = null;
         try { oc = JSON.parse(localStorage.getItem(OLD_SYNC_KEY) || 'null'); } catch (e) { oc = null; }
-        const url = (oc && oc.url) || DEFAULT_SYNC.url;
-        const key = (oc && oc.key) || DEFAULT_SYNC.key;
-        const room = (oc && oc.room) || DEFAULT_SYNC.room;
-        const ac = new AbortController();
-        const to = setTimeout(() => ac.abort(), 6000);
-        try {
-          const r = await fetch(url.replace(/\/+$/, '') + '/rest/v1/gagebu_rooms?room_code=eq.' + encodeURIComponent(room) + '&select=state', { headers: { apikey: key, Authorization: 'Bearer ' + key }, signal: ac.signal });
-          clearTimeout(to);
-          if (r.ok) {
-            const rows = await r.json();
-            const stt = rows && rows[0] && rows[0].state;
-            if (stt && Array.isArray(stt.months)) list = oldRowsToEntries(stt);
-          }
-        } catch (e) { clearTimeout(to); }
+        const url = (oc && oc.url) ? String(oc.url) : '';
+        const key = (oc && oc.key) ? String(oc.key) : '';
+        const room = (oc && oc.room) ? String(oc.room) : '';
+        if (url && key && room) {
+          const ac = new AbortController();
+          const to = setTimeout(() => ac.abort(), 6000);
+          try {
+            const r = await fetch(url.replace(/\/+$/, '') + '/rest/v1/gagebu_rooms?room_code=eq.' + encodeURIComponent(room) + '&select=state', { headers: { apikey: key, Authorization: 'Bearer ' + key }, signal: ac.signal });
+            clearTimeout(to);
+            if (r.ok) {
+              const rows = await r.json();
+              const stt = rows && rows[0] && rows[0].state;
+              if (stt && Array.isArray(stt.months)) list = oldRowsToEntries(stt);
+            }
+          } catch (e) { clearTimeout(to); }
+        }
       }
       if (list.length) {
         MIG = { list: list };
@@ -3364,8 +3373,8 @@ const SEED_RAW = [
     if (!m) return false;
     try {
       const o = JSON.parse(unb64url(m[1]));
-      if (!o || !o.u || !o.k) return false;
-      SYNC.cfg = { url: String(o.u), key: String(o.k), room: String(o.r || DEFAULT_SYNC.room), enabled: true };
+      if (!o || !o.u || !o.k || !o.r) return false;
+      SYNC.cfg = { url: String(o.u), key: String(o.k), room: String(o.r), enabled: true };
       SYNC.mode = 'doc';
       saveSyncCfg();
       history.replaceState(null, '', location.pathname + location.search);
@@ -3378,7 +3387,7 @@ const SEED_RAW = [
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-    navigator.serviceWorker.register('sw.js?v=6').then(reg => {
+    navigator.serviceWorker.register('sw.js?v=9').then(reg => {
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;
         if (!w) return;
