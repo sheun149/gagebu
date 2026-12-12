@@ -1,5 +1,5 @@
 /* 우리집 가계부 서비스워커 — 오프라인에서도 앱이 열립니다. */
-const CACHE = 'woorijip-gagebu-v11';
+const CACHE = 'woorijip-gagebu-v12';
 const ASSETS = [
   './',
   './index.html',

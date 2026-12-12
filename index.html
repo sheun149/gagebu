@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>우리집 가계부</title>
 <meta name="theme-color" content="#F4F6F9">
 <meta name="description" content="부부가 함께 쓰는 우리집 가계부 — 달력, 자동 분류, 고정·변동·필수·선택 분석">
@@ -24,7 +24,7 @@
     --r:16px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;height:100%}
+  html,body{margin:0;padding:0;height:100%}
   body{
     font-family:"Noto Sans KR","Apple SD Gothic Neo",-apple-system,sans-serif;
     background:#DDE3EA; color:var(--ink); font-size:13px; letter-spacing:-.01em; -webkit-text-size-adjust:100%;
@@ -461,18 +461,25 @@
   .fsave.off{background:#DDE3EA}
 
   /* ── 실제 앱용 보정 ── */
-  html,body{overscroll-behavior:none}
+  /* v3.9: viewport-fit=cover + 문서 루트 스크롤/에지 블러 차단 — env(safe-area-inset-top)이 실제 값으로 계산됩니다 */
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;overscroll-behavior:none}
   body{background:#DDE3EA}
   @media (max-width:520px){ body{background:var(--bg)} }
-  html{background:var(--bg)}
+  html{background:#F4F6F9}
   .app{width:100%;max-width:430px;height:100vh;height:100dvh}
-  /* v3.3: viewport-fit=cover를 빼서 iOS가 상태바 영역을 따로 잡아 줍니다. 상단 바는 그 아래에서 여유 있게 시작합니다. */
-  /* v3.8: 상태바·스크롤 에지 흐림 구간 아래로 내려오도록 상단 여백을 넉넉히 (배경은 완전 불투명) */
+  /* v3.9: 아이폰 노치·상태바·스크롤 에지 블러 구간을 확실히 비켜서 시작합니다.
+     (safe-area 47~59px + 14px = 61~73px, 일반 브라우저에서도 최소 26px) */
   .topbar{
     height:auto;min-height:58px;
-    padding:calc(14px + env(safe-area-inset-top, 0px)) 12px 10px 6px;
+    padding-top:max(calc(env(safe-area-inset-top, 0px) + 14px), 26px);
+    padding-right:12px;
+    padding-bottom:10px;
+    padding-left:6px;
     background:#F4F6F9;box-shadow:0 1px 0 rgba(23,31,40,.045);
   }
+  /* v3.9: 상단 바 경계선과 첫 카드가 붙지 않도록 여백 — 기록·분석 두 탭 모두 10px */
+  .summary{margin-top:10px}
+  .an.on{padding-top:10px}
   /* v3.8: 탭바를 맨 아래에 붙이지 않고 아래 여백을 넉넉히 — '기록 · 분석'이 홈 인디케이터 위로 올라옵니다 */
   .tabbar{
     height:auto;min-height:68px;
@@ -621,31 +628,7 @@
   .qsugg .schip{background:#fff;box-shadow:inset 0 0 0 1px #DBE8FB}
   .qsugg .schip:active{background:var(--blue-soft)}
 
-  /* ══════════ v3: 분석 — 월별 수입·지출 ══════════ */
-  .tstats{display:flex;gap:6px;margin-bottom:9px}
-  .tstat{flex:1;min-width:0;background:#F7F9FC;border-radius:10px;padding:6px 9px 7px}
-  .tstat .lb{display:block;font-size:9.5px;font-weight:700;color:var(--ink3);margin-bottom:2px}
-  .tstat .vl{font-size:13.5px;font-weight:800;letter-spacing:-.045em;white-space:nowrap;display:block}
-  .tstat .vl small{font-size:9px;font-weight:600;color:var(--ink3);margin-left:1px}
-  .tstat.inc .vl{color:var(--blue)}
-  .tstat.exp .vl{color:var(--ink)}
-  .tchart{display:flex;align-items:flex-end;gap:3px;height:70px;padding:0 1px;border-bottom:1px solid #EEF1F5}
-  .tcol{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end}
-  .tcol .tbars{display:flex;align-items:flex-end;justify-content:center;gap:3px;width:100%;height:100%}
-  .tcol .tbars i{width:9px;border-radius:3px 3px 1px 1px;display:block;min-height:2px;background:#CFE0FA}
-  .tcol .tbars i.i{background:#7FB2F8}
-  .tcol .tbars i.e{background:#B9C3D1}
-  .tcol.on .tbars i.i{background:var(--blue)}
-  .tcol.on .tbars i.e{background:#7E8B9C}
-  .tmos{display:flex;gap:3px;padding-top:4px}
-  .tmos span{flex:1;min-width:0;text-align:center;font-size:9px;font-weight:600;color:#AEB7C2;letter-spacing:-.04em}
-  .tmos span.on{color:var(--ink);font-weight:800}
-  .tlegend{display:flex;align-items:center;gap:9px;margin-top:5px}
-  .tlegend .k{display:flex;align-items:center;gap:3px;font-size:9px;font-weight:600;color:var(--ink3)}
-  .tlegend .k em{width:6px;height:6px;border-radius:2px;display:block}
-  .tlegend .k em.i{background:var(--blue)}
-  .tlegend .k em.e{background:#7E8B9C}
-  .tlegend .avg{margin-left:auto;font-size:8.8px;font-weight:600;color:#AEB7C2;white-space:nowrap}
+  /* ══════════ v3.9: 월별 수입·지출 막대 카드는 없애고 카테고리별 표만 남깁니다 ══════════ */
 
   /* ══════════ v3.2: 카테고리별 지출 모음 + 조합 필터 ══════════ */
   .vb2{display:flex;align-items:center;gap:4px;margin-left:auto;flex:none}
@@ -726,8 +709,7 @@
   .cinline .dchip.on{background:var(--ink);color:#fff;border-color:transparent}
   .cinline .dchip.on b{color:#fff}
 
-  /* ══════════ v3.2: 월별 수입·지출 기간 선택 ══════════ */
-  .trng button{height:21px;padding:0 6px;font-size:10px;letter-spacing:-.05em}
+  /* ══════════ v3.2: 기간 선택(3개월·6개월·1년·직접) ══════════ */
   .crange{display:flex;align-items:center;gap:4px;margin:-2px 0 8px;background:#F7F9FC;border-radius:9px;padding:5px 7px}
   .crange .cl{font-size:9px;font-weight:700;color:var(--ink3);letter-spacing:-.03em;flex:none}
   .crange .ob{font-size:9px;font-weight:700;color:#C0C7D0;flex:none}
@@ -1277,7 +1259,7 @@ const SEED_RAW = [
   const V2_SYNC_KEY = 'woorijip-gagebu-v2-sync';
   const OLD_KEY = 'woorijip-gagebu-v1';
   const OLD_SYNC_KEY = 'woorijip-gagebu-sync';
-  const APP_VERSION = 'v3.8';
+  const APP_VERSION = 'v3.9';
 
   /* 기본 연결값 없음 — 설정에 직접 넣거나 공유 링크로 받아야만 연결됩니다. */
   const DEFAULT_SYNC = { url: '', key: '', room: '' };
@@ -1620,7 +1602,6 @@ const SEED_RAW = [
     mo: CUR_MO, day: TODAY_DAY, all: false, range: 3, drillK: null, drillMo: null, tab: 'record',
     cRange: 6, cFrom: null, cTo: null,
     vfx: 'all', vess: 'all', inlineK: null, inlineMo: null, inlineSrc: null, inlineSub: null,
-    tRange: 6, tFrom: '', tTo: ''
   };
 
   function resetDayForMonth(mo) {
@@ -1783,7 +1764,7 @@ const SEED_RAW = [
   }
 
   /* ══════════════════ 분석 ══════════════════ */
-  /* ── 월별 수입·지출 + 월 평균 (기간 선택: 3개월·6개월·1년·직접) ── */
+  /* ── 기간(달 목록) 계산 — 카테고리별 월 수입·지출 표에서 씀 ── */
   function monthSpan(from, to) {
     let a = String(from || ''), b = String(to || '');
     if (!/^\d{4}-\d{2}$/.test(a) || !/^\d{4}-\d{2}$/.test(b)) return null;
@@ -1792,63 +1773,6 @@ const SEED_RAW = [
     while (cur <= b && guard++ < 120) { out.push(cur); cur = nextMonthKey(cur); }
     return out;
   }
-  function trendMonths() {
-    if (state.tRange === 'c') {
-      const m = monthSpan(state.tFrom || state.mo, state.tTo || state.mo);
-      if (m && m.length) return m;
-    }
-    return lastNMonths(state.mo, state.tRange === 'c' ? 6 : (Number(state.tRange) || 6));
-  }
-  const TRENDS = [{ k: 3, t: '3개월' }, { k: 6, t: '6개월' }, { k: 12, t: '1년' }, { k: 'c', t: '직접' }];
-  function renderTrend() {
-    const months = trendMonths();
-    const n = months.length;
-    const first = months[0], last = months[n - 1];
-    const rows = months.map(m => { const t = totals(m); return { m: m, inc: t.inc, exp: t.exp }; });
-    const active = rows.filter(r => r.inc || r.exp);
-    const cAct = active.length;
-    const avgInc = cAct ? Math.round(sum(active.map(r => r.inc)) / cAct) : 0;
-    const avgExp = cAct ? Math.round(sum(active.map(r => r.exp)) / cAct) : 0;
-    const diff = avgInc - avgExp;
-    const max = Math.max.apply(null, rows.map(r => Math.max(r.inc, r.exp)).concat([1]));
-    const H = 58;
-    const bw = n <= 6 ? 9 : n <= 9 ? 7 : n <= 12 ? 6 : n <= 18 ? 4 : 3;
-    const gap = n <= 9 ? 3 : 2;
-    const step = n <= 12 ? 1 : Math.ceil(n / 8);
-    const bars = rows.map(r => {
-      const hi = r.inc ? Math.max(2, Math.round(r.inc / max * H)) : 0;
-      const he = r.exp ? Math.max(2, Math.round(r.exp / max * H)) : 0;
-      return '<div class="tcol' + (r.m === state.mo ? ' on' : '') + '">'
-        + '<div class="tbars">'
-        + (hi ? '<i class="i" style="height:' + hi + 'px;width:' + bw + 'px"></i>' : '')
-        + (he ? '<i class="e" style="height:' + he + 'px;width:' + bw + 'px"></i>' : '')
-        + '</div>'
-        + '</div>';
-    }).join('');
-    const labels = rows.map((r, j) => {
-      const on = r.m === state.mo;
-      const txt = (j % step === 0 || j === n - 1) ? (n > 12 ? r.m.slice(2, 4) + '.' + r.m.slice(5, 7) : Number(r.m.slice(5)) + '월') : '';
-      return '<span class="' + (on ? 'on' : '') + '">' + txt + '</span>';
-    }).join('');
-    const curSel = state.tRange === 'c';
-    const years = []; const cy = Number(CUR_MO.slice(0, 4));
-    for (let y = cy - 2; y <= cy; y++) years.push(y);
-    const yOpts = sel => years.map(y => '<option value="' + y + '"' + (Number(sel) === y ? ' selected' : '') + '>' + y + '</option>').join('');
-    const mOpts = sel => Array.from({ length: 12 }, (_, i) => i + 1)
-      .map(m => '<option value="' + pad(m) + '"' + (Number(sel) === m ? ' selected' : '') + '>' + m + '월</option>').join('');
-    return '<div class="block">'
-      + '<div class="bh"><h3>월별 수입 · 지출</h3>'
-      + '<div class="segr trng">' + TRENDS.map(x => '<button data-t="' + x.k + '" class="' + (String(state.tRange) === String(x.k) ? 'on' : '') + '">' + x.t + '</button>').join('') + '</div></div>'
-      + (curSel
-        ? '<div class="crange"><span class="cl">시작</span><select class="y" data-w="from" data-f="y">' + yOpts(first.slice(0, 4)) + '</select><select class="m" data-w="from" data-f="m">' + mOpts(first.slice(5, 7)) + '</select><span class="ob">~</span><span class="cl">종료</span><select class="y" data-w="to" data-f="y">' + yOpts(last.slice(0, 4)) + '</select><select class="m" data-w="to" data-f="m">' + mOpts(last.slice(5, 7)) + '</select></div>'
-        : '')
-      + '<div class="tchart" style="gap:' + gap + 'px">' + bars + '</div>'
-      + '<div class="tmos" style="gap:' + gap + 'px">' + labels + '</div>'
-      + '<div class="tlegend"><span class="k"><em class="i"></em>수입</span><span class="k"><em class="e"></em>지출</span>'
-      + '<span class="avg">' + (cAct ? '내역 있는 ' + cAct + '개월 기준 · 차액 ' + (diff > 0 ? '+' : '') + num(diff) + '원' : '기록이 쌓이면 평균이 나와요') + '</span></div>'
-      + '</div>';
-  }
-
   /* ── 카테고리별 지출 모음 + 고정/변동 × 필수/선택 조합 필터 ── */
   const VFX = [{ k: 'all', t: '고정·변동' }, { k: 'fixed', t: '고정' }, { k: 'var', t: '변동' }];
   const VES = [{ k: 'all', t: '필수·선택' }, { k: 'ess', t: '필수' }, { k: 'opt', t: '선택' }];
@@ -2070,19 +1994,23 @@ const SEED_RAW = [
     const months = cmpMonths();
     const nMo = months.length;
     const first = months[0], last = months[nMo - 1];
+    /* v3.9: 평균은 '내역이 있는 달'만으로 나눕니다 — 6개월을 봐도 11·12월에만 기록이 있으면 2개월 기준 */
+    const activeMonths = months.filter(m => inMonth(m).length > 0);
+    const nAct = Math.max(1, activeMonths.length);
+    const avgOf = fn => Math.round(sum(activeMonths.map(fn)) / nAct);
     const data = CATS.map((c, i) => {
       const vals = months.map(m => catVal(m, c.k));
-      return { k: c.k, i: i, vals: vals, recent: vals[vals.length - 1], avg: Math.round(sum(vals) / vals.length) };
+      return { k: c.k, i: i, vals: vals, recent: vals[vals.length - 1], avg: avgOf(m => catVal(m, c.k)) };
     });
     const incCats = INCOME.filter(k => months.some(m => incCatVal(m, k) > 0));
     const incRowsData = incCats.map(k => {
       const vals = months.map(m => incCatVal(m, k));
-      return { k: k, vals: vals, avg: Math.round(sum(vals) / vals.length) };
+      return { k: k, vals: vals, avg: avgOf(m => incCatVal(m, k)) };
     });
     const tot = months.map(totVal);
-    const totAvg = Math.round(sum(tot) / tot.length);
+    const totAvg = avgOf(totVal);
     const incTot = months.map(incTotVal);
-    const incTotAvg = Math.round(sum(incTot) / incTot.length);
+    const incTotAvg = avgOf(incTotVal);
     const head = '<div class="cgrid mth">'
       + '<div class="ch stick">카테고리</div>'
       + months.map(m => '<div class="ch">' + Number(m.slice(5)) + '월' + (isCurMo(m) ? '<sup>*</sup>' : '') + '</div>').join('')
@@ -2151,7 +2079,9 @@ const SEED_RAW = [
       + '<div class="ctable">' + head + incRows
       + (incRows ? '<div class="ctsec exp"><span class="cname stick">지출</span></div>' : '')
       + rows + foot + '</div>'
-      + '<div class="note"><i></i>' + Number(first.slice(5)) + '~' + Number(last.slice(5)) + '월 · 평균 ' + nMo + '개월' + (cur ? ' · ' + cur : '') + cmp + '</div>'
+      + '<div class="note"><i></i>' + Number(first.slice(5)) + '~' + Number(last.slice(5)) + '월 · '
+      + (activeMonths.length ? '평균 · 기록 있는 ' + activeMonths.length + '개월 기준' : '기록이 쌓이면 평균이 나와요')
+      + (cur ? ' · ' + cur : '') + cmp + '</div>'
       + '<div class="lg" style="margin-top:3px"><b class="up">▲증가</b><b class="dn">▼감소</b> 전월 대비 · 만원 단위<i></i>칸을 누르면 그 달 항목이 바로 아래에 펼쳐져요</div>'
       + '</div>';
   }
@@ -2206,28 +2136,9 @@ const SEED_RAW = [
 
   function renderAnalysis() {
     const an = $('#an');
-    an.innerHTML = renderTrend() + renderStruct() + renderVolume() + renderCompare();
+    /* v3.9: 월별 수입·지출 막대 카드 제거 — 첫 카드는 지출 구조입니다 */
+    an.innerHTML = renderStruct() + renderVolume() + renderCompare();
     setupMonthScroll();
-    $$('.trng button', an).forEach(b => b.onclick = () => {
-      const t = b.dataset.t;
-      state.tRange = t === 'c' ? 'c' : Number(t);
-      if (state.tRange === 'c' && (!state.tFrom || !state.tTo)) {
-        const sq = lastNMonths(state.mo, 6);
-        state.tFrom = sq[0]; state.tTo = sq[sq.length - 1];
-      }
-      renderAnalysis();
-    });
-    $$('.crange:not(.cr) select', an).forEach(s => s.onchange = () => {
-      const w = s.dataset.w, f = s.dataset.f;
-      const base = (w === 'from' ? state.tFrom : state.tTo) || state.mo;
-      let y = base.slice(0, 4), mo = base.slice(5, 7);
-      if (f === 'y') y = s.value; else mo = s.value;
-      const v = y + '-' + mo;
-      if (w === 'from') { state.tFrom = v; if (!state.tTo || v > state.tTo) state.tTo = v; }
-      else { state.tTo = v; if (!state.tFrom || v < state.tFrom) state.tFrom = v; }
-      if (state.tFrom > state.tTo) { const t = state.tFrom; state.tFrom = state.tTo; state.tTo = t; }
-      renderAnalysis();
-    });
     $$('.segr button', an).forEach(b => { if (b.dataset.r) b.onclick = () => { state.range = Number(b.dataset.r); renderAnalysis(); }; });
     /* v3.8: 카테고리별 월 수입·지출 기간 선택 (3개월·6개월·1년·직접) */
     $$('.segr.crng button', an).forEach(b => b.onclick = () => {
@@ -2933,10 +2844,10 @@ const SEED_RAW = [
     resetDayForMonth(mo);
     state.all = false;
     /* 직접 지정 기간은 보던 달을 따라 같은 길이로 이동 */
-    if (state.tRange === 'c' && state.tFrom && state.tTo) {
-      const len = (monthSpan(state.tFrom, state.tTo) || []).length || 6;
+    if (state.cRange === 'c' && state.cFrom && state.cTo) {
+      const len = (monthSpan(state.cFrom, state.cTo) || []).length || 6;
       const sq = lastNMonths(mo, len);
-      state.tFrom = sq[0]; state.tTo = sq[sq.length - 1];
+      state.cFrom = sq[0]; state.cTo = sq[sq.length - 1];
     }
     renderSummary(); renderCalendar(); renderDay();
     if (state.tab === 'analysis') renderAnalysis();
@@ -3640,7 +3551,7 @@ const SEED_RAW = [
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-    navigator.serviceWorker.register('sw.js?v=11').then(reg => {
+    navigator.serviceWorker.register('sw.js?v=12').then(reg => {
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;
         if (!w) return;
@@ -3684,9 +3595,7 @@ const SEED_RAW = [
     month: mo => setMonth(mo),
     tapDay: dd => { state.day = dd; state.all = false; renderCalendar(); renderDay(); },
     setRange: r => { state.cRange = Number(r); renderAnalysis(); },
-    trend: r => { state.tRange = r === 'c' ? 'c' : Number(r); renderAnalysis(); },
-    trendRange: (from, to) => { state.tRange = 'c'; state.tFrom = from; state.tTo = to; renderAnalysis(); },
-    trendMonths: trendMonths,
+    monthSpan: monthSpan,
     openDrill: openInline,
     drillMonth: mo => { openInline(state.inlineK, mo, true, state.inlineSrc, state.inlineSub); },
     openInline: openInline, closeInline: closeInline, inlineState: () => ({ k: state.inlineK, mo: state.inlineMo, src: state.inlineSrc, sub: state.inlineSub }),
