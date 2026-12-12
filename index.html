@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>우리집 가계부</title>
 <meta name="theme-color" content="#F4F6F9">
 <meta name="description" content="부부가 함께 쓰는 우리집 가계부 — 달력, 자동 분류, 고정·변동·필수·선택 분석">
@@ -745,6 +745,129 @@
   .cinline .drow{padding:6px 3px}
   .cinline .dempty{padding:16px 0 12px}
 
+  /* ══════════════════════════════════════════════════════════════
+     v3.11 · 스크롤 구조 · 색상 · 수입 용어 · 터치 영역 · 시트 높이
+     · 보조 텍스트 대비 · 세련된 표면/타이포 다듬기
+     ══════════════════════════════════════════════════════════════ */
+  :root{
+    --ink4:#6B7684; --line2:#E9EDF2;
+    --sh-card:0 1px 1px rgba(23,31,40,.035), 0 6px 16px rgba(23,31,40,.045);
+    --hair:1px solid rgba(23,31,40,.05);
+  }
+
+  /* 키보드가 올라오면 앱 높이를 보이는 화면에 맞춤 (--vvh 는 JS가 채움) */
+  .app{height:var(--vvh,100dvh)}
+
+  /* ── 상단 바: 연월 크게 · 화살표 균형 · 터치 44px ── */
+  .topbar{gap:6px}
+  .month{gap:0}
+  .month button{width:30px;height:34px;border-radius:10px;font-size:19px;color:#7B8794;position:relative}
+  .month button::after{content:'';position:absolute;inset:-5px -6px;border-radius:12px}
+  .month button:active{background:#EAEEF3;color:var(--ink2)}
+  .month .val{font-size:21px;font-weight:800;letter-spacing:-.05em;min-width:92px;padding:0 4px;line-height:1.15}
+  .sync{height:30px;padding:0 10px 0 8px;border-color:var(--line2);font-size:10px;box-shadow:0 1px 2px rgba(23,31,40,.035);position:relative;flex:0 1 auto;min-width:0}
+  .sync::after{content:'';position:absolute;inset:-8px -3px}
+  .sync .sd{color:#9AA4B0}
+  .addbtn,.gear{width:34px;height:34px;border-radius:11px;position:relative}
+  .addbtn::after,.gear::after{content:'';position:absolute;inset:-5px -3px}
+  .addbtn{background:linear-gradient(180deg,#EFF5FF,#E4EFFF);box-shadow:inset 0 0 0 1px rgba(49,130,246,.13)}
+  .addbtn:active{background:#D8E8FF}
+  .gear{color:#5A6675}
+
+  /* ── 카드 표면: 미세 테두리 + 깊이 있는 그림자 ── */
+  .bnBig,.bnMini,.calwrap,.block,.hintcard,.mig{box-shadow:var(--sh-card);border:var(--hair)}
+  .cutcard{box-shadow:0 1px 1px rgba(23,31,40,.03),0 6px 16px rgba(245,166,35,.11)}
+
+  /* ── 요약: 숫자 위계 · 수입 파랑 / 지출 빨강 / 잔액 검정 ── */
+  .bnLb{font-size:10px;font-weight:800;color:#7C8794;letter-spacing:-.01em}
+  .bnBal{font-size:22px;font-weight:800;letter-spacing:-.06em}
+  .bnBig.neg .bnBal{color:var(--red)}
+  .bnMini .lb{font-size:10px;font-weight:800;color:#7C8794}
+  .bnMini .vl{font-size:13px;font-weight:800;letter-spacing:-.05em}
+  .bnMini.inc .vl{color:var(--blue)}
+  .bnMini.exp .vl{color:var(--red)}
+  .bnMini .sb{font-size:8.6px;font-weight:700;color:#95A0AC}
+  .bnLeft{font-size:8.6px;font-weight:600;color:#8B95A1}
+  .bnLeft.over{color:#D33B4A;font-weight:700}
+  .bnBal.zero{color:#9AA4B0}
+  .bnMini .vl.zero{color:#9AA4B0}
+  .bnGauge{height:5px;background:#EDF1F7}
+  .bnGauge i{background:linear-gradient(90deg,#5B9BF8,#2F6FE0)}
+  .bnGauge i.over{background:linear-gradient(90deg,#FF8A70,#F04452)}
+  .bnRateRow b{font-size:11.5px;color:var(--blue)}
+  .bnRateRow b.over{color:var(--red)}
+
+  /* ── 달력: 오늘은 연한 파랑 원 (점•금액 겹칩 없음) ── */
+  .cd.today .dn::after{display:none}
+  .cd.today:not(.sel) .dn{background:#E8F2FF;color:var(--blue);font-weight:800;box-shadow:inset 0 0 0 1px #CFE2FB}
+
+  /* ── 내역: 지출 빨강 · 수입 파랑 ── */
+  .row{border:var(--hair);border-radius:12px;box-shadow:0 1px 1px rgba(23,31,40,.03)}
+  .row:active{background:#F8FAFD}
+  .amt{font-size:12.5px;font-weight:800}
+  .amt.inc{color:var(--blue)}
+  .amt.exp{color:var(--red)}
+  .daysep span{font-size:10px;color:#8B95A1;font-weight:700}
+
+  /* ── 배지 · 칩 · 버튼: 터치 영역 확보 + 톤 정리 ── */
+  .tag{border-radius:5px;font-weight:800;padding:1.5px 4.5px;letter-spacing:-.02em}
+  .tag.fx{background:#EEF2F8;color:#4E5F78}
+  .tag.es{background:#E4F6F1;color:#0B8674}
+  .tag.op{background:#FFF2DF;color:#A96A00}
+  .cchip{border-color:#E6EAF0;background:#FBFCFD;border-radius:8px}
+  .vbb{height:24px;padding:0 8px;border-radius:8px;position:relative;background:#F3F5F9;border:1px solid transparent}
+  .vbb::after{content:'';position:absolute;inset:-11px 0}
+  .vbb.on{background:#EAF2FF;color:#1B5FC9;box-shadow:inset 0 0 0 1px #C9DEFF}
+  .vbd{height:19px;padding:0 5px;border-radius:5px;font-size:9px;position:relative}
+  .vbd::after{content:'';position:absolute;inset:-7px -3px}
+  .vsname .vbd{height:18px;font-size:8.4px;padding:0 4px}
+  .itg{height:17px;padding:0 4px;position:relative;font-size:8.4px}
+  .itg::after{content:'';position:absolute;inset:-6px -3px}
+  .segr button{border-radius:7px}
+  .btn{border-radius:11px}
+  .swipehint{color:#8B95A1}
+
+  /* ── 분석: block 위계 · 빈 상태 ── */
+  .bh h3,.chead h3{font-size:13px;font-weight:800;letter-spacing:-.04em}
+  .block{padding:12px 13px;margin-bottom:8px}
+  .stile{background:#F6F8FB;border-radius:13px;padding:10px}
+  .strow b{font-size:21px}
+  .stk{font-size:8.4px;letter-spacing:-.03em;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1px 6px;color:#6B7684}
+  .stk .r{margin-left:0}
+  .chead h3 .unit{font-size:9px;font-weight:800;color:#8B95A1;margin-left:4px;letter-spacing:0}
+  .vamt.sw{color:var(--red)}
+  .drow .da.exp{color:var(--red)}
+  .drow .da.inc{color:var(--blue)}
+  .anempty{margin:2px 0 8px}
+
+  /* ── 보조 텍스트 대비 (2.0:1 → 4.5:1 이상) ── */
+  .note{display:block;position:relative;padding-left:9px;color:#6B7684;font-size:9.2px;line-height:1.5;font-weight:500}
+  .note i{position:absolute;left:0;top:.62em;width:3.5px;height:3.5px;background:#9AA4B0}
+  .snote{color:#6B7684}
+  .snote b{color:#4E5968}
+  .lg{color:#8B95A1}
+  .csm{color:#8B95A1}
+  .emptyday,.dempty,.vempty{color:#8B95A1}
+
+  /* ── 시트: 내용 높이에 맞춤 · 내부 스크롤 · 하단 버튼 고정 ── */
+  .sheet{max-height:92dvh}
+  .sheet.form,.sheet.pick,.sheet.drill,.sheet.settings{height:auto;max-height:92dvh}
+  .sheet.imp{height:auto;max-height:90dvh}
+  .fbody,.sbody,.sset,.ibody,.dlist{min-height:0}
+  .sh{padding:12px 16px 8px}
+  .fhead{padding:12px 16px 8px}
+
+  /* ── 설정 입력칸 정렬 · anon 키 보기 ── */
+  .srow .sl{width:88px;min-width:88px;font-size:11.5px;font-weight:700}
+  .srow input{height:34px;background:#F6F8FB;box-shadow:inset 0 0 0 1px #EDF0F4;font-weight:600}
+  .srow input:focus{box-shadow:inset 0 0 0 1.5px #B7D2FB;background:#fff}
+  .eye{height:30px;padding:0 9px;border-radius:8px;background:#EEF2F7;color:#4E5968;font-size:10.5px;font-weight:800;flex:none}
+  .eye.on{background:#E8F1FF;color:#1F63D6}
+
+  /* ── 분석 탭: 요약 카드까지 함께 스크롤 ── */
+  .an .summary{margin:0 0 9px;height:120px}
+  .app.antab main{padding-bottom:calc(30px + env(safe-area-inset-bottom, 0px))}
+
 </style>
 </head>
 <body>
@@ -766,15 +889,15 @@
 
   <section class="summary">
     <div class="bnBig" id="s-balwrap">
-      <span class="bnLb">이번 달 잔액</span>
+      <span class="bnLb" id="s-balLb">이번 달 잔액</span>
       <b class="bnBal" id="s-bal"></b>
       <span class="bnDaily" id="s-daily"></span>
       <div class="bnRateRow"><span>지출률</span><b id="s-rate">0%</b></div>
       <div class="bnGauge"><i id="s-gauge" style="width:0%"></i></div>
       <span class="bnLeft" id="s-left"></span>
     </div>
-    <div class="bnMini inc"><span class="lb"><i></i>입금</span><b class="vl" id="s-inc"></b><span class="sb">이번 달</span></div>
-    <div class="bnMini exp"><span class="lb"><i></i>지출</span><b class="vl" id="s-exp"></b><span class="sb">이번 달</span></div>
+    <div class="bnMini inc"><span class="lb"><i></i>수입</span><b class="vl" id="s-inc"></b><span class="sb" id="s-incSub">이번 달</span></div>
+    <div class="bnMini exp"><span class="lb"><i></i>지출</span><b class="vl" id="s-exp"></b><span class="sb" id="s-expSub">이번 달</span></div>
   </section>
 
   <section class="calwrap">
@@ -808,7 +931,7 @@
 
   <main id="scroll">
     <div class="rec on" id="rec"></div>
-    <div class="an" id="an"></div>
+    <div class="an" id="an"><div class="anbody" id="anBody"></div></div>
   </main>
 
   <button class="fab" id="fabBtn">
@@ -919,7 +1042,7 @@
         </div>
         <div class="srow"><span class="sl">방 코드</span><input id="setRoom" placeholder="방 이름 입력" autocomplete="off"></div>
         <div class="srow"><span class="sl">Supabase URL</span><input id="setUrl" placeholder="https://xxxx.supabase.co" autocomplete="off" inputmode="url"></div>
-        <div class="srow"><span class="sl">anon 키</span><input id="setKey" placeholder="eyJhbGci..." autocomplete="off"></div>
+        <div class="srow"><span class="sl">anon 키</span><input id="setKey" type="password" placeholder="eyJhbGci..." autocomplete="off" spellcheck="false"><button class="eye" id="keyEye" type="button" aria-label="anon 키 보기">보기</button></div>
         <div class="conn" id="connState"><span class="dot"></span><span class="txt" id="connText">공유 설정을 확인하고 있어요</span></div>
         <div class="sbtns">
           <button class="btn primary" id="syncNowBtn">지금 동기화</button>
@@ -952,7 +1075,7 @@
 
       <div class="sgroup">
         <div class="gt">앱</div>
-        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.5</span></div>
+        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.11</span></div>
         <div class="srow"><span class="sl">홈 화면</span><span class="sv">Safari 공유 → 홈 화면에 추가</span></div>
         <div class="snote">앱은 오프라인에서도 열리고, 기록은 이 기기에 먼저 저장된 뒤 공유가 켜져 있으면 남편 폰과 맞춰집니다.</div>
       </div>
@@ -1225,7 +1348,7 @@ const SEED_RAW = [
   const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 
   const calAmt = n => n >= 1000000 ? Math.round(n / 10000) + '만' : n.toLocaleString('ko-KR');
-  const shortWon = n => n >= 10000 ? ((n / 10000 >= 100 ? Math.round(n / 10000) : +(n / 10000).toFixed(n % 10000 ? 1 : 0))) + '만' : n.toLocaleString('ko-KR');
+  const shortWon = n => !n ? '—' : (n >= 10000 ? ((n / 10000 >= 100 ? Math.round(n / 10000) : +(n / 10000).toFixed(n % 10000 ? 1 : 0))) + '만' : n.toLocaleString('ko-KR'));
 
   /* ══════════════════ 확정 분류 체계 (대분류 12 · 소분류 59 · 수입 4) ══════════════════ */
   const CATS = [
@@ -1264,7 +1387,7 @@ const SEED_RAW = [
   const V2_SYNC_KEY = 'woorijip-gagebu-v2-sync';
   const OLD_KEY = 'woorijip-gagebu-v1';
   const OLD_SYNC_KEY = 'woorijip-gagebu-sync';
-  const APP_VERSION = 'v3.10';
+  const APP_VERSION = 'v3.11';
 
   /* 기본 연결값 없음 — 설정에 직접 넣거나 공유 링크로 받아야만 연결됩니다. */
   const DEFAULT_SYNC = { url: '', key: '', room: '' };
@@ -1658,19 +1781,32 @@ const SEED_RAW = [
     const $bal = $('#s-bal');
     $bal.innerHTML = balTxt + '<small>원</small>';
     $bal.classList.toggle('sm', balTxt.length > 11);
+    $bal.classList.toggle('zero', !t.bal);
     $('#s-balwrap').classList.toggle('neg', t.bal < 0);
+    /* v3.11: 보고 있는 달에 맞춰 '이번 달' → '11월' */
+    const ml = state.mo === CUR_MO ? '이번 달' : Number(state.mo.slice(5, 7)) + '월';
+    $('#s-balLb').textContent = ml + ' 잔액';
+    $('#s-incSub').textContent = ml;
+    $('#s-expSub').textContent = ml;
     $('#s-daily').innerHTML = '하루 평균 <b>' + num(daily) + '원</b>';
+    const over = t.inc > 0 && rate > 100;
     $('#s-rate').textContent = t.inc > 0 ? rate + '%' : (t.exp ? '—' : '0%');
+    $('#s-rate').classList.toggle('over', over);
     $('#s-gauge').style.width = Math.min(100, Math.max(0, rate)) + '%';
-    $('#s-left').textContent = t.inc > 0
-      ? (t.bal < 0 ? '수입보다 많이 썼어요' : '남은 비율 ' + Math.max(0, 100 - rate) + '%')
-      : '입금을 넣으면 지출률이 보여요';
+    $('#s-gauge').classList.toggle('over', over);
+    const $left = $('#s-left');
+    $left.classList.toggle('over', over);
+    $left.textContent = t.inc > 0
+      ? (t.bal < 0 || over ? '수입보다 많이 썼어요' : '남은 비율 ' + Math.max(0, 100 - rate) + '%')
+      : '수입을 넣으면 지출률이 보여요';
     const incTxt = (t.inc ? '+' : '') + num(t.inc), expTxt = (t.exp ? '-' : '') + num(t.exp);
     const $inc = $('#s-inc'), $exp = $('#s-exp');
     $inc.innerHTML = incTxt + '<small>원</small>';
     $exp.innerHTML = expTxt + '<small>원</small>';
     $inc.classList.toggle('sm', incTxt.length > 11);
     $exp.classList.toggle('sm', expTxt.length > 11);
+    $inc.classList.toggle('zero', !t.inc);
+    $exp.classList.toggle('zero', !t.exp);
   }
 
   function renderCalendar() {
@@ -1721,7 +1857,7 @@ const SEED_RAW = [
       + '<div class="l1"><span class="name">' + esc(e.t) + '</span>' + tags + '</div>'
       + '<div class="l2">' + (isInc ? '수입 › ' + esc(e.s) : esc(e.m) + ' › ' + esc(e.s)) + '<span style="color:#C9D1DA">·</span><span class="who ' + (e.by === '아내' ? 'w' : 'h') + '">' + e.by + '</span></div>'
       + '</div>'
-      + '<div class="amt' + (isInc ? ' inc' : '') + '">' + (isInc ? '+' : '') + num(e.a) + '원</div>'
+      + '<div class="amt ' + (isInc ? 'inc' : 'exp') + '">' + (isInc ? '+' : '') + num(e.a) + '원</div>'
       + '</button>';
   }
 
@@ -1755,7 +1891,7 @@ const SEED_RAW = [
     const incS = sum(list.filter(e => e.kind === '수입').map(e => e.a));
     $('#dayTitle').textContent = dayTitle(mo, dd);
     $('#dayMeta').innerHTML = state.all
-      ? '이번 달 ' + all.length + '건'
+      ? (state.mo === CUR_MO ? '이번 달 ' : Number(state.mo.slice(5, 7)) + '월 ') + all.length + '건'
       : (list.length + '건' + (expS ? ' · 지출 <b style="color:#4E5968">' + num(expS) + '원</b>' : '') + (incS ? ' · 수입 <b style="color:#3182F6">' + num(incS) + '원</b>' : ''));
     $('#viewAll').innerHTML = state.all ? '선택일 보기 ›' : '전체 보기 ›';
 
@@ -1772,7 +1908,7 @@ const SEED_RAW = [
         const ex = sum(rows.filter(r => r.kind === '지출').map(r => r.a));
         const ic = sum(rows.filter(r => r.kind === '수입').map(r => r.a));
         const dd2 = Number(d.slice(8));
-        return '<div class="daysep">' + dd2 + '일 (' + DOW[dowOf(mo, dd2)] + ') <span>' + rows.length + '건' + (ex ? ' · -' + num(ex) : '') + (ic ? ' · +' + num(ic) : '') + '</span></div>'
+        return '<div class="daysep">' + dd2 + '일 (' + DOW[dowOf(mo, dd2)] + ') <span>' + rows.length + '건' + (ex ? ' · -' + num(ex) + '원' : '') + (ic ? ' · +' + num(ic) + '원' : '') + '</span></div>'
           + rows.map(rowHTML).join('');
       }).join('');
     } else if (!list.length) {
@@ -1983,31 +2119,32 @@ const SEED_RAW = [
     const optTop = {};
     ex.filter(e => !e.es).forEach(e => { optTop[e.m] = (optTop[e.m] || 0) + e.a; });
     const tops = Object.entries(optTop).sort((a, b) => b[1] - a[1]).slice(0, 3)
-      .map(([k, v]) => (catIx(k) >= 0 ? CATS[catIx(k)].k : k) + ' ' + shortWon(v)).join(' · ');
+      .map(([k, v]) => (catIx(k) >= 0 ? CATS[catIx(k)].k : k) + ' ' + shortWon(v) + '원').join(' · ');
     const fP = pct(fixed, t.exp), eP = pct(ess, t.exp);
     const vP = t.exp ? 100 - fP : 0, oP = t.exp ? 100 - eP : 0;
     const seg = (c, w) => w > 0 ? '<i class="' + c + '" style="width:' + w + '%"></i>' : '';
+    const ml = state.mo === CUR_MO ? '이번 달' : Number(state.mo.slice(5, 7)) + '월';
     return '<div class="block">'
-      + '<div class="bh"><h3>이번 달 지출 구조</h3><span class="num">' + monthLabel(state.mo) + ' · 지출 ' + num(t.exp) + '원</span></div>'
+      + '<div class="bh"><h3>' + ml + ' 지출 구조</h3><span class="num">' + num(t.exp) + '원</span></div>'
       + '<div class="sgrid">'
       + '<div class="stile" id="st-fx">'
       + '<span class="sll">고정비 · 변동비</span>'
       + '<div class="strow"><b>' + fP + '<i>%</i></b><em>고정비</em></div>'
       + '<div class="stbar">' + seg('f', fP) + seg('v', vP) + '</div>'
-      + '<div class="stk"><span>고정 <b>' + num(fixed) + '</b></span><span class="r">변동 <b>' + num(variable) + '</b></span></div>'
+      + '<div class="stk"><span>고정 <b>' + num(fixed) + '원</b></span><span class="r">변동 <b>' + num(variable) + '원</b></span></div>'
       + '</div>'
       + '<div class="stile" id="st-es">'
       + '<span class="sll">필수 · 선택</span>'
       + '<div class="strow"><b>' + eP + '<i>%</i></b><em>필수</em></div>'
       + '<div class="stbar">' + seg('e', eP) + seg('o', oP) + '</div>'
-      + '<div class="stk"><span>필수 <b>' + num(ess) + '</b></span><span class="r">선택 <b>' + num(opt) + '</b></span></div>'
+      + '<div class="stk"><span>필수 <b>' + num(ess) + '원</b></span><span class="r">선택 <b>' + num(opt) + '원</b></span></div>'
       + '</div>'
       + '</div></div>'
       + '<div class="cutcard" id="cutcard">'
       + '<div class="cutTop"><span class="cl">줄일 수 있는 돈</span><b>' + num(opt) + '<i>원</i></b></div>'
       + '<div class="cutSub">' + (opt
           ? '선택 지출 ' + oP + '%' + (tops ? ' · ' + tops : '')
-          : (t.exp ? '이번 달은 선택 지출이 없어요' : '이번 달 지출이 아직 없어요'))
+          : (t.exp ? ml + '은 선택 지출이 없어요' : ml + ' 지출이 아직 없어요'))
       + '</div></div>';
   }
 
@@ -2102,7 +2239,7 @@ const SEED_RAW = [
 
     const foot = (incRows ? '<div class="cfoot mth inc"><span class="cname stick">수입 합계</span>'
       + incTot.map(v => '<span class="cval">' + (v ? '+' + shortWon(v) : '—') + '</span>').join('')
-      + '<span class="cval av">+' + shortWon(incTotAvg) + '</span></div>' : '')
+      + '<span class="cval av">' + (incTotAvg ? '+' + shortWon(incTotAvg) : '—') + '</span></div>' : '')
       + '<div class="cfoot mth exp"><span class="cname stick">지출 합계</span>'
       + tot.map(v => '<span class="cval">' + shortWon(v) + '</span>').join('')
       + '<span class="cval av">' + shortWon(totAvg) + '</span></div>';
@@ -2113,7 +2250,7 @@ const SEED_RAW = [
       ? ' · 이번 달 화살표는 ' + Number(months[months.length - 2].slice(5)) + '월 1~' + TODAY_DAY + '일과 비교'
       : '';
     return '<div class="block">'
-      + '<div class="chead"><h3>카테고리별 월 수입·지출</h3></div>'
+      + '<div class="chead"><h3>카테고리별 월 수입·지출<span class="unit">만원</span></h3></div>'
       + '<div class="crmy"><div class="segr crng">'
       + [{ k: 3, t: '3개월' }, { k: 6, t: '6개월' }, { k: 12, t: '1년' }, { k: 'c', t: '직접' }]
         .map(x => '<button data-cr="' + x.k + '" class="' + (String(state.cRange) === String(x.k) ? 'on' : '') + '">' + x.t + '</button>').join('')
@@ -2125,13 +2262,13 @@ const SEED_RAW = [
       + '<div class="note"><i></i>' + (first === last ? Number(first.slice(5)) + '월' : Number(first.slice(5)) + '~' + Number(last.slice(5)) + '월') + ' · '
       + (activeMonths.length ? '평균 · 기록 있는 ' + activeMonths.length + '개월 기준' : '기록이 쌓이면 평균이 나와요')
       + (cur ? ' · ' + cur : '') + cmp + '</div>'
-      + '<div class="lg" style="margin-top:3px"><b class="up">▲증가</b><b class="dn">▼감소</b> 전월 대비 · 만원 단위<i></i>칸을 누르면 그 달 항목이 바로 아래에 펼쳐져요</div>'
+      + '<div class="lg" style="margin-top:3px"><b class="up">▲증가</b><b class="dn">▼감소</b> 전월 대비 · 표 금액은 만원 단위(반올림) · 칸을 누르면 그 달 항목이 바로 아래에 펼쳐져요</div>'
       + '</div>';
   }
 
   /* v3.8: 6개월 표의 열 폭·가로 스크롤 준비 — 처음엔 오른쪽 끝(최근 3개월 + 평균)이 보이게 */
   function setupMonthScroll() {
-    const ct = $('#an .ctable');
+    const ct = $('#anBody .ctable');
     if (!ct) return;
     const w = ct.clientWidth;
     const nMo = ct.querySelectorAll('.cgrid.mth .ch').length - 2;
@@ -2147,7 +2284,7 @@ const SEED_RAW = [
     } else {
       ct.scrollLeft = cmpScroll || ct.scrollWidth;
     }
-    const hint = $('#an .swipehint');
+    const hint = $('#anBody .swipehint');
     if (hint) hint.classList.toggle('hide', ct.scrollWidth <= ct.clientWidth + 2);
     ct.addEventListener('scroll', () => { cmpScroll = ct.scrollLeft; }, { passive: true });
     /* 마우스로도 드래그해서 당겨 볼 수 있게 (손가락은 iOS 기본 스크롤을 그대로 씁니다) */
@@ -2178,7 +2315,27 @@ const SEED_RAW = [
   }
 
   function renderAnalysis() {
-    const an = $('#an');
+    const an = $('#anBody');
+    /* v3.11: 기록이 없는 달은 0%·0원·— 벽 대신 안내 카드 한 장으로 */
+    if (!inMonth(state.mo).length) {
+      const ml = state.mo === CUR_MO ? '이번 달' : Number(state.mo.slice(5, 7)) + '월';
+      an.innerHTML = '<div class="hintcard anempty">'
+        + '<div class="em">📊</div>'
+        + '<b>' + ml + '에는 기록이 없어요</b>'
+        + '<p>이 달에 쓴 돈을 적으면 <b>지출 구조</b>와 <b>카테고리별 흐름</b>이 여기에 담겨요.</p>'
+        + '<div class="acts">'
+        + '<button class="btn primary" data-aact="add">가계부 등록</button>'
+        + '<button class="btn line" data-aact="rec">기록 탭 보기</button>'
+        + (!live().length ? '<button class="btn mint" data-aact="seed">예시로 둘러보기</button>' : '')
+        + '</div></div>';
+      $$('[data-aact]', an).forEach(b => b.onclick = () => {
+        const a = b.dataset.aact;
+        if (a === 'add') openForm(null);
+        else if (a === 'seed') seedExample();
+        else setTab('record');
+      });
+      return;
+    }
     /* v3.9: 월별 수입·지출 막대 카드 제거 — 첫 카드는 지출 구조입니다 */
     an.innerHTML = renderStruct() + renderVolume() + renderCompare();
     setupMonthScroll();
@@ -2302,7 +2459,7 @@ const SEED_RAW = [
         + '<span class="db"><span class="dn2">' + esc(e.t) + '</span>'
         + '<span class="ds">' + esc(subKey(e)) + '<span class="who ' + (e.by === '아내' ? 'w' : 'h') + '">' + e.by + '</span>'
         + (e.kind === '수입' ? '' : itg('fx', !!e.fx, '고정', '변동') + itg('es', !!e.es, '필수', '선택')) + '</span></span>'
-        + '<span class="da">' + num(e.a) + '원</span>'
+        + '<span class="da ' + (e.kind === '수입' ? 'inc' : 'exp') + '">' + num(e.a) + '원</span>'
         + '</button>';
     }).join('') : '<div class="dempty">' + (fl ? '이 조건에 맞는 ' : '이 달에는 ') + (sub ? esc(sub) : esc(nm)) + ' ' + kw + '이 없어요</div>';
     const ti = sub ? esc(nm) + ' · ' + esc(sub) : esc(nm);
@@ -2352,7 +2509,7 @@ const SEED_RAW = [
         + '<span class="dd">' + Number(mo.slice(5)) + '.' + dd + '</span>'
         + '<span class="db"><span class="dn2">' + esc(e.t) + '</span>'
         + '<span class="ds">' + esc(e.s) + '<span class="who ' + (e.by === '아내' ? 'w' : 'h') + '">' + e.by + '</span>' + (e.fx ? '<span class="tag fx">고정</span>' : '') + (e.es ? '' : '<span class="tag op">선택</span>') + '</span></span>'
-        + '<span class="da">' + num(e.a) + '원</span>'
+        + '<span class="da ' + (e.kind === '수입' ? 'inc' : 'exp') + '">' + num(e.a) + '원</span>'
         + '</button>';
     }).join('') : '<div class="dempty">이 달에는 ' + esc(k) + (INCOME.indexOf(k) >= 0 ? ' 수입' : ' 지출') + '이 없어요</div>';
     $$('#dList .drow').forEach(b => b.onclick = () => {
@@ -2876,6 +3033,13 @@ const SEED_RAW = [
   function setTab(t) {
     state.tab = t;
     $$('.tab').forEach(x => x.classList.toggle('on', x.dataset.tab === t));
+    /* v3.11: 분석 탭은 요약 카드까지 main 안으로 옴겨 통째로 스크롤 / 기록 탭은 제자리로 */
+    const sum = $('.summary');
+    if (sum) {
+      if (t === 'analysis') { if (sum.parentElement !== $('#an')) $('#an').insertBefore(sum, $('#anBody')); }
+      else if (sum.parentElement !== $('#app')) $('#app').insertBefore(sum, $('.calwrap'));
+    }
+    $('#app').classList.toggle('antab', t === 'analysis');
     $('#rec').classList.toggle('on', t === 'record');
     $('#an').classList.toggle('on', t === 'analysis');
     $('.calwrap').style.display = t === 'record' ? '' : 'none';
@@ -3172,6 +3336,9 @@ const SEED_RAW = [
     $('#setRoom').value = SYNC.cfg.room;
     $('#setUrl').value = SYNC.cfg.url;
     $('#setKey').value = SYNC.cfg.key;
+    $('#setKey').type = 'password';
+    $('#keyEye').textContent = '보기';
+    $('#keyEye').classList.remove('on');
     $('#verText').textContent = APP_VERSION;
     $('#syncOffBtn').textContent = SYNC.cfg.enabled ? '공유 끄기' : '공유 켜기';
     $('#syncOffBtn').classList.toggle('warn', SYNC.cfg.enabled);
@@ -3193,6 +3360,15 @@ const SEED_RAW = [
     fillSettings();
     toast('이 기기 기록은 ' + store.settings.me + ' 이름으로 남아요');
   });
+  /* v3.11: anon 키는 가려서 보여주고, 필요할 때만 보기 → 숨기기 */
+  $('#keyEye').onclick = () => {
+    const k = $('#setKey'), b = $('#keyEye');
+    const show = k.type === 'password';
+    k.type = show ? 'text' : 'password';
+    b.textContent = show ? '숨기기' : '보기';
+    b.classList.toggle('on', show);
+    b.setAttribute('aria-label', show ? 'anon 키 숨기기' : 'anon 키 보기');
+  };
   function applySyncInputs() {
     const room = $('#setRoom').value.trim();
     const url = $('#setUrl').value.trim();
@@ -3599,7 +3775,7 @@ const SEED_RAW = [
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-    navigator.serviceWorker.register('sw.js?v=13').then(reg => {
+    navigator.serviceWorker.register('sw.js?v=14').then(reg => {
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;
         if (!w) return;
@@ -3608,6 +3784,33 @@ const SEED_RAW = [
         });
       });
     }).catch(() => { });
+  }
+
+  /* v3.11: 키보드가 올라오면 앱 높이를 보이는 영역에 맞추고, 입력칸이 가려지지 않게 스크롤 */
+  function setupKeyboard() {
+    const vv = window.visualViewport;
+    if (vv) {
+      const apply = () => {
+        const kb = window.innerHeight - Math.round(vv.height);
+        document.documentElement.style.setProperty('--vvh', kb > 120 ? Math.round(vv.height) + 'px' : '');
+      };
+      vv.addEventListener('resize', apply);
+      vv.addEventListener('scroll', apply);
+      apply();
+    }
+    document.addEventListener('focusin', ev => {
+      const t = ev.target;
+      if (!t || !t.closest || !t.closest('.sheet.on')) return;
+      setTimeout(() => {
+        try {
+          const sc = t.closest('.fbody,.sbody,.dlist');
+          if (!sc) return;
+          const r = t.getBoundingClientRect(), sr = sc.getBoundingClientRect();
+          if (r.bottom > sr.bottom - 12) sc.scrollTop += (r.bottom - sr.bottom + 28);
+          else if (r.top < sr.top + 8) sc.scrollTop -= (sr.top - r.top + 18);
+        } catch (e) { }
+      }, 280);
+    });
   }
 
   /* ══════════════════ 시작 ══════════════════ */
@@ -3628,6 +3831,7 @@ const SEED_RAW = [
     bootIdb();
     detectMigration();
     registerSW();
+    setupKeyboard();
     if (SYNC.cfg.enabled) setTimeout(() => syncNow(false), gotHash ? 300 : 900);
     startPoll();
   }
