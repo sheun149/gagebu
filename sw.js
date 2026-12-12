@@ -1,5 +1,5 @@
 /* 우리집 가계부 서비스워커 — 오프라인에서도 앱이 열립니다. */
-const CACHE = 'woorijip-gagebu-v3-0';
+const CACHE = 'woorijip-gagebu-v3-1';
 const ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,8 @@ const ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './favicon.png'
 ];
 
 self.addEventListener('install', event => {

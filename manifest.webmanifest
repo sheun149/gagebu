@@ -4,17 +4,42 @@
   "description": "부부가 함께 쓰는 우리집 가계부 — 달력, 자동 분류, 고정·변동·필수·선택 분석",
   "lang": "ko",
   "dir": "ltr",
-  "start_url": "./?v=2",
+  "start_url": "./?v=3",
   "scope": "./",
   "id": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#F4F6F9",
   "theme_color": "#F4F6F9",
-  "categories": ["finance", "productivity", "lifestyle"],
+  "categories": [
+    "finance",
+    "productivity",
+    "lifestyle"
+  ],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "favicon.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
