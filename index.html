@@ -64,21 +64,47 @@
   }
   .fab svg{width:16px;height:16px}
 
-  /* ── 요약 (입금/지출/잔액) ── */
+  /* ── 요약 벤토 (비대칭 2열 · 왼쪽 잔액 크게 / 오른쪽 입금·지출) ── */
   .summary{
-    margin:0 12px 8px;background:var(--card);border-radius:14px;padding:9px 2px 10px;flex:none;
-    display:grid;grid-template-columns:1fr 1fr 1fr;
+    margin:0 12px 8px;flex:none;
+    display:grid;grid-template-columns:1.42fr 1fr;grid-template-rows:1fr 1fr;gap:7px;height:120px;
+  }
+  .bnBig{
+    grid-row:1/3;position:relative;overflow:hidden;min-width:0;border-radius:16px;height:100%;
+    padding:10px 12px;display:flex;flex-direction:column;
+    background:radial-gradient(circle at 112% -6%,rgba(49,130,246,.16),rgba(49,130,246,0) 62%),var(--card);
     box-shadow:0 1px 2px rgba(23,31,40,.04),0 4px 14px rgba(23,31,40,.045);
   }
-  .sum-item{padding:0 11px;border-right:1px solid var(--line);min-width:0}
-  .sum-item:last-child{border-right:0}
-  .sum-item .lb{font-size:10px;color:var(--ink3);display:block;margin-bottom:3px;font-weight:600}
-  .sum-item .lb em{font-style:normal;font-size:9px;color:#B4BCC7;font-weight:500;margin-left:2px}
-  .sum-item .vl{font-size:14px;font-weight:700;letter-spacing:-.04em;white-space:nowrap;display:block}
-  .sum-item .vl small{font-size:9.5px;font-weight:600;color:var(--ink3);margin-left:1px}
-  .sum-item.inc .vl{color:var(--blue)}
-  .sum-item.bal .vl{color:var(--ink)}
-  .sum-item.bal.neg .vl{color:var(--red)}
+  .bnLb{position:relative;z-index:1;display:block;font-size:9.5px;font-weight:700;color:var(--ink3)}
+  .bnBal{position:relative;z-index:1;display:block;margin-top:2px;font-size:21px;font-weight:800;letter-spacing:-.055em;line-height:1.3;color:var(--ink);white-space:nowrap}
+  .bnBal.sm{font-size:17.5px}
+  .bnBal small{font-size:10px;font-weight:700;color:var(--ink3);margin-left:1px;letter-spacing:0}
+  .bnBig.neg .bnBal{color:var(--red)}
+  .bnDaily{position:relative;z-index:1;display:block;margin-top:2px;font-size:9.2px;font-weight:600;color:var(--ink3);white-space:nowrap}
+  .bnDaily b{font-weight:800;color:var(--ink2)}
+  .bnRateRow{position:relative;z-index:1;display:flex;align-items:baseline;gap:3px;margin-top:auto}
+  .bnRateRow span{font-size:8.6px;font-weight:600;color:var(--ink3)}
+  .bnRateRow b{margin-left:auto;font-size:11px;font-weight:800;color:var(--blue);letter-spacing:-.03em}
+  .bnGauge{position:relative;z-index:1;height:5px;border-radius:3px;background:#EBF0F7;overflow:hidden;margin:4px 0 3px}
+  .bnGauge i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#5B9BF8,#3182F6)}
+  .bnLeft{position:relative;z-index:1;display:block;font-size:8.4px;font-weight:600;color:#AEB7C2;white-space:nowrap}
+  .bnMini{
+    min-width:0;background:var(--card);border-radius:16px;padding:7px 11px;height:100%;
+    display:flex;flex-direction:column;justify-content:center;
+    box-shadow:0 1px 2px rgba(23,31,40,.04),0 4px 14px rgba(23,31,40,.045);
+  }
+  .bnMini .lb{display:flex;align-items:center;gap:4px;font-size:9.5px;line-height:1.2;font-weight:700;color:var(--ink3);white-space:nowrap}
+  .bnMini .lb i{width:5px;height:5px;border-radius:50%;display:block;flex:none}
+  .bnMini .vl{display:block;margin-top:1px;font-size:12.5px;font-weight:800;letter-spacing:-.045em;line-height:1.3;white-space:nowrap}
+  .bnMini .vl.sm{font-size:11px}
+  .bnMini .vl small{font-size:8.5px;font-weight:700;color:var(--ink3);margin-left:1px;letter-spacing:0}
+  .bnMini .sb{display:block;font-size:8px;line-height:1.2;font-weight:600;color:#AEB7C2}
+  .bnMini.inc{background:linear-gradient(152deg,#EDF4FF,#FFFFFF 66%)}
+  .bnMini.inc .lb i{background:var(--blue);box-shadow:0 0 0 2.5px var(--blue-soft)}
+  .bnMini.inc .vl{color:var(--blue)}
+  .bnMini.exp{background:linear-gradient(152deg,#FFF3F4,#FFFFFF 66%)}
+  .bnMini.exp .lb i{background:var(--red);box-shadow:0 0 0 2.5px var(--red-soft)}
+  .bnMini.exp .vl{color:var(--ink)}
 
   /* ── 월간 달력 ── */
   .calwrap{
@@ -201,25 +227,34 @@
   .bh{display:flex;align-items:center;margin-bottom:8px}
   .bh h3{margin:0;font-size:12.5px;font-weight:700;letter-spacing:-.03em}
   .bh .num{margin-left:auto;font-size:10.5px;color:var(--ink3);font-weight:600}
-  .metric{margin-bottom:11px}
-  .metric:last-child{margin-bottom:0}
-  .mline{display:flex;align-items:baseline;gap:4px;margin-bottom:5px}
-  .mline .k{display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;color:var(--ink3)}
-  .mline .k em{width:6px;height:6px;border-radius:2px;display:block;font-style:normal}
-  .mline .v{font-size:11.5px;font-weight:700;letter-spacing:-.02em}
-  .mline .p{font-size:10px;font-weight:600;color:var(--ink3);margin-left:1px}
-  .mline .gap{margin-left:auto}
-  .bar{height:7px;border-radius:4px;background:var(--line);display:flex;overflow:hidden;gap:2px}
-  .bar i{display:block;height:100%;border-radius:4px}
-  .bar i.f{background:linear-gradient(90deg,#2F6FE0,#3182F6)}
-  .bar i.v{background:linear-gradient(90deg,#4FD2BE,#00C2A8)}
-  .bar i.e{background:linear-gradient(90deg,#3B6FD4,#5B93F0)}
-  .bar i.o{background:linear-gradient(90deg,#FFC24B,#FF9F1C)}
-  .cutline{display:flex;align-items:center;gap:6px;margin-top:7px;background:linear-gradient(90deg,#FFF8EC,#FFFCF7);border:1px solid #FFE8C4;border-radius:9px;padding:5px 9px}
-  .cutlist{font-size:9px;color:#B08A45;font-weight:500;line-height:1.35;word-break:keep-all;margin:-3px 0 0;padding:0 10px 1px;letter-spacing:-.02em}
-  .cutline .cl{font-size:10px;font-weight:600;color:#8A6218}
-  .cutline b{margin-left:auto;font-size:13px;font-weight:800;color:#E07A00;letter-spacing:-.04em}
-  .cutline .wx{font-size:9px;color:#B08A45;font-weight:500}
+  /* 지출 구조 · 2열 벤토 타일 */
+  .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .stile{min-width:0;background:#F7F9FC;border-radius:12px;padding:9px 10px 10px}
+  .stile .sll{display:block;font-size:9.5px;font-weight:700;color:var(--ink3);white-space:nowrap;letter-spacing:-.01em}
+  .strow{display:flex;align-items:baseline;gap:3px;margin-top:3px}
+  .strow b{font-size:20px;font-weight:800;letter-spacing:-.055em;line-height:1.28;color:var(--ink);white-space:nowrap}
+  .strow b i{font-style:normal;font-size:10.5px;font-weight:800;margin-left:1px;letter-spacing:0}
+  .strow em{margin-left:auto;font-style:normal;font-size:8.8px;font-weight:700;color:var(--ink3);white-space:nowrap}
+  .stbar{height:7px;border-radius:4px;background:#E7ECF3;display:flex;gap:2px;overflow:hidden;margin:6px 0 5px}
+  .stbar i{display:block;height:100%;border-radius:4px}
+  .stbar i.f{background:linear-gradient(90deg,#2F6FE0,#3182F6)}
+  .stbar i.v{background:linear-gradient(90deg,#4FD2BE,#00C2A8)}
+  .stbar i.e{background:linear-gradient(90deg,#3B6FD4,#5B93F0)}
+  .stbar i.o{background:linear-gradient(90deg,#FFC24B,#FF9F1C)}
+  .stk{display:flex;gap:4px;font-size:8.6px;font-weight:600;color:var(--ink3);white-space:nowrap}
+  .stk b{font-weight:700;color:var(--ink2);letter-spacing:-.02em}
+  .stk .r{margin-left:auto}
+  /* 줄일 수 있는 돈 · 전체 너비 앰버 카드 */
+  .cutcard{
+    margin-bottom:7px;border-radius:16px;padding:11px 13px 12px;border:1px solid #FFE8C4;
+    background:linear-gradient(135deg,#FFF8EC,#FFFDF8 64%);
+    box-shadow:0 1px 2px rgba(23,31,40,.03),0 4px 14px rgba(245,166,35,.10);
+  }
+  .cutTop{display:flex;align-items:baseline;gap:6px}
+  .cutTop .cl{font-size:11.5px;font-weight:700;color:#8A6218;letter-spacing:-.02em}
+  .cutTop b{margin-left:auto;font-size:17.5px;font-weight:800;color:#E07A00;letter-spacing:-.05em;white-space:nowrap}
+  .cutTop b i{font-style:normal;font-size:10px;font-weight:800;margin-left:1px;letter-spacing:0}
+  .cutSub{margin-top:3px;font-size:9px;font-weight:600;color:#B08A45;line-height:1.4;word-break:keep-all}
 
   /* 비교 표 */
   .chead{display:flex;align-items:center;gap:6px;margin-bottom:7px}
@@ -682,9 +717,16 @@
   </header>
 
   <section class="summary">
-    <div class="sum-item inc"><span class="lb">입금<em>(수입)</em></span><span class="vl" id="s-inc"></span></div>
-    <div class="sum-item exp"><span class="lb">지출</span><span class="vl" id="s-exp"></span></div>
-    <div class="sum-item bal" id="s-balwrap"><span class="lb">잔액</span><span class="vl" id="s-bal"></span></div>
+    <div class="bnBig" id="s-balwrap">
+      <span class="bnLb">이번 달 잔액</span>
+      <b class="bnBal" id="s-bal"></b>
+      <span class="bnDaily" id="s-daily"></span>
+      <div class="bnRateRow"><span>지출률</span><b id="s-rate">0%</b></div>
+      <div class="bnGauge"><i id="s-gauge" style="width:0%"></i></div>
+      <span class="bnLeft" id="s-left"></span>
+    </div>
+    <div class="bnMini inc"><span class="lb"><i></i>입금</span><b class="vl" id="s-inc"></b><span class="sb">이번 달</span></div>
+    <div class="bnMini exp"><span class="lb"><i></i>지출</span><b class="vl" id="s-exp"></b><span class="sb">이번 달</span></div>
   </section>
 
   <section class="calwrap">
@@ -1174,7 +1216,7 @@ const SEED_RAW = [
   const V2_SYNC_KEY = 'woorijip-gagebu-v2-sync';
   const OLD_KEY = 'woorijip-gagebu-v1';
   const OLD_SYNC_KEY = 'woorijip-gagebu-sync';
-  const APP_VERSION = 'v3.6';
+  const APP_VERSION = 'v3.7';
 
   /* 기본 연결값 없음 — 설정에 직접 넣거나 공유 링크로 받아야만 연결됩니다. */
   const DEFAULT_SYNC = { url: '', key: '', room: '' };
@@ -1528,10 +1570,26 @@ const SEED_RAW = [
   /* ══════════════════ 렌더: 요약 · 달력 · 내역 ══════════════════ */
   function renderSummary() {
     const t = totals(state.mo);
-    $('#s-inc').innerHTML = (t.inc ? '+' : '') + num(t.inc) + '<small>원</small>';
-    $('#s-exp').innerHTML = (t.exp ? '-' : '') + num(t.exp) + '<small>원</small>';
-    $('#s-bal').innerHTML = (t.bal > 0 ? '+' : '') + num(t.bal) + '<small>원</small>';
+    const dayCnt = state.mo === CUR_MO ? Math.max(1, TODAY_DAY) : daysIn(state.mo);
+    const daily = dayCnt ? Math.round(t.exp / dayCnt) : 0;
+    const rate = t.inc > 0 ? pct(t.exp, t.inc) : 0;
+    const balTxt = (t.bal > 0 ? '+' : '') + num(t.bal);
+    const $bal = $('#s-bal');
+    $bal.innerHTML = balTxt + '<small>원</small>';
+    $bal.classList.toggle('sm', balTxt.length > 11);
     $('#s-balwrap').classList.toggle('neg', t.bal < 0);
+    $('#s-daily').innerHTML = '하루 평균 <b>' + num(daily) + '원</b>';
+    $('#s-rate').textContent = t.inc > 0 ? rate + '%' : (t.exp ? '—' : '0%');
+    $('#s-gauge').style.width = Math.min(100, Math.max(0, rate)) + '%';
+    $('#s-left').textContent = t.inc > 0
+      ? (t.bal < 0 ? '수입보다 많이 썼어요' : '남은 비율 ' + Math.max(0, 100 - rate) + '%')
+      : '입금을 넣으면 지출률이 보여요';
+    const incTxt = (t.inc ? '+' : '') + num(t.inc), expTxt = (t.exp ? '-' : '') + num(t.exp);
+    const $inc = $('#s-inc'), $exp = $('#s-exp');
+    $inc.innerHTML = incTxt + '<small>원</small>';
+    $exp.innerHTML = expTxt + '<small>원</small>';
+    $inc.classList.toggle('sm', incTxt.length > 11);
+    $exp.classList.toggle('sm', expTxt.length > 11);
   }
 
   function renderCalendar() {
@@ -1907,19 +1965,29 @@ const SEED_RAW = [
     const tops = Object.entries(optTop).sort((a, b) => b[1] - a[1]).slice(0, 3)
       .map(([k, v]) => (catIx(k) >= 0 ? CATS[catIx(k)].k : k) + ' ' + shortWon(v)).join(' · ');
     const fP = pct(fixed, t.exp), eP = pct(ess, t.exp);
+    const vP = t.exp ? 100 - fP : 0, oP = t.exp ? 100 - eP : 0;
+    const seg = (c, w) => w > 0 ? '<i class="' + c + '" style="width:' + w + '%"></i>' : '';
     return '<div class="block">'
       + '<div class="bh"><h3>이번 달 지출 구조</h3><span class="num">' + monthLabel(state.mo) + ' · 지출 ' + num(t.exp) + '원</span></div>'
-      + '<div class="metric">'
-      + '<div class="mline"><span class="k"><em style="background:#3182F6"></em>고정비</span><b class="v">' + num(fixed) + '</b><span class="p">' + fP + '%</span>'
-      + '<span class="k gap"><em style="background:#00C2A8"></em>변동비</span><b class="v">' + num(variable) + '</b><span class="p">' + (100 - fP) + '%</span></div>'
-      + '<div class="bar"><i class="f" style="width:' + fP + '%"></i><i class="v" style="width:' + (100 - fP) + '%"></i></div>'
+      + '<div class="sgrid">'
+      + '<div class="stile" id="st-fx">'
+      + '<span class="sll">고정비 · 변동비</span>'
+      + '<div class="strow"><b>' + fP + '<i>%</i></b><em>고정비</em></div>'
+      + '<div class="stbar">' + seg('f', fP) + seg('v', vP) + '</div>'
+      + '<div class="stk"><span>고정 <b>' + num(fixed) + '</b></span><span class="r">변동 <b>' + num(variable) + '</b></span></div>'
       + '</div>'
-      + '<div class="metric">'
-      + '<div class="mline"><span class="k"><em style="background:#3B6FD4"></em>필수</span><b class="v">' + num(ess) + '</b><span class="p">' + eP + '%</span>'
-      + '<span class="k gap"><em style="background:#FF9F1C"></em>선택</span><b class="v">' + num(opt) + '</b><span class="p">' + (100 - eP) + '%</span></div>'
-      + '<div class="bar"><i class="e" style="width:' + eP + '%"></i><i class="o" style="width:' + (100 - eP) + '%"></i></div>'
-      + '<div class="cutline"><span class="cl">줄일 수 있는 돈</span><b>' + num(opt) + '원</b></div>'
-      + (tops ? '<div class="cutlist">' + tops + '</div>' : '')
+      + '<div class="stile" id="st-es">'
+      + '<span class="sll">필수 · 선택</span>'
+      + '<div class="strow"><b>' + eP + '<i>%</i></b><em>필수</em></div>'
+      + '<div class="stbar">' + seg('e', eP) + seg('o', oP) + '</div>'
+      + '<div class="stk"><span>필수 <b>' + num(ess) + '</b></span><span class="r">선택 <b>' + num(opt) + '</b></span></div>'
+      + '</div>'
+      + '</div></div>'
+      + '<div class="cutcard" id="cutcard">'
+      + '<div class="cutTop"><span class="cl">줄일 수 있는 돈</span><b>' + num(opt) + '<i>원</i></b></div>'
+      + '<div class="cutSub">' + (opt
+          ? '선택 지출 ' + oP + '%' + (tops ? ' · ' + tops : '')
+          : (t.exp ? '이번 달은 선택 지출이 없어요' : '이번 달 지출이 아직 없어요'))
       + '</div></div>';
   }
 
