@@ -1658,15 +1658,18 @@ const SEED_RAW = [
     const gap = n <= 9 ? 3 : 2;
     const step = n <= 12 ? 1 : Math.ceil(n / 8);
     const bars = rows.map(r => {
-      const hi = Math.max(2, Math.round(r.inc / max * H));
-      const he = Math.max(2, Math.round(r.exp / max * H));
+      const hi = r.inc ? Math.max(2, Math.round(r.inc / max * H)) : 0;
+      const he = r.exp ? Math.max(2, Math.round(r.exp / max * H)) : 0;
       return '<div class="tcol' + (r.m === state.mo ? ' on' : '') + '">'
-        + '<div class="tbars"><i class="i" style="height:' + hi + 'px;width:' + bw + 'px"></i><i class="e" style="height:' + he + 'px;width:' + bw + 'px"></i></div>'
+        + '<div class="tbars">'
+        + (hi ? '<i class="i" style="height:' + hi + 'px;width:' + bw + 'px"></i>' : '')
+        + (he ? '<i class="e" style="height:' + he + 'px;width:' + bw + 'px"></i>' : '')
+        + '</div>'
         + '</div>';
     }).join('');
     const labels = rows.map((r, j) => {
       const on = r.m === state.mo;
-      const txt = (j % step === 0 || j === n - 1) ? Number(r.m.slice(5)) + '월' : '';
+      const txt = (j % step === 0 || j === n - 1) ? (n > 12 ? r.m.slice(2, 4) + '.' + r.m.slice(5, 7) : Number(r.m.slice(5)) + '월') : '';
       return '<span class="' + (on ? 'on' : '') + '">' + txt + '</span>';
     }).join('');
     const curSel = state.tRange === 'c';
