@@ -368,6 +368,7 @@
     .sync #syncPillText{max-width:66px}
   }
   .drow{width:100%;text-align:left}
+  .dstep .dval{cursor:pointer}
   .drow .db{text-align:left}
   .drow .da{margin-left:auto}
   .sync.warn i{background:var(--amber);box-shadow:0 0 0 3px var(--amber-soft)}
@@ -562,7 +563,7 @@
         <span class="fl">날짜</span>
         <div class="dstep">
           <button id="dPrev" aria-label="하루 전">‹</button>
-          <button class="dval" id="dVal">2026.12.12 (토)</button>
+          <label class="dval" id="dVal" for="fDateNative">2026.12.12 (토)</label>
           <button id="dNext" aria-label="하루 뒤">›</button>
         </div>
         <input type="date" id="fDateNative" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none">
@@ -1631,6 +1632,8 @@ const SEED_RAW = [
     const p = fs.date.split('-');
     const dow = DOW[new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])).getDay()];
     $('#dVal').innerHTML = p[0] + '.' + p[1] + '.' + p[2] + ' <u>' + dow + '</u>';
+    const nat = $('#fDateNative');
+    if (nat) nat.value = fs.date;
   }
 
   function drawFormCats() {
@@ -1795,12 +1798,6 @@ const SEED_RAW = [
   $('#fSave').onclick = saveForm;
   $('#dPrev').onclick = () => shiftDate(-1);
   $('#dNext').onclick = () => shiftDate(1);
-  $('#dVal').onclick = () => {
-    const n = $('#fDateNative');
-    n.value = fs.date;
-    if (typeof n.showPicker === 'function') { try { n.showPicker(); return; } catch (e) { } }
-    n.focus(); n.click();
-  };
   $('#fDateNative').addEventListener('change', e => {
     if (/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)) { fs.date = e.target.value; drawDate(); }
   });
