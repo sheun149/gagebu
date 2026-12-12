@@ -561,32 +561,30 @@
   .vbb.on{background:#E8F1FF;color:#1F63D6;box-shadow:inset 0 0 0 1px #BFD8FD}
   .vcap{font-size:10px;font-weight:600;color:var(--ink3);margin:-3px 0 5px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .vrow{
-    display:grid;grid-template-columns:minmax(0,1fr) auto 30px;column-gap:6px;row-gap:3px;align-items:center;
-    width:100%;text-align:left;padding:6px 0 5px;border-top:1px solid #F5F7F9;
+    display:grid;grid-template-columns:minmax(0,1fr) auto 30px 46px;column-gap:5px;row-gap:2px;align-items:center;
+    width:100%;text-align:left;padding:7px 0 6px;border-top:1px solid #F5F7F9;
   }
   .vrow:active{background:#F7F9FC}
   .vrow.open{background:#F7F9FC;border-radius:10px;padding-left:6px;padding-right:6px;border-top-color:transparent}
-  .vfoot{display:flex;align-items:center;gap:7px;grid-column:1/-1;margin-top:1px;justify-content:flex-end}
-  .vdiff{flex:none;width:70px;text-align:right;font-size:8.8px;font-weight:800;letter-spacing:-.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
-  .vdiff.up{color:var(--up)}
-  .vdiff.dn{color:var(--down)}
-  .vdiff.eq{color:#B4BCC7;font-weight:600;font-size:8.5px}
+  /* v3.5: 전월 대비 변동 금액을 금액 오른쪽에 (퍼센트 오른쪽 끝, 오른쪽 정렬 고정폭) */
+  .vchg{flex:none;width:46px;text-align:right;font-size:9px;font-weight:800;letter-spacing:-.045em;white-space:nowrap;font-variant-numeric:tabular-nums;color:#B9C1CB}
+  .vchg.up{color:var(--up)}
+  .vchg.dn{color:var(--down)}
   .vname{display:flex;align-items:center;gap:4px;row-gap:3px;flex-wrap:wrap;font-size:11.5px;font-weight:700;color:var(--ink2);white-space:normal;min-width:0;line-height:1.25}
   .vname em{width:6px;height:6px;border-radius:2px;flex:none;display:block;margin-right:1px}
   .vname .vn{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
   .vbd{
-    flex:none;display:inline-flex;align-items:center;height:15px;padding:0 4px;border-radius:4px;
+    flex:none;display:inline-flex;align-items:center;height:15px;padding:0 4.5px;border-radius:4px;
     font-size:8.5px;font-weight:800;letter-spacing:-.04em;line-height:1;white-space:nowrap;
   }
-  .vbd.tap{cursor:pointer;padding-right:3px}
+  .vbd.tap{cursor:pointer}
   .vbd.tap:active{filter:brightness(.94)}
-  .vbd .cv{font-style:normal;font-size:7.5px;font-weight:700;opacity:.55;margin-left:2px;letter-spacing:0}
-  .vbd i{font-style:normal;font-weight:600;opacity:.55}
-  .vbd.fx{background:#EAF2FF;color:#2C6BE0}
-  .vbd.va{background:#E4F9F4;color:#00937E}
-  .vbd.es{background:#ECEFFE;color:#3B57C9}
-  .vbd.op{background:#FFF3E1;color:#B3740B}
-  .vbd.mix{background:#F1F4F8;color:#5A6B85}
+  .vbd i{font-style:normal;font-weight:600;opacity:.62}
+  .vbd.fx{background:#EEF2F7;color:#3B526B}
+  .vbd.va{background:#EAF5F2;color:#2B6A5A}
+  .vbd.es{background:#F0F0F8;color:#565073}
+  .vbd.op{background:#F8F3EC;color:#8A6238}
+  .vbd.mix{background:#F2F4F7;color:#6B7686}
   .vamt{font-size:11.5px;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
   .vamt small{font-size:8.8px;font-weight:600;color:var(--ink3);margin-left:1px}
   .vpct{width:30px;flex:none;text-align:right;font-size:10px;font-weight:700;color:var(--ink3)}
@@ -597,7 +595,7 @@
   .vsubs{position:relative;padding:0 0 4px 13px}
   .vsubs::before{content:'';position:absolute;left:4.5px;top:1px;bottom:11px;width:1px;background:#E8EDF4;border-radius:1px}
   .vsrow{
-    position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;
+    position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto 46px;column-gap:5px;align-items:center;
     width:100%;text-align:left;padding:4px 2px 4px 0;border-top:1px solid #FBFCFD;border-radius:8px;
   }
   .vsrow::before{
@@ -612,19 +610,20 @@
     font-size:10.5px;font-weight:700;color:var(--ink3);line-height:1.25;
   }
   .vsname .vsn{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
-  .vsname .vbd{height:14px;font-size:8px;padding:0 3.5px}
-  .vsname .vbd.tap{padding-right:3px}
-  .vsname .vbd .cv{font-size:6px;margin-left:1.5px}
+  .vsname .vbd{height:14px;font-size:8px;padding:0 4px}
   .vsamt{font-size:10.5px;font-weight:700;letter-spacing:-.03em;white-space:nowrap;color:var(--ink2)}
   .vsamt small{font-size:8.4px;font-weight:600;color:#AEB7C2;margin-left:1px}
+  .vschg{width:46px;text-align:right;font-size:8.6px;font-weight:800;letter-spacing:-.045em;white-space:nowrap;font-variant-numeric:tabular-nums;color:#C2C9D2}
+  .vschg.up{color:var(--up)}
+  .vschg.dn{color:var(--down)}
   .itg{
     flex:none;display:inline-flex;align-items:center;height:13px;padding:0 3.5px;border-radius:4px;
     font-size:8px;font-weight:800;letter-spacing:-.04em;line-height:1;white-space:nowrap;
   }
-  .itg.fx{background:#EAF2FF;color:#2C6BE0}
-  .itg.va{background:#E4F9F4;color:#00937E}
-  .itg.es{background:#ECEFFE;color:#3B57C9}
-  .itg.op{background:#FFF3E1;color:#B3740B}
+  .itg.fx{background:#EEF2F7;color:#3B526B}
+  .itg.va{background:#EAF5F2;color:#2B6A5A}
+  .itg.es{background:#F0F0F8;color:#565073}
+  .itg.op{background:#F8F3EC;color:#8A6238}
   .itg:active{filter:brightness(.93)}
   .cinline .drow .ds{flex-wrap:wrap;row-gap:3px}
   .cinline .dchip{flex:none}
@@ -658,7 +657,7 @@
   .cinline .dpills button.on{background:var(--ink);color:#fff;box-shadow:none}
   .cinline .dsubs{padding:0 0 6px}
   .cinline .dchip{background:#fff;border-color:#EAEEF3;height:22px;font-size:9.2px}
-  .cilist{border-top:1px solid #EAEEF3;padding-top:2px;max-height:min(44vh,320px);overflow-y:auto;scrollbar-width:none}
+  .cilist{border-top:1px solid #EAEEF3;padding-top:2px;margin-top:6px;max-height:min(44vh,320px);overflow-y:auto;scrollbar-width:none}
   .cilist::-webkit-scrollbar{display:none}
   .cinline .drow{padding:6px 3px}
   .cinline .dempty{padding:16px 0 12px}
@@ -863,7 +862,7 @@
 
       <div class="sgroup">
         <div class="gt">앱</div>
-        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.4</span></div>
+        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.5</span></div>
         <div class="srow"><span class="sl">홈 화면</span><span class="sv">Safari 공유 → 홈 화면에 추가</span></div>
         <div class="snote">앱은 오프라인에서도 열리고, 기록은 이 기기에 먼저 저장된 뒤 공유가 켜져 있으면 남편 폰과 맞춰집니다.</div>
       </div>
@@ -1175,7 +1174,7 @@ const SEED_RAW = [
   const V2_SYNC_KEY = 'woorijip-gagebu-v2-sync';
   const OLD_KEY = 'woorijip-gagebu-v1';
   const OLD_SYNC_KEY = 'woorijip-gagebu-sync';
-  const APP_VERSION = 'v3.4';
+  const APP_VERSION = 'v3.5';
 
   const DEFAULT_SYNC = {
     url: 'https://oagkbgwttywmkyiilxnw.supabase.co',
@@ -1765,15 +1764,25 @@ const SEED_RAW = [
     if (state.mo !== CUR_MO) return true;
     return Number(e.d.slice(8, 10)) <= TODAY_DAY;
   }
-  function vdiffHTML(v, pv) {
-    if (!pv) return '<span class="vdiff eq">' + (v ? '전월 0원' : '—') + '</span>';
+  /* v3.5: 전월 대비 변동 금액 — 금액 오른쪽에 컴팩트하게 (10만↑은 ▲8.2만, 그 아래는 원 단위) */
+  function compactAmt(a) {
+    return a >= 100000 ? shortWon(a) : num(a);
+  }
+  function chgHTML(v, pv, cls) {
+    const c = cls || 'vchg';
+    if (!v && !pv) return '<span class="' + c + '">–</span>';
     const d = v - pv;
-    if (!d) return '<span class="vdiff eq">–</span>';
-    return '<span class="vdiff ' + (d > 0 ? 'up' : 'dn') + '">' + (d > 0 ? '▲ +' : '▼ -') + num(Math.abs(d)) + '</span>';
+    if (!d) return '<span class="' + c + '">–</span>';
+    return '<span class="' + c + ' ' + (d > 0 ? 'up' : 'dn') + '">' + (d > 0 ? '▲' : '▼') + compactAmt(Math.abs(d)) + '</span>';
   }
 
   /* v3.3: 행 안 배지를 누르면 그 범위 항목을 한 번에 고정/변동 · 필수/선택으로
      v3.4: 소분류 배지는 그 소분류 항목만. 선택창 없이 누를 때마다 바로 전환 */
+  /* 받침에 맞는 조사 (고정으로 · 필수로) */
+  function roP(w) {
+    const c = String(w).charCodeAt(String(w).length - 1);
+    return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 ? '으로' : '로';
+  }
   function applyBadge(k, isFx, val, s) {
     const list = expOf(state.mo).filter(e => e.m === k && (!s || subKey(e) === s));
     const now = Date.now();
@@ -1787,7 +1796,7 @@ const SEED_RAW = [
     if (!n) { toast('이미 모두 ' + label + '이에요'); return; }
     saveStore();
     renderAnalysis();
-    toast((s ? s + ' ' : '') + label + '으로 ' + n + '건 바꿨어요');
+    toast((s ? s + ' ' : '') + label + roP(label) + ' ' + n + '건 바꿨어요');
   }
   /* 배지 한 번 누를 때마다 전환 — 고정→변동, 변동→고정, 섞여 있으면 고정부터 */
   function toggleBadge(k, isFx, s) {
@@ -1806,18 +1815,16 @@ const SEED_RAW = [
     e.up = Date.now();
     saveStore();
     renderAnalysis();
-    toast((isFx ? (nv ? '고정' : '변동') : (nv ? '필수' : '선택')) + '으로 바꿨어요');
+    const lb = isFx ? (nv ? '고정' : '변동') : (nv ? '필수' : '선택');
+    toast(lb + roP(lb) + ' 바꿨어요');
   }
   function renderVolume() {
     const list = volFiltered(state.mo);
     const total = sum(list.map(e => e.a));
-    const agg = {}, mix = {}, subAgg = {};
+    const agg = {}, subAgg = {};
     list.forEach(e => {
       if (!e.m) return;
       agg[e.m] = (agg[e.m] || 0) + e.a;
-      const m = mix[e.m] || (mix[e.m] = { fx: 0, va: 0, es: 0, op: 0 });
-      if (e.fx) m.fx += e.a; else m.va += e.a;
-      if (e.es) m.es += e.a; else m.op += e.a;
       const sk = subKey(e);
       const g = subAgg[e.m] || (subAgg[e.m] = {});
       const sm = g[sk] || (g[sk] = { a: 0, fx: 0, va: 0, es: 0, op: 0 });
@@ -1826,7 +1833,6 @@ const SEED_RAW = [
       if (e.es) sm.es += e.a; else sm.op += e.a;
     });
     const rows = Object.entries(agg).sort((a, b) => b[1] - a[1]);
-    const empty = { fx: 0, va: 0, es: 0, op: 0 };
     const B1 = { fx: ['fx', '고정'], va: ['va', '변동'], es: ['es', '필수'], op: ['op', '선택'] };
     function vBadge(m, a, b, k, s) {
       const A = B1[a], B = B1[b];
@@ -1834,8 +1840,7 @@ const SEED_RAW = [
       const grp = A[0] === 'fx' ? 'fx' : 'es';
       const ds = s ? ' data-s="' + esc(s) + '"' : '';
       const cls = c => 'vbd ' + c + ' tap';
-      const at = '<em class="cv">⇄</em>';
-      const wrap = (c, html) => '<span class="' + cls(c) + '" data-g="' + grp + '" data-k="' + esc(k) + '"' + ds + '>' + html + at + '</span>';
+      const wrap = (c, html) => '<span class="' + cls(c) + '" data-g="' + grp + '" data-k="' + esc(k) + '"' + ds + '>' + html + '</span>';
       if (!m[B[0]]) return wrap(A[0], A[1]);
       if (!m[A[0]]) return wrap(B[0], B[1]);
       if (m[A[0]] > m[B[0]]) return wrap(A[0], A[1] + '<i>·' + B[1] + '</i>');
@@ -1843,30 +1848,35 @@ const SEED_RAW = [
       return wrap('mix', A[1] + '·' + B[1]);
     }
     const pm = prevMonthOf(state.mo);
-    const prevAgg = {};
-    expOf(pm).filter(passFilter).filter(prevCutOk).forEach(e => { prevAgg[e.m] = (prevAgg[e.m] || 0) + e.a; });
+    const prevAgg = {}, prevSubAgg = {};
+    expOf(pm).filter(passFilter).filter(prevCutOk).forEach(e => {
+      prevAgg[e.m] = (prevAgg[e.m] || 0) + e.a;
+      const sk = subKey(e);
+      const g = prevSubAgg[e.m] || (prevSubAgg[e.m] = {});
+      g[sk] = (g[sk] || 0) + e.a;
+    });
     const body = rows.length ? rows.map(([k, v]) => {
       const i = catIx(k), p = pct(v, total), col = i >= 0 ? pal[i] : '#8B95A1';
-      const m = mix[k] || empty;
       const pv = prevAgg[k] || 0;
       const subs = Object.entries(subAgg[k] || {}).sort((a, b) => b[1].a - a[1].a);
       const subHTML = subs.length ? '<div class="vsubs">' + subs.map(([s, sm]) => {
         const on = state.inlineK === k && state.inlineSub === s && state.inlineSrc === 'vol' && state.inlineMo === state.mo;
+        const spv = (prevSubAgg[k] || {})[s] || 0;
         return '<button class="vsrow' + (on ? ' open' : '') + '" data-k="' + esc(k) + '" data-s="' + esc(s) + '">'
           + '<span class="vsname"><span class="vsn">' + esc(s) + '</span>'
           + vBadge(sm, 'fx', 'va', k, s) + vBadge(sm, 'es', 'op', k, s)
           + '</span>'
           + '<span class="vsamt">' + num(sm.a) + '<small>원</small></span>'
+          + chgHTML(sm.a, spv, 'vschg')
           + '</button>';
       }).join('') + '</div>' : '';
       return '<div class="cwrap vwrap" data-k="' + esc(k) + '" data-src="vol">'
         + '<button class="vrow" data-k="' + esc(k) + '">'
         + '<span class="vname"><em style="background:' + col + '"></em>'
         + '<span class="vn">' + (i >= 0 ? CATS[i].k : esc(k)) + '</span>'
-        + vBadge(m, 'fx', 'va', k) + vBadge(m, 'es', 'op', k)
         + '</span>'
         + '<span class="vamt">' + num(v) + '<small>원</small></span><span class="vpct">' + p + '%</span>'
-        + '<span class="vfoot">' + vdiffHTML(v, pv) + '</span>'
+        + chgHTML(v, pv)
         + '</button>'
         + subHTML
         + '<div class="cinline"></div>'
@@ -1884,7 +1894,7 @@ const SEED_RAW = [
       + '<div class="vcap">' + monthLabel(state.mo) + ' · ' + num(total) + '원' + (filterOn() ? ' · ' + filterLabel() : '') + '</div>'
       + body
       + '<div class="note"><i></i>' + (filterOn() ? filterLabel() + ' ' : '') + list.length + '건 · ' + (rows.length ? rows.length + '개 카테고리 · 고른 조건 합계 기준 비중 · 배지는 비중 큰 쪽' : '비중') + prevSame + '</div>'
-      + (rows.length ? '<div class="lg" style="margin-top:2px;justify-content:flex-start">소분류를 누르면 그 소분류 내역만 펼쳐져요 · 배지를 누르면 고정↔변동·필수↔선택으로 바로 바뀌어요</div>' : '')
+      + (rows.length ? '<div class="lg" style="margin-top:2px;justify-content:flex-start">소분류를 누르면 그 소분류 내역만 펼쳐져요 · 소분류 배지를 누르면 고정↔변동·필수↔선택으로 바로 바뀌어요 · 오른쪽 ▼▲는 지난달 같은 기간 대비</div>' : '')
       + '</div>';
   }
 
@@ -2096,15 +2106,12 @@ const SEED_RAW = [
     const all = inlineItems(k, mo, src, null);
     const items = sub ? all.filter(e => subKey(e) === sub) : all;
     const total = sum(items.map(e => e.a));
-    const months = src === 'vol' ? lastNMonths(state.mo, 6) : lastNMonths(state.mo, state.range);
-    const pills = months.map(m => '<button data-mo="' + m + '" class="' + (m === mo ? 'on' : '') + '">' + Number(m.slice(5)) + '월</button>').join('');
-    const subMap = {};
-    all.forEach(e => { const sk = subKey(e); subMap[sk] = (subMap[sk] || 0) + e.a; });
-    const subs = Object.entries(subMap).sort((a, b) => b[1] - a[1]);
-    let chips = '';
-    if (sub || subs.length > 1) {
-      if (sub) chips += '<button class="dchip" data-s="">전체<b>' + shortWon(sum(all.map(e => e.a))) + '</b></button>';
-      chips += subs.map(([s, v]) => '<button class="dchip' + (s === sub ? ' on' : '') + '" data-s="' + esc(s) + '">' + esc(s) + '<b>' + shortWon(v) + '</b></button>').join('');
+    /* v3.5: 펼짐 카드는 보고 있는 그 달 항목만 — 달 전환 줄·소분류 필터 줄 삭제.
+       6개월 표(스파크라인)는 누를 달 칸이 없어 거기서만 달 줄을 남긴다. */
+    let pills = '';
+    if (src === 'cmp' && state.range === 6) {
+      const months = lastNMonths(state.mo, state.range);
+      pills = '<div class="dpills">' + months.map(m => '<button data-mo="' + m + '" class="' + (m === mo ? 'on' : '') + '">' + Number(m.slice(5)) + '월</button>').join('') + '</div>';
     }
     const fl = src === 'vol' && filterOn() ? ' · ' + filterLabel() : '';
     const rows = items.length ? items.map(e => {
@@ -2122,8 +2129,7 @@ const SEED_RAW = [
     return '<div class="cinh"><b>' + ti + ' · ' + monthLabel(mo) + '</b>'
       + '<span class="m">' + (items.length ? items.length + '건 · ' + won(total) + fl : '내역 없음') + '</span>'
       + '<button class="x" data-x="1">접기</button></div>'
-      + '<div class="dpills">' + pills + '</div>'
-      + (chips ? '<div class="dsubs">' + chips + '</div>' : '')
+      + pills
       + '<div class="cilist">' + rows + '</div>';
   }
   function bindInline(p, k, mo, src, sub) {
