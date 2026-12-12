@@ -3012,21 +3012,43 @@ const SEED_RAW = [
     const key = $('#setKey').value.trim();
     const changed = room !== SYNC.cfg.room || url !== SYNC.cfg.url || key !== SYNC.cfg.key;
     SYNC.cfg.room = room; SYNC.cfg.url = url; SYNC.cfg.key = key;
-    /* 직접 입력해 세 값이 다 채워지면 공유를 켭니다 (기본값은 없음) */
-    if (url && key && room) SYNC.cfg.enabled = true;
     if (changed) SYNC.mode = 'doc';
     saveSyncCfg();
     return changed;
   }
-  ['#setRoom', '#setUrl', '#setKey'].forEach(s => $(s).addEventListener('change', () => { applySyncInputs(); syncNow(true); }));
-  $('#syncNowBtn').onclick = () => { applySyncInputs(); syncNow(true); };
-  $('#syncOffBtn').onclick = () => {
+  function syncReady() { return !!(SYNC.cfg.url && SYNC.cfg.key && SYNC.cfg.room); }
+  function needInputs() { toast('방 코드·Supabase URL·anon 키를 먼저 입력해 주세요'); }
+  ['#setRoom', '#setUrl', '#setKey'].forEach(s => $(s).addEventListener('change', () => { applySyncInputs(); if (SYNC.cfg.enabled) syncNow(true); }));
+  $('#syncNowBtn').onclick = () => {
     applySyncInputs();
-    SYNC.cfg.enabled = !SYNC.cfg.enabled;
+    if (!SYNC.cfg.enabled) {
+      if (!syncReady()) { needInputs(); return; }
+      SYNC.cfg.enabled = true;
+      saveSyncCfg();
+      fillSettings();
+    }
+    syncNow(true);
+  };
+  $('#syncOffBtn').onclick = () => {
+    const wasOn = SYNC.cfg.enabled;
+    applySyncInputs();
+    if (wasOn) {
+      SYNC.cfg.enabled = false;
+      saveSyncCfg();
+      fillSettings();
+      setStatus('off');
+      toast('공유를 껐어요 · 이 기기에만 저장');
+      return;
+    }
+    if (!SYNC.cfg.url || !SYNC.cfg.key || !SYNC.cfg.room) {
+      fillSettings();
+      toast('방 코드·Supabase URL·anon 키를 먼저 입력해 주세요');
+      return;
+    }
+    SYNC.cfg.enabled = true;
     saveSyncCfg();
     fillSettings();
-    if (SYNC.cfg.enabled) syncNow(true);
-    else { setStatus('off'); toast('공유를 껐어요 · 이 기기에만 저장'); }
+    syncNow(true);
   };
   $('#sqlToggle').onclick = () => {
     const box = $('#sqlBox');
@@ -3037,6 +3059,8 @@ const SEED_RAW = [
   $('#sqlCopyBtn').onclick = () => copyText(SQL, 'SQL을 복사했어요 · Supabase SQL Editor에 붙여넣고 RUN');
   $('#sqlDoneBtn').onclick = async () => {
     applySyncInputs();
+    if (!syncReady()) { needInputs(); return; }
+    if (!SYNC.cfg.enabled) { SYNC.cfg.enabled = true; saveSyncCfg(); fillSettings(); }
     try {
       const ok = await useRowsMode();
       if (ok) { toast('항목 단위 동기화로 연결했어요'); syncNow(true); }
@@ -3048,6 +3072,7 @@ const SEED_RAW = [
   };
   $('#shareLinkBtn').onclick = () => {
     applySyncInputs();
+    if (!syncReady()) { needInputs(); return; }
     const link = shareLink();
     window.__gagebuLastShareLink = link;
     copyText(link, '공유 링크를 복사했어요 · 남편 폰에 보내면 한 번에 연결돼요');
