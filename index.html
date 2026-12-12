@@ -480,6 +480,9 @@
   /* v3.9: 상단 바 경계선과 첫 카드가 붙지 않도록 여백 — 기록·분석 두 탭 모두 10px */
   .summary{margin-top:10px}
   .an.on{padding-top:10px}
+  /* v3.9: viewport-fit=cover로 화면 끝까지 그리게 되면서, 아래에서 올라오는 시트의 마지막 버튼이
+     홈 인디케이터 영역에 걸리지 않도록 시트 바닥에 safe-area 만큼 여백 */
+  .sheet{padding-bottom:env(safe-area-inset-bottom, 0px)}
   /* v3.8: 탭바를 맨 아래에 붙이지 않고 아래 여백을 넉넉히 — '기록 · 분석'이 홈 인디케이터 위로 올라옵니다 */
   .tabbar{
     height:auto;min-height:68px;
