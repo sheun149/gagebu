@@ -580,7 +580,7 @@
   }
   .vbd.tap{cursor:pointer;padding-right:3px}
   .vbd.tap:active{filter:brightness(.94)}
-  .vbd .cv{font-style:normal;font-size:6.5px;font-weight:700;opacity:.5;margin-left:2px}
+  .vbd .cv{font-style:normal;font-size:7.5px;font-weight:700;opacity:.55;margin-left:2px;letter-spacing:0}
   .vbd i{font-style:normal;font-weight:600;opacity:.55}
   .vbd.fx{background:#EAF2FF;color:#2C6BE0}
   .vbd.va{background:#E4F9F4;color:#00937E}
@@ -591,22 +591,45 @@
   .vamt small{font-size:8.8px;font-weight:600;color:var(--ink3);margin-left:1px}
   .vpct{width:30px;flex:none;text-align:right;font-size:10px;font-weight:700;color:var(--ink3)}
   .vbar{display:none}
-  .bmenu{
-    position:fixed;z-index:60;background:#fff;border-radius:12px;padding:8px 9px 9px;min-width:158px;
-    box-shadow:0 8px 26px rgba(15,20,25,.18),0 0 0 1px rgba(23,31,40,.06);
-  }
-  .bmenu .bmt{font-size:9.5px;font-weight:700;color:var(--ink3);letter-spacing:-.02em;margin-bottom:6px;white-space:nowrap}
-  .bmenu .bmb{display:flex;gap:5px}
-  .bmenu .bmb button{
-    flex:1;height:30px;border-radius:8px;background:#F2F4F7;color:#4E5968;font-size:11px;font-weight:800;letter-spacing:-.03em;
-  }
-  .bmenu .bmb button.fx.on{background:#EAF2FF;color:#1F63D6;box-shadow:inset 0 0 0 1px #BFD8FD}
-  .bmenu .bmb button.es.on{background:#ECEFFE;color:#3B57C9;box-shadow:inset 0 0 0 1px #C9D1F7}
-  .bmenu.fx .bmb button[data-v="1"].on{background:#EAF2FF;color:#2C6BE0;box-shadow:inset 0 0 0 1px #BFD8FD}
-  .bmenu.fx .bmb button[data-v="0"].on{background:#E4F9F4;color:#00937E;box-shadow:inset 0 0 0 1px #A9E7DC}
-  .bmenu.es .bmb button[data-v="1"].on{background:#ECEFFE;color:#3B57C9;box-shadow:inset 0 0 0 1px #C9D1F7}
-  .bmenu.es .bmb button[data-v="0"].on{background:#FFF3E1;color:#B3740B;box-shadow:inset 0 0 0 1px #F6DDB4}
   .vempty{padding:16px 0 12px;text-align:center;font-size:11px;color:#AEB7C2;font-weight:600}
+
+  /* ══════════ v3.4: 카테고리별 지출 → 소분류 트리 ══════════ */
+  .vsubs{position:relative;padding:0 0 4px 13px}
+  .vsubs::before{content:'';position:absolute;left:4.5px;top:1px;bottom:11px;width:1px;background:#E8EDF4;border-radius:1px}
+  .vsrow{
+    position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center;
+    width:100%;text-align:left;padding:4px 2px 4px 0;border-top:1px solid #FBFCFD;border-radius:8px;
+  }
+  .vsrow::before{
+    content:'';position:absolute;left:-10.5px;top:50%;width:4px;height:4px;margin-top:-2px;
+    border-radius:2px;background:#D9E1EA;
+  }
+  .vsrow:active{background:#F7F9FC}
+  .vsrow.open{background:#F2F7FE}
+  .vsrow.open::before{background:#3182F6}
+  .vsname{
+    display:flex;align-items:center;gap:4px;row-gap:3px;flex-wrap:wrap;min-width:0;
+    font-size:10.5px;font-weight:700;color:var(--ink3);line-height:1.25;
+  }
+  .vsname .vsn{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+  .vsname .vbd{height:14px;font-size:8px;padding:0 3.5px}
+  .vsname .vbd.tap{padding-right:3px}
+  .vsname .vbd .cv{font-size:6px;margin-left:1.5px}
+  .vsamt{font-size:10.5px;font-weight:700;letter-spacing:-.03em;white-space:nowrap;color:var(--ink2)}
+  .vsamt small{font-size:8.4px;font-weight:600;color:#AEB7C2;margin-left:1px}
+  .itg{
+    flex:none;display:inline-flex;align-items:center;height:13px;padding:0 3.5px;border-radius:4px;
+    font-size:8px;font-weight:800;letter-spacing:-.04em;line-height:1;white-space:nowrap;
+  }
+  .itg.fx{background:#EAF2FF;color:#2C6BE0}
+  .itg.va{background:#E4F9F4;color:#00937E}
+  .itg.es{background:#ECEFFE;color:#3B57C9}
+  .itg.op{background:#FFF3E1;color:#B3740B}
+  .itg:active{filter:brightness(.93)}
+  .cinline .drow .ds{flex-wrap:wrap;row-gap:3px}
+  .cinline .dchip{flex:none}
+  .cinline .dchip.on{background:var(--ink);color:#fff;border-color:transparent}
+  .cinline .dchip.on b{color:#fff}
 
   /* ══════════ v3.2: 월별 수입·지출 기간 선택 ══════════ */
   .trng button{height:21px;padding:0 6px;font-size:10px;letter-spacing:-.05em}
@@ -840,7 +863,7 @@
 
       <div class="sgroup">
         <div class="gt">앱</div>
-        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.3</span></div>
+        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.4</span></div>
         <div class="srow"><span class="sl">홈 화면</span><span class="sv">Safari 공유 → 홈 화면에 추가</span></div>
         <div class="snote">앱은 오프라인에서도 열리고, 기록은 이 기기에 먼저 저장된 뒤 공유가 켜져 있으면 남편 폰과 맞춰집니다.</div>
       </div>
@@ -1152,7 +1175,7 @@ const SEED_RAW = [
   const V2_SYNC_KEY = 'woorijip-gagebu-v2-sync';
   const OLD_KEY = 'woorijip-gagebu-v1';
   const OLD_SYNC_KEY = 'woorijip-gagebu-sync';
-  const APP_VERSION = 'v3.3';
+  const APP_VERSION = 'v3.4';
 
   const DEFAULT_SYNC = {
     url: 'https://oagkbgwttywmkyiilxnw.supabase.co',
@@ -1496,7 +1519,7 @@ const SEED_RAW = [
   /* ══════════════════ 상태 ══════════════════ */
   const state = {
     mo: CUR_MO, day: TODAY_DAY, all: false, range: 3, drillK: null, drillMo: null, tab: 'record',
-    vfx: 'all', vess: 'all', inlineK: null, inlineMo: null, inlineSrc: null,
+    vfx: 'all', vess: 'all', inlineK: null, inlineMo: null, inlineSrc: null, inlineSub: null,
     tRange: 6, tFrom: '', tTo: ''
   };
 
@@ -1734,6 +1757,8 @@ const SEED_RAW = [
     return p.length ? p.join('+') : '전체';
   }
   const volFiltered = mo => expOf(mo || state.mo).filter(passFilter);
+  /* 소분류가 비어 있는 옛 항목은 '기타'로 묶어 계층에서 빠지지 않게 */
+  const subKey = e => e.s || '기타';
   /* 지난달 같은 기간(이번 달이면 1~오늘)을 같은 조건으로 합산 */
   function prevMonthOf(mo) { return prevMonthKey(mo); }
   function prevCutOk(e) {
@@ -1747,16 +1772,10 @@ const SEED_RAW = [
     return '<span class="vdiff ' + (d > 0 ? 'up' : 'dn') + '">' + (d > 0 ? '▲ +' : '▼ -') + num(Math.abs(d)) + '</span>';
   }
 
-  /* v3.3: 행 안 배지를 누르면 이번 달 그 카테고리 항목을 한 번에 고정/변동 · 필수/선택으로 */
-  let bmenuEl = null;
-  function closeBadgeMenu() {
-    if (bmenuEl) { try { bmenuEl.remove(); } catch (e) { } bmenuEl = null; }
-    document.removeEventListener('click', closeBadgeMenu);
-    const sc = document.getElementById('scroll');
-    if (sc) sc.removeEventListener('scroll', closeBadgeMenu);
-  }
-  function applyBadge(k, isFx, val) {
-    const list = expOf(state.mo).filter(e => e.m === k);
+  /* v3.3: 행 안 배지를 누르면 그 범위 항목을 한 번에 고정/변동 · 필수/선택으로
+     v3.4: 소분류 배지는 그 소분류 항목만. 선택창 없이 누를 때마다 바로 전환 */
+  function applyBadge(k, isFx, val, s) {
+    const list = expOf(state.mo).filter(e => e.m === k && (!s || subKey(e) === s));
     const now = Date.now();
     let n = 0;
     list.forEach(e => {
@@ -1768,67 +1787,55 @@ const SEED_RAW = [
     if (!n) { toast('이미 모두 ' + label + '이에요'); return; }
     saveStore();
     renderAnalysis();
-    toast(label + '으로 ' + n + '건 바꿨어요');
+    toast((s ? s + ' ' : '') + label + '으로 ' + n + '건 바꿨어요');
   }
-  function openBadgeMenu(anchor, k, grp) {
-    closeBadgeMenu();
-    const isFx = grp === 'fx';
-    const opts = isFx ? [['고정', 1], ['변동', 0]] : [['필수', 1], ['선택', 0]];
-    const list = expOf(state.mo).filter(e => e.m === k);
-    let cur = -1;
-    if (list.length) {
-      const allOn = list.every(e => isFx ? !!e.fx : !!e.es);
-      const allOff = list.every(e => isFx ? !e.fx : !e.es);
-      cur = allOn ? 1 : allOff ? 0 : -1;
-    }
-    const name = catIx(k) >= 0 ? CATS[catIx(k)].k : k;
-    const el = document.createElement('div');
-    el.className = 'bmenu ' + grp;
-    el.innerHTML = '<div class="bmt">' + esc(name) + ' · ' + monthLabel(state.mo) + ' ' + list.length + '건</div>'
-      + '<div class="bmb">' + opts.map(o => '<button data-v="' + o[1] + '" class="' + grp + (cur === o[1] ? ' on' : '') + '">' + o[0] + '</button>').join('') + '</div>';
-    document.body.appendChild(el);
-    const r = anchor.getBoundingClientRect();
-    const w = el.offsetWidth, h = el.offsetHeight;
-    let left = r.left + r.width / 2 - w / 2;
-    left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
-    let top = r.bottom + 6;
-    if (top + h > window.innerHeight - 10) top = Math.max(10, r.top - h - 6);
-    el.style.left = Math.round(left) + 'px';
-    el.style.top = Math.round(top) + 'px';
-    $$('button', el).forEach(b => b.onclick = ev => {
-      ev.stopPropagation();
-      applyBadge(k, isFx, b.dataset.v === '1');
-      closeBadgeMenu();
-    });
-    bmenuEl = el;
-    setTimeout(() => {
-      if (!bmenuEl) return;
-      document.addEventListener('click', closeBadgeMenu);
-      const sc = document.getElementById('scroll');
-      if (sc) sc.addEventListener('scroll', closeBadgeMenu, { passive: true });
-    }, 0);
+  /* 배지 한 번 누를 때마다 전환 — 고정→변동, 변동→고정, 섞여 있으면 고정부터 */
+  function toggleBadge(k, isFx, s) {
+    const list = expOf(state.mo).filter(e => e.m === k && (!s || subKey(e) === s));
+    if (!list.length) return;
+    const allOn = list.every(e => isFx ? !!e.fx : !!e.es);
+    applyBadge(k, isFx, !allOn, s);
+  }
+  /* 한 항목의 고정/변동 · 필수/선택만 바로 뒤집기 (인라인 내역 안 배지) */
+  function toggleItemFlag(id, g) {
+    const e = entries.find(x => x.id === id && !x.del);
+    if (!e) return;
+    const isFx = g === 'fx';
+    const nv = isFx ? !e.fx : !e.es;
+    if (isFx) e.fx = nv ? 1 : 0; else e.es = nv ? 1 : 0;
+    e.up = Date.now();
+    saveStore();
+    renderAnalysis();
+    toast((isFx ? (nv ? '고정' : '변동') : (nv ? '필수' : '선택')) + '으로 바꿨어요');
   }
   function renderVolume() {
     const list = volFiltered(state.mo);
     const total = sum(list.map(e => e.a));
-    const agg = {}, mix = {};
+    const agg = {}, mix = {}, subAgg = {};
     list.forEach(e => {
       if (!e.m) return;
       agg[e.m] = (agg[e.m] || 0) + e.a;
       const m = mix[e.m] || (mix[e.m] = { fx: 0, va: 0, es: 0, op: 0 });
       if (e.fx) m.fx += e.a; else m.va += e.a;
       if (e.es) m.es += e.a; else m.op += e.a;
+      const sk = subKey(e);
+      const g = subAgg[e.m] || (subAgg[e.m] = {});
+      const sm = g[sk] || (g[sk] = { a: 0, fx: 0, va: 0, es: 0, op: 0 });
+      sm.a += e.a;
+      if (e.fx) sm.fx += e.a; else sm.va += e.a;
+      if (e.es) sm.es += e.a; else sm.op += e.a;
     });
     const rows = Object.entries(agg).sort((a, b) => b[1] - a[1]);
     const empty = { fx: 0, va: 0, es: 0, op: 0 };
     const B1 = { fx: ['fx', '고정'], va: ['va', '변동'], es: ['es', '필수'], op: ['op', '선택'] };
-    function vBadge(m, a, b, k) {
+    function vBadge(m, a, b, k, s) {
       const A = B1[a], B = B1[b];
       if (!m[A[0]] && !m[B[0]]) return '';
       const grp = A[0] === 'fx' ? 'fx' : 'es';
+      const ds = s ? ' data-s="' + esc(s) + '"' : '';
       const cls = c => 'vbd ' + c + ' tap';
-      const at = '<em class="cv">▾</em>';
-      const wrap = (c, html) => '<span class="' + cls(c) + '" data-g="' + grp + '" data-k="' + esc(k) + '">' + html + at + '</span>';
+      const at = '<em class="cv">⇄</em>';
+      const wrap = (c, html) => '<span class="' + cls(c) + '" data-g="' + grp + '" data-k="' + esc(k) + '"' + ds + '>' + html + at + '</span>';
       if (!m[B[0]]) return wrap(A[0], A[1]);
       if (!m[A[0]]) return wrap(B[0], B[1]);
       if (m[A[0]] > m[B[0]]) return wrap(A[0], A[1] + '<i>·' + B[1] + '</i>');
@@ -1842,6 +1849,16 @@ const SEED_RAW = [
       const i = catIx(k), p = pct(v, total), col = i >= 0 ? pal[i] : '#8B95A1';
       const m = mix[k] || empty;
       const pv = prevAgg[k] || 0;
+      const subs = Object.entries(subAgg[k] || {}).sort((a, b) => b[1].a - a[1].a);
+      const subHTML = subs.length ? '<div class="vsubs">' + subs.map(([s, sm]) => {
+        const on = state.inlineK === k && state.inlineSub === s && state.inlineSrc === 'vol' && state.inlineMo === state.mo;
+        return '<button class="vsrow' + (on ? ' open' : '') + '" data-k="' + esc(k) + '" data-s="' + esc(s) + '">'
+          + '<span class="vsname"><span class="vsn">' + esc(s) + '</span>'
+          + vBadge(sm, 'fx', 'va', k, s) + vBadge(sm, 'es', 'op', k, s)
+          + '</span>'
+          + '<span class="vsamt">' + num(sm.a) + '<small>원</small></span>'
+          + '</button>';
+      }).join('') + '</div>' : '';
       return '<div class="cwrap vwrap" data-k="' + esc(k) + '" data-src="vol">'
         + '<button class="vrow" data-k="' + esc(k) + '">'
         + '<span class="vname"><em style="background:' + col + '"></em>'
@@ -1851,6 +1868,7 @@ const SEED_RAW = [
         + '<span class="vamt">' + num(v) + '<small>원</small></span><span class="vpct">' + p + '%</span>'
         + '<span class="vfoot">' + vdiffHTML(v, pv) + '</span>'
         + '</button>'
+        + subHTML
         + '<div class="cinline"></div>'
         + '</div>';
     }).join('') : '<div class="vempty">' + (filterOn() ? '이 조건에 해당하는 지출이 없어요' : '이 달에는 지출이 없어요') + '</div>';
@@ -1866,6 +1884,7 @@ const SEED_RAW = [
       + '<div class="vcap">' + monthLabel(state.mo) + ' · ' + num(total) + '원' + (filterOn() ? ' · ' + filterLabel() : '') + '</div>'
       + body
       + '<div class="note"><i></i>' + (filterOn() ? filterLabel() + ' ' : '') + list.length + '건 · ' + (rows.length ? rows.length + '개 카테고리 · 고른 조건 합계 기준 비중 · 배지는 비중 큰 쪽' : '비중') + prevSame + '</div>'
+      + (rows.length ? '<div class="lg" style="margin-top:2px;justify-content:flex-start">소분류를 누르면 그 소분류 내역만 펼쳐져요 · 배지를 누르면 고정↔변동·필수↔선택으로 바로 바뀌어요</div>' : '')
       + '</div>';
   }
 
@@ -1969,7 +1988,6 @@ const SEED_RAW = [
   }
 
   function renderAnalysis() {
-    closeBadgeMenu();
     const an = $('#an');
     an.innerHTML = renderTrend() + renderStruct() + renderVolume() + renderCompare();
     $$('.trng button', an).forEach(b => b.onclick = () => {
@@ -2004,9 +2022,15 @@ const SEED_RAW = [
       renderAnalysis();
     });
     $$('.cwrap > button', an).forEach(b => b.onclick = () => toggleInline(b, null));
-    $$('.vbd[data-g]', an).forEach(b => b.onclick = ev => { ev.stopPropagation(); openBadgeMenu(b, b.dataset.k, b.dataset.g); });
+    $$('.vsrow', an).forEach(b => b.onclick = () => {
+      const k = b.dataset.k, s = b.dataset.s;
+      const same = state.inlineK === k && state.inlineSub === s && state.inlineMo === state.mo && state.inlineSrc === 'vol';
+      if (same && b.classList.contains('open')) { closeInline(); return; }
+      openInline(k, state.mo, false, 'vol', s);
+    });
+    $$('.vbd[data-g]', an).forEach(b => b.onclick = ev => { ev.stopPropagation(); toggleBadge(b.dataset.k, b.dataset.g === 'fx', b.dataset.s); });
     $$('.cval[data-mo]', an).forEach(s => s.onclick = ev => { ev.stopPropagation(); toggleInline(s.closest('.cwrap').querySelector('button'), s.dataset.mo === '__avg' ? null : s.dataset.mo); });
-    if (state.inlineK) openInline(state.inlineK, state.inlineMo || state.mo, true, state.inlineSrc);
+    if (state.inlineK) openInline(state.inlineK, state.inlineMo || state.mo, true, state.inlineSrc, state.inlineSub);
   }
 
   /* ══════════════════ 카테고리별 월 지출 · 인라인 펼침 ══════════════════ */
@@ -2019,82 +2043,98 @@ const SEED_RAW = [
     if (!btn) return;
     const w = btn.closest('.cwrap');
     if (!w) return;
-    if (w.classList.contains('open') && (!mo || mo === state.inlineMo)) { closeInline(); return; }
+    if (w.classList.contains('open') && !state.inlineSub && (!mo || mo === state.inlineMo)) { closeInline(); return; }
     openInline(w.dataset.k, mo || state.mo, false, w.dataset.src);
   }
   function closeInline() {
     state.inlineK = null;
     state.inlineMo = null;
     state.inlineSrc = null;
+    state.inlineSub = null;
     $$('.cwrap').forEach(w => {
       w.classList.remove('open');
       const p = w.querySelector('.cinline');
       if (p) { p.classList.remove('on'); p.innerHTML = ''; }
-      const rb = w.querySelector('button');
-      if (rb) rb.classList.remove('open');
+      w.querySelectorAll('button').forEach(rb => rb.classList.remove('open'));
     });
   }
-  function openInline(k, mo, silent, src) {
+  function openInline(k, mo, silent, src, sub) {
     mo = mo || state.mo;
+    sub = sub || null;
     const w = wrapFor(k, src || state.inlineSrc);
     state.inlineK = k;
     state.inlineMo = mo;
     state.inlineSrc = w ? w.dataset.src : (src || null);
+    state.inlineSub = sub;
     if (!w) return;
     $$('.cwrap').forEach(x => {
       const p = x.querySelector('.cinline');
-      const rb = x.querySelector('button');
       if (x === w) return;
       x.classList.remove('open');
       if (p) { p.classList.remove('on'); p.innerHTML = ''; }
-      if (rb) rb.classList.remove('open');
+      x.querySelectorAll('button').forEach(rb => rb.classList.remove('open'));
     });
     w.classList.add('open');
     const rb = w.querySelector('button');
     if (rb) rb.classList.add('open');
     const p = w.querySelector('.cinline');
     if (!p) return;
-    p.innerHTML = inlineHTML(k, mo, w.dataset.src);
+    $$('.vsrow', w).forEach(r => r.classList.toggle('open', !!sub && r.dataset.s === sub));
+    p.innerHTML = inlineHTML(k, mo, w.dataset.src, sub);
     p.classList.add('on');
-    bindInline(p, k, mo, w.dataset.src);
+    bindInline(p, k, mo, w.dataset.src, sub);
     if (!silent) scrollInline(p);
   }
-  function inlineItems(k, mo, src) {
+  function inlineItems(k, mo, src, sub) {
     let items = expOf(mo).filter(e => e.m === k);
     if (src === 'vol') items = items.filter(passFilter);
+    if (sub) items = items.filter(e => subKey(e) === sub);
     return items.sort((a, b) => b.d.localeCompare(a.d) || b.a - a.a);
   }
-  function inlineHTML(k, mo, src) {
+  function inlineHTML(k, mo, src, sub) {
     const nm = catIx(k) >= 0 ? CATS[catIx(k)].k : k;
-    const items = inlineItems(k, mo, src);
+    const all = inlineItems(k, mo, src, null);
+    const items = sub ? all.filter(e => subKey(e) === sub) : all;
     const total = sum(items.map(e => e.a));
     const months = src === 'vol' ? lastNMonths(state.mo, 6) : lastNMonths(state.mo, state.range);
     const pills = months.map(m => '<button data-mo="' + m + '" class="' + (m === mo ? 'on' : '') + '">' + Number(m.slice(5)) + '월</button>').join('');
     const subMap = {};
-    items.forEach(e => { subMap[e.s] = (subMap[e.s] || 0) + e.a; });
+    all.forEach(e => { const sk = subKey(e); subMap[sk] = (subMap[sk] || 0) + e.a; });
     const subs = Object.entries(subMap).sort((a, b) => b[1] - a[1]);
-    const chips = subs.map(([s, v]) => '<span class="dchip">' + esc(s) + '<b>' + shortWon(v) + '</b></span>').join('');
+    let chips = '';
+    if (sub || subs.length > 1) {
+      if (sub) chips += '<button class="dchip" data-s="">전체<b>' + shortWon(sum(all.map(e => e.a))) + '</b></button>';
+      chips += subs.map(([s, v]) => '<button class="dchip' + (s === sub ? ' on' : '') + '" data-s="' + esc(s) + '">' + esc(s) + '<b>' + shortWon(v) + '</b></button>').join('');
+    }
     const fl = src === 'vol' && filterOn() ? ' · ' + filterLabel() : '';
     const rows = items.length ? items.map(e => {
       const dd = e.d.slice(8).replace(/^0/, '');
+      const itg = (g, on, onT, offT) => '<span class="itg ' + (on ? g : (g === 'fx' ? 'va' : 'op')) + '" data-g="' + g + '" data-id="' + esc(e.id) + '">' + (on ? onT : offT) + '</span>';
       return '<button class="drow" data-id="' + esc(e.id) + '">'
         + '<span class="dd">' + Number(mo.slice(5)) + '.' + dd + '</span>'
         + '<span class="db"><span class="dn2">' + esc(e.t) + '</span>'
-        + '<span class="ds">' + esc(e.s) + '<span class="who ' + (e.by === '아내' ? 'w' : 'h') + '">' + e.by + '</span>' + (e.fx ? '<span class="tag fx">고정</span>' : '') + (e.es ? '' : '<span class="tag op">선택</span>') + '</span></span>'
+        + '<span class="ds">' + esc(subKey(e)) + '<span class="who ' + (e.by === '아내' ? 'w' : 'h') + '">' + e.by + '</span>'
+        + itg('fx', !!e.fx, '고정', '변동') + itg('es', !!e.es, '필수', '선택') + '</span></span>'
         + '<span class="da">' + num(e.a) + '원</span>'
         + '</button>';
-    }).join('') : '<div class="dempty">' + (fl ? '이 조건에 맞는 ' + esc(nm) + ' 지출이 없어요' : '이 달에는 ' + esc(nm) + ' 지출이 없어요') + '</div>';
-    return '<div class="cinh"><b>' + esc(nm) + ' · ' + monthLabel(mo) + '</b>'
+    }).join('') : '<div class="dempty">' + (fl ? '이 조건에 맞는 ' : '이 달에는 ') + (sub ? esc(sub) : esc(nm)) + ' 지출이 없어요</div>';
+    const ti = sub ? esc(nm) + ' · ' + esc(sub) : esc(nm);
+    return '<div class="cinh"><b>' + ti + ' · ' + monthLabel(mo) + '</b>'
       + '<span class="m">' + (items.length ? items.length + '건 · ' + won(total) + fl : '내역 없음') + '</span>'
       + '<button class="x" data-x="1">접기</button></div>'
       + '<div class="dpills">' + pills + '</div>'
-      + (subs.length ? '<div class="dsubs">' + chips + '</div>' : '')
+      + (chips ? '<div class="dsubs">' + chips + '</div>' : '')
       + '<div class="cilist">' + rows + '</div>';
   }
-  function bindInline(p, k, mo, src) {
-    $$('.dpills button', p).forEach(b => b.onclick = ev => { ev.stopPropagation(); openInline(k, b.dataset.mo, true, src); });
+  function bindInline(p, k, mo, src, sub) {
+    $$('.dpills button', p).forEach(b => b.onclick = ev => { ev.stopPropagation(); openInline(k, b.dataset.mo, true, src, sub); });
+    $$('.dsubs .dchip', p).forEach(b => b.onclick = ev => { ev.stopPropagation(); openInline(k, mo, true, src, b.dataset.s || null); });
     const x = $('.cinh .x', p);
     if (x) x.onclick = ev => { ev.stopPropagation(); closeInline(); };
+    $$('.itg', p).forEach(b => b.onclick = ev => {
+      ev.stopPropagation();
+      toggleItemFlag(b.dataset.id, b.dataset.g);
+    });
     $$('.drow', p).forEach(b => b.onclick = ev => {
       ev.stopPropagation();
       const e = entries.find(y => y.id === b.dataset.id);
@@ -3380,8 +3420,8 @@ const SEED_RAW = [
     trendRange: (from, to) => { state.tRange = 'c'; state.tFrom = from; state.tTo = to; renderAnalysis(); },
     trendMonths: trendMonths,
     openDrill: openInline,
-    drillMonth: mo => { openInline(state.inlineK, mo, true, state.inlineSrc); },
-    openInline: openInline, closeInline: closeInline, inlineState: () => ({ k: state.inlineK, mo: state.inlineMo, src: state.inlineSrc }),
+    drillMonth: mo => { openInline(state.inlineK, mo, true, state.inlineSrc, state.inlineSub); },
+    openInline: openInline, closeInline: closeInline, inlineState: () => ({ k: state.inlineK, mo: state.inlineMo, src: state.inlineSrc, sub: state.inlineSub }),
     vol: v => { if (v === 'ess' || v === 'opt') state.vess = v; else state.vfx = v; renderAnalysis(); },
     filter: (fx, es) => { state.vfx = fx || 'all'; state.vess = es || 'all'; renderAnalysis(); },
     filterLabel: filterLabel,
