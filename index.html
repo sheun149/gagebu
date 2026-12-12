@@ -132,13 +132,13 @@
   .qbar.on .mchip{display:flex}
   .mic{width:30px;height:30px;border-radius:9px;background:#F2F5F9;display:grid;place-items:center;color:#8B95A1;flex:none}
   .mic .stopi,.mic .stopw{display:none}
-  .mic.rec{
+  .mic.listening{
     display:flex;align-items:center;justify-content:center;gap:4px;width:auto;min-width:32px;padding:0 9px 0 7px;
     background:var(--red);color:#fff;animation:micPulse 1.15s ease-in-out infinite;
   }
-  .mic.rec .mici{display:none}
-  .mic.rec .stopi,.mic.rec .stopw{display:block}
-  .mic.rec .stopw{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .mic.listening .mici{display:none}
+  .mic.listening .stopi,.mic.listening .stopw{display:block}
+  .mic.listening .stopw{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:-.03em;line-height:1}
   @keyframes micPulse{
     0%,100%{box-shadow:0 0 0 0 rgba(240,68,86,.5)}
     55%{box-shadow:0 0 0 5px rgba(240,68,86,.13)}
@@ -146,10 +146,10 @@
   .qsave{display:none;width:30px;height:30px;border-radius:9px;background:var(--blue);place-items:center;color:#fff;flex:none}
   .qbar.on .qsave{display:grid}
   .qbar.on .mic{display:none}
-  .qbar.rec .mchip,.qbar.rec .qsave{display:none}
-  .qbar.rec .mic,.qbar.on.rec .mic{display:flex}
-  .qbar.rec{border-color:var(--red);box-shadow:0 2px 10px rgba(240,68,86,.14)}
-  .qbar.rec input::placeholder{color:#E0798A;font-weight:600}
+  .qbar.listening .mchip,.qbar.listening .qsave{display:none}
+  .qbar.listening .mic,.qbar.on.listening .mic{display:flex}
+  .qbar.listening{border-color:var(--red);box-shadow:0 2px 10px rgba(240,68,86,.14)}
+  .qbar.listening input::placeholder{color:#E0798A;font-weight:600}
   .chips{display:flex;gap:5px;padding:5px 2px 0;align-items:center;flex-wrap:wrap}
   .chips .cchip{height:24px;padding:0 8px;border-radius:7px;background:#fff;border:1px solid #E3E8EF;font-size:10.5px;font-weight:600;color:var(--ink3)}
   .chips .cchip b{color:var(--ink2)}
@@ -1987,8 +1987,8 @@ const SEED_RAW = [
 
   function micUI(on) {
     const b = $('#mic');
-    b.classList.toggle('rec', on);
-    $('#qbar').classList.toggle('rec', on);
+    b.classList.toggle('listening', on);
+    $('#qbar').classList.toggle('listening', on);
     b.setAttribute('aria-label', on ? '음성 입력 중지' : '음성으로 입력');
     q.placeholder = on ? '듣는 중… 말해 주세요' : Q_PH;
   }
@@ -3081,7 +3081,7 @@ const SEED_RAW = [
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-    navigator.serviceWorker.register('sw.js?v=4').then(reg => {
+    navigator.serviceWorker.register('sw.js?v=4-1').then(reg => {
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;
         if (!w) return;
