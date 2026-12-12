@@ -2282,6 +2282,7 @@ const SEED_RAW = [
     resetDayForMonth(mo);
     state.all = false;
     renderSummary(); renderCalendar(); renderDay();
+    if (state.tab === 'analysis') renderAnalysis();
   }
   $('#prevMo').onclick = () => setMonth(prevMonthKey(state.mo));
   $('#nextMo').onclick = () => setMonth(nextMonthKey(state.mo));
