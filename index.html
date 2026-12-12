@@ -38,7 +38,10 @@
   input{font:inherit;color:inherit;border:0;background:none;outline:none;min-width:0}
 
   /* ── 상단 바 ── */
-  .topbar{height:44px;display:flex;align-items:center;gap:8px;padding:0 12px 0 6px;flex:none}
+  .topbar{
+    height:44px;display:flex;align-items:center;gap:8px;padding:0 12px 0 6px;flex:none;
+    position:relative;z-index:15;background:var(--bg);box-shadow:0 1px 0 rgba(23,31,40,.045);
+  }
   .month{display:flex;align-items:center;gap:0}
   .month button{width:24px;height:26px;display:grid;place-items:center;color:var(--ink3);font-size:16px;line-height:1}
   .month button:disabled{color:#CDD4DD}
@@ -225,6 +228,11 @@
   .segr button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.09)}
   .cgrid{display:grid;grid-template-columns:86px repeat(3,1fr)}
   .cgrid.six{grid-template-columns:74px 1fr 74px 62px}
+  .cgrid.four{grid-template-columns:62px repeat(4,1fr)}
+  .cgrid.four .ch{font-size:9px}
+  .rowbtn.four{grid-template-columns:62px repeat(4,1fr)}
+  .rowbtn.four .cval,.cfoot.four .cval{font-size:10px}
+  .cfoot.four{grid-template-columns:62px repeat(4,1fr)}
   .ch{font-size:9.5px;font-weight:600;color:var(--ink3);padding-bottom:4px;text-align:right}
   .ch:first-child{text-align:left}
   .ch sup{font-size:7.5px;color:#C0C7D0}
@@ -375,8 +383,9 @@
   html,body{overscroll-behavior:none}
   body{background:#DDE3EA}
   @media (max-width:520px){ body{background:var(--bg)} }
+  html{background:var(--bg)}
   .app{width:100%;max-width:430px;height:100vh;height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
-  .topbar{padding-top:env(safe-area-inset-top);height:calc(44px + env(safe-area-inset-top))}
+  .topbar{padding-top:env(safe-area-inset-top);height:calc(44px + env(safe-area-inset-top));background:var(--bg)}
   .sync{cursor:pointer;white-space:nowrap;min-width:0;flex:none}
   .sync #syncPillText{overflow:hidden;text-overflow:ellipsis;max-width:92px}
   @media (max-width:365px){
@@ -540,14 +549,26 @@
   .tlegend .k em.e{background:#7E8B9C}
   .tlegend .avg{margin-left:auto;font-size:8.8px;font-weight:600;color:#AEB7C2;white-space:nowrap}
 
-  /* ══════════ v3: 카테고리별 지출 모음 + 필터 ══════════ */
-  .volchips{display:flex;gap:4px;overflow-x:auto;padding:0 0 8px;scrollbar-width:none}
-  .volchips::-webkit-scrollbar{display:none}
-  .vchip{height:26px;padding:0 10px;border-radius:8px;background:#F4F6F9;font-size:10.5px;font-weight:700;color:var(--ink3);white-space:nowrap;flex:none}
-  .vchip.on{background:var(--ink);color:#fff}
-  .volrow{padding:5px 0 6px;border-top:1px solid #F5F7F9}
-  .volrow:first-of-type{border-top:0}
-  .vtop{display:flex;align-items:center;gap:6px}
+  /* ══════════ v3.2: 카테고리별 지출 모음 + 조합 필터 ══════════ */
+  .vb2{display:flex;align-items:center;gap:4px;margin-left:auto;flex:none}
+  .vbb{
+    display:inline-flex;align-items:center;gap:2px;height:22px;padding:0 7px;border-radius:7px;
+    background:#F2F4F7;color:#5A6B85;font-size:9.5px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;
+  }
+  .vbb em{font-style:normal;font-size:7px;opacity:.6;margin-top:1px}
+  .vbb.on{background:#E8F1FF;color:#1F63D6;box-shadow:inset 0 0 0 1px #BFD8FD}
+  .vcap{font-size:10px;font-weight:600;color:var(--ink3);margin:-3px 0 5px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vrow{
+    display:grid;grid-template-columns:minmax(0,1fr) auto 30px;column-gap:6px;row-gap:3px;align-items:center;
+    width:100%;text-align:left;padding:6px 0 5px;border-top:1px solid #F5F7F9;
+  }
+  .vrow:active{background:#F7F9FC}
+  .vrow.open{background:#F7F9FC;border-radius:10px;padding-left:6px;padding-right:6px;border-top-color:transparent}
+  .vfoot{display:flex;align-items:center;gap:7px;grid-column:1/-1;margin-top:1px}
+  .vdiff{flex:none;width:70px;text-align:right;font-size:8.8px;font-weight:800;letter-spacing:-.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .vdiff.up{color:var(--up)}
+  .vdiff.dn{color:var(--down)}
+  .vdiff.eq{color:#B4BCC7;font-weight:600;font-size:8.5px}
   .vname{display:flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:var(--ink2);white-space:nowrap;min-width:0;overflow:hidden}
   .vname em{width:6px;height:6px;border-radius:2px;flex:none;display:block;margin-right:1px}
   .vname .vn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -561,11 +582,25 @@
   .vbd.es{background:#ECEFFE;color:#3B57C9}
   .vbd.op{background:#FFF3E1;color:#B3740B}
   .vbd.mix{background:#F1F4F8;color:#5A6B85}
-  .vamt{margin-left:auto;font-size:11.5px;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
+  .vamt{font-size:11.5px;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
+  .vamt small{font-size:8.8px;font-weight:600;color:var(--ink3);margin-left:1px}
   .vpct{width:30px;flex:none;text-align:right;font-size:10px;font-weight:700;color:var(--ink3)}
-  .vbar{height:6px;border-radius:3px;background:#F1F4F8;margin-top:4px;overflow:hidden}
+  .vbar{flex:1;height:6px;border-radius:3px;background:#F1F4F8;overflow:hidden}
   .vbar i{display:block;height:100%;border-radius:3px}
   .vempty{padding:16px 0 12px;text-align:center;font-size:11px;color:#AEB7C2;font-weight:600}
+
+  /* ══════════ v3.2: 월별 수입·지출 기간 선택 ══════════ */
+  .trng button{height:21px;padding:0 6px;font-size:10px;letter-spacing:-.05em}
+  .crange{display:flex;align-items:center;gap:4px;margin:-2px 0 8px;background:#F7F9FC;border-radius:9px;padding:5px 7px}
+  .crange .cl{font-size:9px;font-weight:700;color:var(--ink3);letter-spacing:-.03em;flex:none}
+  .crange .ob{font-size:9px;font-weight:700;color:#C0C7D0;flex:none}
+  .crange select{
+    height:24px;border:1px solid #E3E8EF;border-radius:6px;background:#fff;color:var(--ink2);
+    font-size:10px;font-weight:700;padding:0 1px;letter-spacing:-.03em;flex:none;
+    -webkit-appearance:none;appearance:none;text-align:center;
+  }
+  .crange select.y{width:52px}
+  .crange select.m{width:38px}
 
   /* ══════════ v3: 카테고리별 월 지출 인라인 펼침 ══════════ */
   .cwrap{width:100%}
@@ -786,7 +821,7 @@
 
       <div class="sgroup">
         <div class="gt">앱</div>
-        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.1</span></div>
+        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.2</span></div>
         <div class="srow"><span class="sl">홈 화면</span><span class="sv">Safari 공유 → 홈 화면에 추가</span></div>
         <div class="snote">앱은 오프라인에서도 열리고, 기록은 이 기기에 먼저 저장된 뒤 공유가 켜져 있으면 남편 폰과 맞춰집니다.</div>
       </div>
@@ -1098,7 +1133,7 @@ const SEED_RAW = [
   const V2_SYNC_KEY = 'woorijip-gagebu-v2-sync';
   const OLD_KEY = 'woorijip-gagebu-v1';
   const OLD_SYNC_KEY = 'woorijip-gagebu-sync';
-  const APP_VERSION = 'v3.1';
+  const APP_VERSION = 'v3.2';
 
   const DEFAULT_SYNC = {
     url: 'https://oagkbgwttywmkyiilxnw.supabase.co',
@@ -1440,7 +1475,11 @@ const SEED_RAW = [
   }
 
   /* ══════════════════ 상태 ══════════════════ */
-  const state = { mo: CUR_MO, day: TODAY_DAY, all: false, range: 3, drillK: null, drillMo: null, tab: 'record', vol: 'all', inlineK: null, inlineMo: null };
+  const state = {
+    mo: CUR_MO, day: TODAY_DAY, all: false, range: 3, drillK: null, drillMo: null, tab: 'record',
+    vfx: 'all', vess: 'all', inlineK: null, inlineMo: null, inlineSrc: null,
+    tRange: 6, tFrom: '', tTo: ''
+  };
 
   function resetDayForMonth(mo) {
     if (mo === CUR_MO) { state.day = TODAY_DAY; return; }
@@ -1586,52 +1625,107 @@ const SEED_RAW = [
   }
 
   /* ══════════════════ 분석 ══════════════════ */
-  /* ── 월별 수입·지출 + 월 평균 ── */
+  /* ── 월별 수입·지출 + 월 평균 (기간 선택: 3개월·6개월·1년·직접) ── */
+  function monthSpan(from, to) {
+    let a = String(from || ''), b = String(to || '');
+    if (!/^\d{4}-\d{2}$/.test(a) || !/^\d{4}-\d{2}$/.test(b)) return null;
+    if (a > b) { const t = a; a = b; b = t; }
+    const out = []; let cur = a, guard = 0;
+    while (cur <= b && guard++ < 120) { out.push(cur); cur = nextMonthKey(cur); }
+    return out;
+  }
+  function trendMonths() {
+    if (state.tRange === 'c') {
+      const m = monthSpan(state.tFrom || state.mo, state.tTo || state.mo);
+      if (m && m.length) return m;
+    }
+    return lastNMonths(state.mo, state.tRange === 'c' ? 6 : (Number(state.tRange) || 6));
+  }
+  const TRENDS = [{ k: 3, t: '3개월' }, { k: 6, t: '6개월' }, { k: 12, t: '1년' }, { k: 'c', t: '직접' }];
   function renderTrend() {
-    const months = lastNMonths(state.mo, 6);
+    const months = trendMonths();
+    const n = months.length;
+    const first = months[0], last = months[n - 1];
     const rows = months.map(m => { const t = totals(m); return { m: m, inc: t.inc, exp: t.exp }; });
     const active = rows.filter(r => r.inc || r.exp);
-    const n = active.length;
-    const avgInc = n ? Math.round(sum(active.map(r => r.inc)) / n) : 0;
-    const avgExp = n ? Math.round(sum(active.map(r => r.exp)) / n) : 0;
+    const cAct = active.length;
+    const avgInc = cAct ? Math.round(sum(active.map(r => r.inc)) / cAct) : 0;
+    const avgExp = cAct ? Math.round(sum(active.map(r => r.exp)) / cAct) : 0;
     const diff = avgInc - avgExp;
     const max = Math.max.apply(null, rows.map(r => Math.max(r.inc, r.exp)).concat([1]));
     const H = 58;
+    const bw = n <= 6 ? 9 : n <= 9 ? 7 : n <= 12 ? 6 : n <= 18 ? 4 : 3;
+    const gap = n <= 9 ? 3 : 2;
+    const step = n <= 12 ? 1 : Math.ceil(n / 8);
     const bars = rows.map(r => {
       const hi = Math.max(2, Math.round(r.inc / max * H));
       const he = Math.max(2, Math.round(r.exp / max * H));
       return '<div class="tcol' + (r.m === state.mo ? ' on' : '') + '">'
-        + '<div class="tbars"><i class="i" style="height:' + hi + 'px"></i><i class="e" style="height:' + he + 'px"></i></div>'
+        + '<div class="tbars"><i class="i" style="height:' + hi + 'px;width:' + bw + 'px"></i><i class="e" style="height:' + he + 'px;width:' + bw + 'px"></i></div>'
         + '</div>';
     }).join('');
-    const labels = rows.map(r => '<span class="' + (r.m === state.mo ? 'on' : '') + '">' + Number(r.m.slice(5)) + '월</span>').join('');
+    const labels = rows.map((r, j) => {
+      const on = r.m === state.mo;
+      const txt = (j % step === 0 || j === n - 1) ? Number(r.m.slice(5)) + '월' : '';
+      return '<span class="' + (on ? 'on' : '') + '">' + txt + '</span>';
+    }).join('');
+    const curSel = state.tRange === 'c';
+    const years = []; const cy = Number(CUR_MO.slice(0, 4));
+    for (let y = cy - 2; y <= cy; y++) years.push(y);
+    const yOpts = sel => years.map(y => '<option value="' + y + '"' + (Number(sel) === y ? ' selected' : '') + '>' + y + '</option>').join('');
+    const mOpts = sel => Array.from({ length: 12 }, (_, i) => i + 1)
+      .map(m => '<option value="' + pad(m) + '"' + (Number(sel) === m ? ' selected' : '') + '>' + m + '월</option>').join('');
     return '<div class="block">'
-      + '<div class="bh"><h3>월별 수입 · 지출</h3><span class="num">최근 6개월</span></div>'
+      + '<div class="bh"><h3>월별 수입 · 지출</h3>'
+      + '<div class="segr trng">' + TRENDS.map(x => '<button data-t="' + x.k + '" class="' + (String(state.tRange) === String(x.k) ? 'on' : '') + '">' + x.t + '</button>').join('') + '</div></div>'
+      + (curSel
+        ? '<div class="crange"><span class="cl">시작</span><select class="y" data-w="from" data-f="y">' + yOpts(first.slice(0, 4)) + '</select><select class="m" data-w="from" data-f="m">' + mOpts(first.slice(5, 7)) + '</select><span class="ob">~</span><span class="cl">종료</span><select class="y" data-w="to" data-f="y">' + yOpts(last.slice(0, 4)) + '</select><select class="m" data-w="to" data-f="m">' + mOpts(last.slice(5, 7)) + '</select></div>'
+        : '')
       + '<div class="tstats">'
       + '<div class="tstat inc"><span class="lb">월 평균 수입</span><b class="vl">' + (avgInc ? '+' : '') + num(avgInc) + '<small>원</small></b></div>'
       + '<div class="tstat exp"><span class="lb">월 평균 지출</span><b class="vl">' + (avgExp ? '-' : '') + num(avgExp) + '<small>원</small></b></div>'
       + '</div>'
-      + '<div class="tchart">' + bars + '</div>'
-      + '<div class="tmos">' + labels + '</div>'
+      + '<div class="tchart" style="gap:' + gap + 'px">' + bars + '</div>'
+      + '<div class="tmos" style="gap:' + gap + 'px">' + labels + '</div>'
       + '<div class="tlegend"><span class="k"><em class="i"></em>수입</span><span class="k"><em class="e"></em>지출</span>'
-      + '<span class="avg">' + (n ? '내역 있는 ' + n + '개월 기준 · 차액 ' + (diff > 0 ? '+' : '') + num(diff) + '원' : '기록이 쌓이면 평균이 나와요') + '</span></div>'
+      + '<span class="avg">' + (cAct ? '내역 있는 ' + cAct + '개월 기준 · 차액 ' + (diff > 0 ? '+' : '') + num(diff) + '원' : '기록이 쌓이면 평균이 나와요') + '</span></div>'
       + '</div>';
   }
 
-  /* ── 카테고리별 지출 모음 + 고정/변동·필수/선택 필터 ── */
-  const VOLS = [
-    { k: 'all', t: '전체' }, { k: 'fixed', t: '고정비' }, { k: 'var', t: '변동비' }, { k: 'ess', t: '필수' }, { k: 'opt', t: '선택' }
-  ];
-  function volFiltered() {
-    const ex = expOf(state.mo);
-    if (state.vol === 'fixed') return ex.filter(e => e.fx);
-    if (state.vol === 'var') return ex.filter(e => !e.fx);
-    if (state.vol === 'ess') return ex.filter(e => e.es);
-    if (state.vol === 'opt') return ex.filter(e => !e.es);
-    return ex;
+  /* ── 카테고리별 지출 모음 + 고정/변동 × 필수/선택 조합 필터 ── */
+  const VFX = [{ k: 'all', t: '고정·변동' }, { k: 'fixed', t: '고정' }, { k: 'var', t: '변동' }];
+  const VES = [{ k: 'all', t: '필수·선택' }, { k: 'ess', t: '필수' }, { k: 'opt', t: '선택' }];
+  function passFilter(e) {
+    if (state.vfx === 'fixed' && !e.fx) return false;
+    if (state.vfx === 'var' && e.fx) return false;
+    if (state.vess === 'ess' && !e.es) return false;
+    if (state.vess === 'opt' && e.es) return false;
+    return true;
+  }
+  const filterOn = () => state.vfx !== 'all' || state.vess !== 'all';
+  function filterLabel() {
+    const a = VFX.find(x => x.k === state.vfx) || VFX[0];
+    const b = VES.find(x => x.k === state.vess) || VES[0];
+    const p = [];
+    if (state.vfx !== 'all') p.push(a.t);
+    if (state.vess !== 'all') p.push(b.t);
+    return p.length ? p.join('+') : '전체';
+  }
+  const volFiltered = mo => expOf(mo || state.mo).filter(passFilter);
+  /* 지난달 같은 기간(이번 달이면 1~오늘)을 같은 조건으로 합산 */
+  function prevMonthOf(mo) { return prevMonthKey(mo); }
+  function prevCutOk(e) {
+    if (state.mo !== CUR_MO) return true;
+    return Number(e.d.slice(8, 10)) <= TODAY_DAY;
+  }
+  function vdiffHTML(v, pv) {
+    if (!pv) return '<span class="vdiff eq">' + (v ? '전월 0원' : '—') + '</span>';
+    const d = v - pv;
+    if (!d) return '<span class="vdiff eq">–</span>';
+    return '<span class="vdiff ' + (d > 0 ? 'up' : 'dn') + '">' + (d > 0 ? '▲ +' : '▼ -') + num(Math.abs(d)) + '</span>';
   }
   function renderVolume() {
-    const list = volFiltered();
+    const list = volFiltered(state.mo);
     const total = sum(list.map(e => e.a));
     const agg = {}, mix = {};
     list.forEach(e => {
@@ -1653,25 +1747,37 @@ const SEED_RAW = [
       if (m[B[0]] > m[A[0]]) return '<span class="vbd ' + B[0] + '">' + B[1] + '<i>·' + A[1] + '</i></span>';
       return '<span class="vbd mix">' + A[1] + '·' + B[1] + '</span>';
     }
-    const chips = VOLS.map(v => '<button class="vchip' + (state.vol === v.k ? ' on' : '') + '" data-v="' + v.k + '">' + v.t + '</button>').join('');
+    const pm = prevMonthOf(state.mo);
+    const prevAgg = {};
+    expOf(pm).filter(passFilter).filter(prevCutOk).forEach(e => { prevAgg[e.m] = (prevAgg[e.m] || 0) + e.a; });
     const body = rows.length ? rows.map(([k, v]) => {
       const i = catIx(k), p = pct(v, total), col = i >= 0 ? pal[i] : '#8B95A1';
       const m = mix[k] || empty;
-      return '<div class="volrow">'
-        + '<div class="vtop"><span class="vname"><em style="background:' + col + '"></em>'
+      const pv = prevAgg[k] || 0;
+      return '<div class="cwrap vwrap" data-k="' + esc(k) + '" data-src="vol">'
+        + '<button class="vrow" data-k="' + esc(k) + '">'
+        + '<span class="vname"><em style="background:' + col + '"></em>'
         + '<span class="vn">' + (i >= 0 ? CATS[i].s : esc(k)) + '</span>'
         + vBadge(m, 'fx', 'va') + vBadge(m, 'es', 'op')
         + '</span>'
-        + '<span class="vamt">' + num(v) + '원</span><span class="vpct">' + p + '%</span></div>'
-        + '<div class="vbar"><i style="width:' + Math.max(2, p) + '%;background:' + col + '"></i></div>'
+        + '<span class="vamt">' + num(v) + '<small>원</small></span><span class="vpct">' + p + '%</span>'
+        + '<span class="vfoot"><span class="vbar"><i style="width:' + Math.max(2, p) + '%;background:' + col + '"></i></span>' + vdiffHTML(v, pv) + '</span>'
+        + '</button>'
+        + '<div class="cinline"></div>'
         + '</div>';
-    }).join('') : '<div class="vempty">' + (state.vol === 'all' ? '이 달에는 지출이 없어요' : '이 조건에 해당하는 지출이 없어요') + '</div>';
-    const cur = VOLS.find(v => v.k === state.vol) || VOLS[0];
+    }).join('') : '<div class="vempty">' + (filterOn() ? '이 조건에 해당하는 지출이 없어요' : '이 달에는 지출이 없어요') + '</div>';
+    const fxA = VFX.find(x => x.k === state.vfx) || VFX[0];
+    const esA = VES.find(x => x.k === state.vess) || VES[0];
+    const prevSame = state.mo === CUR_MO ? ' · 증감은 지난달 1~' + TODAY_DAY + '일과 비교' : ' · 증감은 지난달 대비';
     return '<div class="block">'
-      + '<div class="bh"><h3>카테고리별 지출</h3><span class="num">' + monthLabel(state.mo) + ' · ' + num(total) + '원</span></div>'
-      + '<div class="volchips">' + chips + '</div>'
+      + '<div class="bh"><h3>카테고리별 지출</h3>'
+      + '<div class="vb2">'
+      + '<button class="vbb' + (state.vfx !== 'all' ? ' on' : '') + '" data-g="fx">' + fxA.t + '<em>▾</em></button>'
+      + '<button class="vbb' + (state.vess !== 'all' ? ' on' : '') + '" data-g="es">' + esA.t + '<em>▾</em></button>'
+      + '</div></div>'
+      + '<div class="vcap">' + monthLabel(state.mo) + ' · ' + num(total) + '원' + (filterOn() ? ' · ' + filterLabel() : '') + '</div>'
       + body
-      + '<div class="note"><i></i>' + cur.t + ' ' + list.length + '건 · ' + (rows.length ? rows.length + '개 카테고리 · 고른 조건 합계 기준 비중 · 배지는 비중 큰 쪽' : '비중') + '</div>'
+      + '<div class="note"><i></i>' + (filterOn() ? filterLabel() + ' ' : '') + list.length + '건 · ' + (rows.length ? rows.length + '개 카테고리 · 고른 조건 합계 기준 비중 · 배지는 비중 큰 쪽' : '비중') + prevSame + '</div>'
       + '</div>';
   }
 
@@ -1717,14 +1823,15 @@ const SEED_RAW = [
       return { k: c.k, i: i, vals: vals, max: Math.max.apply(null, vals.concat([1])), recent: vals[vals.length - 1], avg: Math.round(sum(vals) / vals.length) };
     });
     const tot = months.map(totVal);
+    const totAvg = Math.round(sum(tot) / tot.length);
     const head = is6
       ? '<div class="ch">카테고리</div><div class="ch" style="text-align:center">' + Number(first.slice(5)) + '월 → ' + Number(last.slice(5)) + '월 추이</div><div class="ch">최근월</div><div class="ch">평균</div>'
-      : '<div class="ch">카테고리</div>' + months.map(m => '<div class="ch">' + Number(m.slice(5)) + '월' + (m === last && isCurMo(m) ? '<sup>*</sup>' : '') + '</div>').join('');
+      : '<div class="ch">카테고리</div>' + months.map(m => '<div class="ch">' + Number(m.slice(5)) + '월' + (m === last && isCurMo(m) ? '<sup>*</sup>' : '') + '</div>').join('') + '<div class="ch" style="color:#AEB7C2">평균</div>';
 
     const rows = data.map(d => {
       if (is6) {
         const bars = d.vals.map((v, j) => '<i class="' + (j === d.vals.length - 1 ? 'hi' : '') + (v === 0 ? ' zero' : '') + '" style="height:' + Math.max(2, Math.round(v / d.max * 18)) + 'px"></i>').join('');
-        return '<div class="cwrap" data-k="' + esc(d.k) + '">'
+        return '<div class="cwrap" data-k="' + esc(d.k) + '" data-src="cmp">'
           + '<button class="rowbtn six" data-k="' + esc(d.k) + '">'
           + '<span class="cname"><em style="background:' + palBg[d.i] + ';border:1.4px solid ' + pal[d.i] + '"></em>' + CATS[d.i].s + '</span>'
           + '<span class="spark">' + bars + '</span>'
@@ -1736,100 +1843,147 @@ const SEED_RAW = [
       }
       const cells = d.vals.map((v, j) => {
         const prevM = months[j] === first ? prevMonthKey(first) : months[j - 1];
-        const prev = isCurMo(months[j]) ? catVal(prevM, d.k) : catVal(prevM, d.k);
+        const prev = catVal(prevM, d.k);
         let cls = 'cval', ar = '';
         if (v === 0) cls += ' zero';
         else if (prev === 0) { cls += ' up'; ar = '<span class="ar">▲</span>'; }
         else if (v > prev) { cls += ' up'; ar = '<span class="ar">▲</span>'; }
         else if (v < prev) { cls += ' dn'; ar = '<span class="ar">▼</span>'; }
-        return '<span class="' + cls + '" data-k="' + esc(d.k) + '" data-mo="' + months[j] + '">' + ar + (v ? num(v) : '—') + '</span>';
+        return '<span class="' + cls + '" data-k="' + esc(d.k) + '" data-mo="' + months[j] + '">' + ar + (v ? shortWon(v) : '—') + '</span>';
       }).join('');
-      return '<div class="cwrap" data-k="' + esc(d.k) + '">'
-        + '<button class="rowbtn" data-k="' + esc(d.k) + '">'
+      return '<div class="cwrap" data-k="' + esc(d.k) + '" data-src="cmp">'
+        + '<button class="rowbtn four" data-k="' + esc(d.k) + '">'
         + '<span class="cname"><em style="background:' + palBg[d.i] + ';border:1.4px solid ' + pal[d.i] + '"></em>' + CATS[d.i].s + '</span>'
-        + cells + '</button>'
+        + cells
+        + '<span class="cval" style="color:#8B95A1;font-weight:700" data-k="' + esc(d.k) + '" data-mo="__avg">' + shortWon(d.avg) + '</span>'
+        + '</button>'
         + '<div class="cinline"></div>'
         + '</div>';
     }).join('');
 
     const foot = is6
-      ? '<div class="cfoot six"><span class="cname">합계</span><span></span><span class="cval">' + num(tot[tot.length - 1]) + '</span><span class="cval" style="color:#8B95A1;font-weight:700">' + num(Math.round(sum(tot) / tot.length)) + '</span></div>'
-      : '<div class="cfoot"><span class="cname">합계</span>' + tot.map(v => '<span class="cval">' + num(v) + '</span>').join('') + '</div>';
+      ? '<div class="cfoot six"><span class="cname">합계</span><span></span><span class="cval">' + num(tot[tot.length - 1]) + '</span><span class="cval" style="color:#8B95A1;font-weight:700">' + num(totAvg) + '</span></div>'
+      : '<div class="cfoot four"><span class="cname">합계</span>' + tot.map(v => '<span class="cval">' + shortWon(v) + '</span>').join('') + '<span class="cval" style="color:#8B95A1;font-weight:800">' + shortWon(totAvg) + '</span></div>';
 
     const cur = isCurMo(last) ? Number(last.slice(5)) + '월은 ' + TODAY_DAY + '일까지' : '';
     const cmp = isCurMo(last) && !is6 ? ' · 증감은 ' + Number(months[months.length - 2].slice(5)) + '월 1~' + TODAY_DAY + '일과 비교' : '';
     return '<div class="block">'
       + '<div class="chead"><h3>카테고리별 월 지출</h3>'
       + '<div class="segr"><button data-r="3" class="' + (is6 ? '' : 'on') + '">3개월</button><button data-r="6" class="' + (is6 ? 'on' : '') + '">6개월</button></div></div>'
-      + '<div class="cgrid' + (is6 ? ' six' : '') + '">' + head + '</div>'
+      + '<div class="cgrid' + (is6 ? ' six' : ' four') + '">' + head + '</div>'
       + rows + foot
-      + '<div class="note"><i></i>' + Number(first.slice(5)) + '~' + Number(last.slice(5)) + '월' + (cur ? ' · ' + cur : '') + cmp + '</div>'
+      + '<div class="note"><i></i>' + Number(first.slice(5)) + '~' + Number(last.slice(5)) + '월' + (cur ? ' · ' + cur : '') + cmp + (is6 ? '' : ' · 평균 ' + months.length + '개월') + '</div>'
       + (is6
         ? '<div class="lg" style="margin-top:3px"><i></i>카테고리를 누르면 바로 아래에 그 달 항목이 펼쳐져요</div>'
-        : '<div class="lg" style="margin-top:3px"><b class="up">▲증가</b><b class="dn">▼감소</b> 전월 대비<i></i>칸을 누르면 그 달 항목이 바로 아래에 펼쳐져요</div>')
+        : '<div class="lg" style="margin-top:3px"><b class="up">▲증가</b><b class="dn">▼감소</b> 전월 대비 · 만원 단위<i></i>칸을 누르면 그 달 항목이 바로 아래에 펼쳐져요</div>')
       + '</div>';
   }
 
   function renderAnalysis() {
     const an = $('#an');
     an.innerHTML = renderTrend() + renderStruct() + renderVolume() + renderCompare();
-    $$('.segr button', an).forEach(b => b.onclick = () => { state.range = Number(b.dataset.r); renderAnalysis(); });
-    $$('.vchip', an).forEach(b => b.onclick = () => { state.vol = b.dataset.v; renderAnalysis(); });
-    $$('.rowbtn', an).forEach(b => b.onclick = () => toggleInline(b.dataset.k, null));
-    $$('.cval[data-mo]', an).forEach(s => s.onclick = ev => { ev.stopPropagation(); toggleInline(s.dataset.k, s.dataset.mo); });
-    if (state.inlineK) openInline(state.inlineK, state.inlineMo || state.mo, true);
+    $$('.trng button', an).forEach(b => b.onclick = () => {
+      const t = b.dataset.t;
+      state.tRange = t === 'c' ? 'c' : Number(t);
+      if (state.tRange === 'c' && (!state.tFrom || !state.tTo)) {
+        const sq = lastNMonths(state.mo, 6);
+        state.tFrom = sq[0]; state.tTo = sq[sq.length - 1];
+      }
+      renderAnalysis();
+    });
+    $$('.crange select', an).forEach(s => s.onchange = () => {
+      const w = s.dataset.w, f = s.dataset.f;
+      const base = (w === 'from' ? state.tFrom : state.tTo) || state.mo;
+      let y = base.slice(0, 4), mo = base.slice(5, 7);
+      if (f === 'y') y = s.value; else mo = s.value;
+      const v = y + '-' + mo;
+      if (w === 'from') { state.tFrom = v; if (!state.tTo || v > state.tTo) state.tTo = v; }
+      else { state.tTo = v; if (!state.tFrom || v < state.tFrom) state.tFrom = v; }
+      if (state.tFrom > state.tTo) { const t = state.tFrom; state.tFrom = state.tTo; state.tTo = t; }
+      renderAnalysis();
+    });
+    $$('.segr button', an).forEach(b => { if (b.dataset.r) b.onclick = () => { state.range = Number(b.dataset.r); renderAnalysis(); }; });
+    $$('.vbb', an).forEach(b => b.onclick = () => {
+      if (b.dataset.g === 'fx') {
+        const i = VFX.findIndex(x => x.k === state.vfx);
+        state.vfx = VFX[(i + 1) % VFX.length].k;
+      } else {
+        const i = VES.findIndex(x => x.k === state.vess);
+        state.vess = VES[(i + 1) % VES.length].k;
+      }
+      renderAnalysis();
+    });
+    $$('.cwrap > button', an).forEach(b => b.onclick = () => toggleInline(b, null));
+    $$('.cval[data-mo]', an).forEach(s => s.onclick = ev => { ev.stopPropagation(); toggleInline(s.closest('.cwrap').querySelector('button'), s.dataset.mo === '__avg' ? null : s.dataset.mo); });
+    if (state.inlineK) openInline(state.inlineK, state.inlineMo || state.mo, true, state.inlineSrc);
   }
 
   /* ══════════════════ 카테고리별 월 지출 · 인라인 펼침 ══════════════════ */
-  function toggleInline(k, mo) {
-    const w = $$('.cwrap').find(x => x.dataset.k === k);
+  function wrapFor(k, src) {
+    const all = $$('.cwrap');
+    return (src ? all.find(x => x.dataset.k === k && x.dataset.src === src) : null)
+      || all.find(x => x.dataset.k === k);
+  }
+  function toggleInline(btn, mo) {
+    if (!btn) return;
+    const w = btn.closest('.cwrap');
     if (!w) return;
     if (w.classList.contains('open') && (!mo || mo === state.inlineMo)) { closeInline(); return; }
-    openInline(k, mo || state.mo);
+    openInline(w.dataset.k, mo || state.mo, false, w.dataset.src);
   }
   function closeInline() {
     state.inlineK = null;
     state.inlineMo = null;
+    state.inlineSrc = null;
     $$('.cwrap').forEach(w => {
       w.classList.remove('open');
       const p = w.querySelector('.cinline');
       if (p) { p.classList.remove('on'); p.innerHTML = ''; }
-      const rb = w.querySelector('.rowbtn');
+      const rb = w.querySelector('button');
       if (rb) rb.classList.remove('open');
     });
   }
-  function openInline(k, mo, silent) {
+  function openInline(k, mo, silent, src) {
     mo = mo || state.mo;
-    const w = $$('.cwrap').find(x => x.dataset.k === k);
+    const w = wrapFor(k, src || state.inlineSrc);
     state.inlineK = k;
     state.inlineMo = mo;
+    state.inlineSrc = w ? w.dataset.src : (src || null);
     if (!w) return;
     $$('.cwrap').forEach(x => {
       const p = x.querySelector('.cinline');
-      const rb = x.querySelector('.rowbtn');
+      const rb = x.querySelector('button');
       if (x === w) return;
       x.classList.remove('open');
       if (p) { p.classList.remove('on'); p.innerHTML = ''; }
       if (rb) rb.classList.remove('open');
     });
     w.classList.add('open');
-    const rb = w.querySelector('.rowbtn');
+    const rb = w.querySelector('button');
     if (rb) rb.classList.add('open');
     const p = w.querySelector('.cinline');
     if (!p) return;
-    p.innerHTML = inlineHTML(k, mo);
+    p.innerHTML = inlineHTML(k, mo, w.dataset.src);
     p.classList.add('on');
-    bindInline(p, k, mo);
+    bindInline(p, k, mo, w.dataset.src);
     if (!silent) scrollInline(p);
   }
-  function inlineHTML(k, mo) {
+  function inlineItems(k, mo, src) {
+    let items = expOf(mo).filter(e => e.m === k);
+    if (src === 'vol') items = items.filter(passFilter);
+    return items.sort((a, b) => b.d.localeCompare(a.d) || b.a - a.a);
+  }
+  function inlineHTML(k, mo, src) {
     const nm = catIx(k) >= 0 ? CATS[catIx(k)].s : k;
-    const items = expOf(mo).filter(e => e.m === k).sort((a, b) => b.d.localeCompare(a.d) || b.a - a.a);
+    const items = inlineItems(k, mo, src);
     const total = sum(items.map(e => e.a));
-    const months = lastNMonths(state.mo, state.range);
+    const months = src === 'vol' ? lastNMonths(state.mo, 6) : lastNMonths(state.mo, state.range);
     const pills = months.map(m => '<button data-mo="' + m + '" class="' + (m === mo ? 'on' : '') + '">' + Number(m.slice(5)) + '월</button>').join('');
-    const subs = byCatSub(mo, k);
+    const subMap = {};
+    items.forEach(e => { subMap[e.s] = (subMap[e.s] || 0) + e.a; });
+    const subs = Object.entries(subMap).sort((a, b) => b[1] - a[1]);
     const chips = subs.map(([s, v]) => '<span class="dchip">' + esc(s) + '<b>' + shortWon(v) + '</b></span>').join('');
+    const fl = src === 'vol' && filterOn() ? ' · ' + filterLabel() : '';
     const rows = items.length ? items.map(e => {
       const dd = e.d.slice(8).replace(/^0/, '');
       return '<button class="drow" data-id="' + esc(e.id) + '">'
@@ -1838,16 +1992,16 @@ const SEED_RAW = [
         + '<span class="ds">' + esc(e.s) + '<span class="who ' + (e.by === '아내' ? 'w' : 'h') + '">' + e.by + '</span>' + (e.fx ? '<span class="tag fx">고정</span>' : '') + (e.es ? '' : '<span class="tag op">선택</span>') + '</span></span>'
         + '<span class="da">' + num(e.a) + '원</span>'
         + '</button>';
-    }).join('') : '<div class="dempty">이 달에는 ' + esc(nm) + ' 지출이 없어요</div>';
+    }).join('') : '<div class="dempty">' + (fl ? '이 조건에 맞는 ' + esc(nm) + ' 지출이 없어요' : '이 달에는 ' + esc(nm) + ' 지출이 없어요') + '</div>';
     return '<div class="cinh"><b>' + esc(nm) + ' · ' + monthLabel(mo) + '</b>'
-      + '<span class="m">' + (items.length ? items.length + '건 · ' + won(total) : '내역 없음') + '</span>'
+      + '<span class="m">' + (items.length ? items.length + '건 · ' + won(total) + fl : '내역 없음') + '</span>'
       + '<button class="x" data-x="1">접기</button></div>'
       + '<div class="dpills">' + pills + '</div>'
       + (subs.length ? '<div class="dsubs">' + chips + '</div>' : '')
       + '<div class="cilist">' + rows + '</div>';
   }
-  function bindInline(p, k, mo) {
-    $$('.dpills button', p).forEach(b => b.onclick = ev => { ev.stopPropagation(); openInline(k, b.dataset.mo, true); });
+  function bindInline(p, k, mo, src) {
+    $$('.dpills button', p).forEach(b => b.onclick = ev => { ev.stopPropagation(); openInline(k, b.dataset.mo, true, src); });
     const x = $('.cinh .x', p);
     if (x) x.onclick = ev => { ev.stopPropagation(); closeInline(); };
     $$('.drow', p).forEach(b => b.onclick = ev => {
@@ -2416,6 +2570,12 @@ const SEED_RAW = [
     state.mo = mo;
     resetDayForMonth(mo);
     state.all = false;
+    /* 직접 지정 기간은 보던 달을 따라 같은 길이로 이동 */
+    if (state.tRange === 'c' && state.tFrom && state.tTo) {
+      const len = (monthSpan(state.tFrom, state.tTo) || []).length || 6;
+      const sq = lastNMonths(mo, len);
+      state.tFrom = sq[0]; state.tTo = sq[sq.length - 1];
+    }
     renderSummary(); renderCalendar(); renderDay();
     if (state.tab === 'analysis') renderAnalysis();
   }
@@ -3081,7 +3241,7 @@ const SEED_RAW = [
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-    navigator.serviceWorker.register('sw.js?v=4-1').then(reg => {
+    navigator.serviceWorker.register('sw.js?v=5').then(reg => {
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;
         if (!w) return;
@@ -3125,10 +3285,15 @@ const SEED_RAW = [
     month: mo => setMonth(mo),
     tapDay: dd => { state.day = dd; state.all = false; renderCalendar(); renderDay(); },
     setRange: r => { state.range = Number(r); renderAnalysis(); },
+    trend: r => { state.tRange = r === 'c' ? 'c' : Number(r); renderAnalysis(); },
+    trendRange: (from, to) => { state.tRange = 'c'; state.tFrom = from; state.tTo = to; renderAnalysis(); },
+    trendMonths: trendMonths,
     openDrill: openInline,
-    drillMonth: mo => { openInline(state.inlineK, mo, true); },
-    openInline: openInline, closeInline: closeInline, inlineState: () => ({ k: state.inlineK, mo: state.inlineMo }),
-    vol: v => { state.vol = v; renderAnalysis(); },
+    drillMonth: mo => { openInline(state.inlineK, mo, true, state.inlineSrc); },
+    openInline: openInline, closeInline: closeInline, inlineState: () => ({ k: state.inlineK, mo: state.inlineMo, src: state.inlineSrc }),
+    vol: v => { if (v === 'ess' || v === 'opt') state.vess = v; else state.vfx = v; renderAnalysis(); },
+    filter: (fx, es) => { state.vfx = fx || 'all'; state.vess = es || 'all'; renderAnalysis(); },
+    filterLabel: filterLabel,
     hist: () => ({ rules: HIST, sugg: SUGG, keys: HIST_KEYS }),
     suggest: (t, n) => suggestFor(t, n),
     topCat: topCat,
