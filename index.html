@@ -227,19 +227,18 @@
   .bh{display:flex;align-items:center;margin-bottom:8px}
   .bh h3{margin:0;font-size:12.5px;font-weight:700;letter-spacing:-.03em}
   .bh .num{margin-left:auto;font-size:10.5px;color:var(--ink3);font-weight:600}
-  /* 지출 구조 · 두 묶음(고정↔변동 / 필수↔선택) — 항목마다 라벨·%·금액을 제 칸 안에 */
+  /* 지출 구조 · 두 묶음(고정↔변동 / 필수↔선택) — v3.13: 칸마다 라벨·%만 (금액은 카드 우상단 총액으로) */
   .sgrp{margin-top:10px}
   .sgrp:first-of-type{margin-top:2px}
   .sgh{display:flex;align-items:center;gap:5px;margin-bottom:5px;font-size:9.5px;font-weight:800;color:#7C8794;letter-spacing:-.01em}
   .sgh i{width:3px;height:9px;border-radius:2px;background:#CBD5E1;display:block;flex:none}
   .s2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  .sc{min-width:0;background:#F6F8FB;border-radius:12px;padding:8px 9px 9px}
+  .sc{min-width:0;background:#F6F8FB;border-radius:12px;padding:10px 10px 8px}
   .sc .sl{display:flex;align-items:center;gap:4px;font-size:9.5px;font-weight:700;color:var(--ink2);white-space:nowrap;letter-spacing:-.01em}
   .sc .sl i{width:6px;height:6px;border-radius:2px;flex:none;display:block}
-  .sc .sv{display:flex;align-items:baseline;gap:2px;margin-top:2px}
+  .sc .sv{display:flex;align-items:baseline;gap:2px;margin-top:3px}
   .sc .sv b{font-size:18px;font-weight:800;letter-spacing:-.055em;line-height:1.22;color:var(--ink)}
   .sc .sv b i{font-style:normal;font-size:10px;font-weight:800;margin-left:1px;letter-spacing:0}
-  .sc .sa{display:block;margin-top:1px;font-size:8.8px;font-weight:700;color:#8B95A1;white-space:nowrap;letter-spacing:-.02em}
   .stbar{height:7px;border-radius:4px;background:#E7ECF3;display:flex;gap:2px;overflow:hidden;margin-top:6px}
   .stbar i{display:block;height:100%;border-radius:4px}
   .stbar i.f{background:linear-gradient(90deg,#2F6FE0,#3182F6)}
@@ -329,22 +328,24 @@
   .ctable .rowbtn.open .cname.stick{background:#F7F9FC}
   .ctable .cinline{position:sticky;left:0;width:var(--ctw,100%);box-shadow:0 0 0 1px rgba(23,31,40,.02)}
   .ctable .cinline .cilist{max-height:min(38vh,300px)}
-  /* 수입 섹션 · 합계 줄 */
-  .ctable .ctsec{display:grid;grid-template-columns:var(--cols,84px repeat(6,62px) 68px);width:max-content;min-width:100%}
-  .ctable .ctsec .cname{font-size:9.5px;font-weight:800;color:#6B7684;letter-spacing:0;padding:5px 0 3px}
-  .ctable .ctsec.inc .cname{color:#6B7684}
-  .ctable .ctsec.exp{border-top:1.5px solid #E9EDF3;margin-top:2px}
-  .ctable .ctsec.exp .cname{padding-top:6px}
+  /* 수입·지출 섹션 머리 · 합계 줄 — v3.13 시안 1안(띠·배경·구분선) */
+  .ctable .ctsec{display:grid;grid-template-columns:var(--cols,84px repeat(6,62px) 68px);width:max-content;min-width:100%;background:#F4F6F9}
+  .ctable .ctsec .cname{font-size:9.5px;font-weight:800;color:#5A6472;letter-spacing:0;padding:6px 0 4px}
+  .ctable .ctsec .stick{background:#F4F6F9;box-shadow:none}
+  .ctable .ctsec.exp{border-top:1.5px solid #E8EDF3;margin-top:3px}
+  .ctable .ctsec.exp .cname{padding-top:5px}
   .ctable .rowbtn.inc .cval{color:var(--ink);font-weight:700}
   .ctable .rowbtn.inc .cval.zero{color:#CDD4DD;font-weight:600}
   .ctable .rowbtn.inc .cname{color:var(--ink2)}
   .ctable .rowbtn.inc.open .cname.stick{background:#F7F9FC}
-  .ctable .cfoot.inc{border-top:1px solid #E9EDF3;margin-top:3px;height:29px}
+  .ctable .gfoot{width:max-content;min-width:100%;background:#F7F9FC;padding-bottom:3px}
+  .ctable .gfoot .stick{background:#F7F9FC;box-shadow:none}
+  .ctable .cfoot.inc{border-top:1.5px solid #CBD4E0;margin-top:3px;height:29px}
   .ctable .cfoot.inc .cname,.ctable .cfoot.inc .cval{color:#1F63D6;font-weight:800}
-  .ctable .cfoot.exp{border-top:1.5px solid #E1E6EE;margin-top:0;height:29px}
+  .ctable .cfoot.exp{border-top:1px solid #EDF1F6;margin-top:0;height:29px}
   .ctable .cfoot.exp .cname{color:var(--ink);font-weight:800}
   .ctable .cfoot.exp .cval{color:var(--red);font-weight:800}
-  .ctable .cfoot.bal{border-top:1px solid #F0F3F7;margin-top:0;height:30px}
+  .ctable .cfoot.bal{border-top:1px dashed #DCE2EA;margin-top:0;height:30px}
   .ctable .cfoot.bal .cname{color:var(--ink2);font-weight:800}
   .ctable .cfoot.bal .cval{color:var(--ink);font-weight:800;font-size:11px}
   .note{font-size:9px;color:#AEB7C2;font-weight:500;margin-top:6px;display:flex;align-items:center;gap:3px;flex-wrap:wrap;row-gap:2px;line-height:1.45;word-break:keep-all}
@@ -1077,7 +1078,7 @@
 
       <div class="sgroup">
         <div class="gt">앱</div>
-        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.12</span></div>
+        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.13</span></div>
         <div class="srow"><span class="sl">홈 화면</span><span class="sv">Safari 공유 → 홈 화면에 추가</span></div>
         <div class="snote">앱은 오프라인에서도 열리고, 기록은 이 기기에 먼저 저장된 뒤 공유가 켜져 있으면 남편 폰과 맞춰집니다.</div>
       </div>
@@ -1389,7 +1390,7 @@ const SEED_RAW = [
   const V2_SYNC_KEY = 'woorijip-gagebu-v2-sync';
   const OLD_KEY = 'woorijip-gagebu-v1';
   const OLD_SYNC_KEY = 'woorijip-gagebu-sync';
-  const APP_VERSION = 'v3.12';
+  const APP_VERSION = 'v3.13';
 
   /* 기본 연결값 없음 — 설정에 직접 넣거나 공유 링크로 받아야만 연결됩니다. */
   const DEFAULT_SYNC = { url: '', key: '', room: '' };
@@ -2124,22 +2125,21 @@ const SEED_RAW = [
     const fP = pct(fixed, t.exp), eP = pct(ess, t.exp);
     const vP = t.exp ? 100 - fP : 0, oP = t.exp ? 100 - eP : 0;
     const seg = (c, w) => w > 0 ? '<i class="' + c + '" style="width:' + w + '%"></i>' : '';
-    /* v3.12: %·금액이 어느 항목 것인지 헷갈리지 않게 항목마다 제 칸(라벨 · % · 금액)에 담습니다 */
-    const cell = (lb, dot, p, amt) => '<div class="sc">'
+    /* v3.13: 칸에는 라벨과 %만 — 금액은 카드 우상단 총 지출 하나로 모읍니다 */
+    const cell = (lb, dot, p) => '<div class="sc">'
       + '<span class="sl"><i style="background:' + dot + '"></i>' + lb + '</span>'
-      + '<span class="sv"><b>' + p + '<i>%</i></b></span>'
-      + '<span class="sa">' + num(amt) + '원</span></div>';
+      + '<span class="sv"><b>' + p + '<i>%</i></b></span></div>';
     const ml = state.mo === CUR_MO ? '이번 달' : Number(state.mo.slice(5, 7)) + '월';
     return '<div class="block">'
       + '<div class="bh"><h3>' + ml + ' 지출 구조</h3><span class="num">' + num(t.exp) + '원</span></div>'
       + '<div class="sgrp">'
       + '<div class="sgh"><i></i>고정비 · 변동비</div>'
-      + '<div class="s2">' + cell('고정비', '#3182F6', fP, fixed) + cell('변동비', '#00C2A8', vP, variable) + '</div>'
+      + '<div class="s2">' + cell('고정비', '#3182F6', fP) + cell('변동비', '#00C2A8', vP) + '</div>'
       + '<div class="stbar">' + seg('f', fP) + seg('v', vP) + '</div>'
       + '</div>'
       + '<div class="sgrp">'
       + '<div class="sgh"><i></i>필수 · 선택</div>'
-      + '<div class="s2">' + cell('필수', '#3B6FD4', eP, ess) + cell('선택', '#FF9F1C', oP, opt) + '</div>'
+      + '<div class="s2">' + cell('필수', '#3B6FD4', eP) + cell('선택', '#FF9F1C', oP) + '</div>'
       + '<div class="stbar">' + seg('e', eP) + seg('o', oP) + '</div>'
       + '</div></div>'
       + '<div class="cutcard" id="cutcard">'
@@ -2252,7 +2252,7 @@ const SEED_RAW = [
     const bal = months.map((m, j) => incTot[j] - tot[j]);
     const balAvg = incTotAvg - totAvg;
     const sgn = v => (v > 0 ? '+' : v < 0 ? '-' : '') + shortWon(Math.abs(v));
-    const foot = (incRows ? '<div class="cfoot mth inc"><span class="cname stick">수입 합계</span>'
+    const foot = '<div class="gfoot">' + (incRows ? '<div class="cfoot mth inc"><span class="cname stick">수입 합계</span>'
       + incTot.map(v => '<span class="cval">' + (v ? '+' + shortWon(v) : '—') + '</span>').join('')
       + '<span class="cval av">' + (incTotAvg ? '+' + shortWon(incTotAvg) : '—') + '</span></div>' : '')
       + '<div class="cfoot mth exp"><span class="cname stick">지출 합계</span>'
@@ -2260,7 +2260,7 @@ const SEED_RAW = [
       + '<span class="cval av">' + (totAvg ? '-' + shortWon(totAvg) : '—') + '</span></div>'
       + '<div class="cfoot mth bal"><span class="cname stick">잔액</span>'
       + bal.map(v => '<span class="cval">' + (v ? sgn(v) : '—') + '</span>').join('')
-      + '<span class="cval av">' + (balAvg ? sgn(balAvg) : '—') + '</span></div>';
+      + '<span class="cval av">' + (balAvg ? sgn(balAvg) : '—') + '</span></div></div>';
 
     const cur = isCurMo(last) ? Number(last.slice(5)) + '월은 ' + TODAY_DAY + '일까지' : '';
     /* v3.10: '직접'에서 한 달만 고르면 months.length===1 — 앞 달이 없으므로 가드 */
@@ -3793,7 +3793,7 @@ const SEED_RAW = [
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-    navigator.serviceWorker.register('sw.js?v=15').then(reg => {
+    navigator.serviceWorker.register('sw.js?v=16').then(reg => {
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;
         if (!w) return;
