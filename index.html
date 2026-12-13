@@ -227,18 +227,22 @@
   .bh{display:flex;align-items:center;margin-bottom:8px}
   .bh h3{margin:0;font-size:12.5px;font-weight:700;letter-spacing:-.03em}
   .bh .num{margin-left:auto;font-size:10.5px;color:var(--ink3);font-weight:600}
-  /* 지출 구조 · 두 묶음(고정↔변동 / 필수↔선택) — v3.13: 칸마다 라벨·%만 (금액은 카드 우상단 총액으로) */
-  .sgrp{margin-top:10px}
-  .sgrp:first-of-type{margin-top:2px}
-  .sgh{display:flex;align-items:center;gap:5px;margin-bottom:5px;font-size:9.5px;font-weight:800;color:#7C8794;letter-spacing:-.01em}
-  .sgh i{width:3px;height:9px;border-radius:2px;background:#CBD5E1;display:block;flex:none}
-  .s2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  .sc{min-width:0;background:#F6F8FB;border-radius:12px;padding:10px 10px 8px}
-  .sc .sl{display:flex;align-items:center;gap:4px;font-size:9.5px;font-weight:700;color:var(--ink2);white-space:nowrap;letter-spacing:-.01em}
-  .sc .sl i{width:6px;height:6px;border-radius:2px;flex:none;display:block}
-  .sc .sv{display:flex;align-items:baseline;gap:2px;margin-top:3px}
-  .sc .sv b{font-size:18px;font-weight:800;letter-spacing:-.055em;line-height:1.22;color:var(--ink)}
-  .sc .sv b i{font-style:normal;font-size:10px;font-weight:800;margin-left:1px;letter-spacing:0}
+  /* 지출 구조 · 2열 박스 — v3.14 3안: 퍼센트가 막대 양끝에 붙고(막대 색과 같은 색),
+     아래 금액도 같은 왼·오른 끝에 맞춰 세로로 정렬됩니다 */
+  .s2b{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .s2c{min-width:0;background:#F6F8FB;border-radius:12px;padding:9px 10px 10px}
+  .s2l{display:block;font-size:9.5px;font-weight:700;color:var(--ink3);white-space:nowrap;letter-spacing:-.01em}
+  .s2p{display:flex;align-items:baseline;justify-content:space-between;gap:5px;margin-top:3px;min-height:26px}
+  .s2p b{font-weight:800;line-height:1.3;white-space:nowrap;letter-spacing:-.055em}
+  .s2p b i{font-style:normal;font-weight:800;margin-left:.5px;letter-spacing:0}
+  .s2p b.p1{font-size:17.5px;color:#1F63D6}
+  .s2p b.p1 i{font-size:10px}
+  .s2p b.p2{font-size:14.5px;color:#0F9E8A}
+  .s2p b.p2 i{font-size:9.5px}
+  .s2p b.p2.amb{color:#D9780A}
+  .s2a{display:flex;gap:4px;margin-top:5px;font-size:8.6px;font-weight:600;color:var(--ink3);white-space:nowrap;letter-spacing:-.01em}
+  .s2a b{font-weight:700;color:var(--ink2);letter-spacing:-.02em}
+  .s2a .r{margin-left:auto}
   .stbar{height:7px;border-radius:4px;background:#E7ECF3;display:flex;gap:2px;overflow:hidden;margin-top:6px}
   .stbar i{display:block;height:100%;border-radius:4px}
   .stbar i.f{background:linear-gradient(90deg,#2F6FE0,#3182F6)}
@@ -835,8 +839,6 @@
   /* ── 분석: block 위계 · 빈 상태 ── */
   .bh h3,.chead h3{font-size:13px;font-weight:800;letter-spacing:-.04em}
   .block{padding:12px 13px;margin-bottom:8px}
-  .sc{background:#F6F8FB;border-radius:13px;padding:9px 10px}
-  .sc .sv b{font-size:19px}
   .chead h3 .unit{font-size:9px;font-weight:800;color:#8B95A1;margin-left:4px;letter-spacing:0}
   .vamt.sw{color:var(--red)}
   .drow .da.exp{color:var(--red)}
@@ -1078,7 +1080,7 @@
 
       <div class="sgroup">
         <div class="gt">앱</div>
-        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.13</span></div>
+        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.14</span></div>
         <div class="srow"><span class="sl">홈 화면</span><span class="sv">Safari 공유 → 홈 화면에 추가</span></div>
         <div class="snote">앱은 오프라인에서도 열리고, 기록은 이 기기에 먼저 저장된 뒤 공유가 켜져 있으면 남편 폰과 맞춰집니다.</div>
       </div>
@@ -1390,7 +1392,7 @@ const SEED_RAW = [
   const V2_SYNC_KEY = 'woorijip-gagebu-v2-sync';
   const OLD_KEY = 'woorijip-gagebu-v1';
   const OLD_SYNC_KEY = 'woorijip-gagebu-sync';
-  const APP_VERSION = 'v3.13';
+  const APP_VERSION = 'v3.14';
 
   /* 기본 연결값 없음 — 설정에 직접 넣거나 공유 링크로 받아야만 연결됩니다. */
   const DEFAULT_SYNC = { url: '', key: '', room: '' };
@@ -2125,22 +2127,20 @@ const SEED_RAW = [
     const fP = pct(fixed, t.exp), eP = pct(ess, t.exp);
     const vP = t.exp ? 100 - fP : 0, oP = t.exp ? 100 - eP : 0;
     const seg = (c, w) => w > 0 ? '<i class="' + c + '" style="width:' + w + '%"></i>' : '';
-    /* v3.13: 칸에는 라벨과 %만 — 금액은 카드 우상단 총 지출 하나로 모읍니다 */
-    const cell = (lb, dot, p) => '<div class="sc">'
-      + '<span class="sl"><i style="background:' + dot + '"></i>' + lb + '</span>'
-      + '<span class="sv"><b>' + p + '<i>%</i></b></span></div>';
+    /* v3.14 3안: 2열 박스 — 제목 아래 막대 양끝에 퍼센트(막대 색과 같은 색),
+       막대 아래 양끝에 금액. 위 퍼센트와 아래 금액이 같은 왼·오른 끝에 서서 세로로 맞습니다. */
+    const box = (title, p1, p2, p2cls, bar, lb1, v1, lb2, v2) => '<div class="s2c">'
+      + '<span class="s2l">' + title + '</span>'
+      + '<div class="s2p"><b class="p1">' + p1 + '<i>%</i></b><b class="p2' + (p2cls ? ' ' + p2cls : '') + '">' + p2 + '<i>%</i></b></div>'
+      + '<div class="stbar">' + bar + '</div>'
+      + '<div class="s2a"><span>' + lb1 + ' <b>' + num(v1) + '</b></span><span class="r">' + lb2 + ' <b>' + num(v2) + '</b></span></div>'
+      + '</div>';
     const ml = state.mo === CUR_MO ? '이번 달' : Number(state.mo.slice(5, 7)) + '월';
     return '<div class="block">'
       + '<div class="bh"><h3>' + ml + ' 지출 구조</h3><span class="num">' + num(t.exp) + '원</span></div>'
-      + '<div class="sgrp">'
-      + '<div class="sgh"><i></i>고정비 · 변동비</div>'
-      + '<div class="s2">' + cell('고정비', '#3182F6', fP) + cell('변동비', '#00C2A8', vP) + '</div>'
-      + '<div class="stbar">' + seg('f', fP) + seg('v', vP) + '</div>'
-      + '</div>'
-      + '<div class="sgrp">'
-      + '<div class="sgh"><i></i>필수 · 선택</div>'
-      + '<div class="s2">' + cell('필수', '#3B6FD4', eP) + cell('선택', '#FF9F1C', oP) + '</div>'
-      + '<div class="stbar">' + seg('e', eP) + seg('o', oP) + '</div>'
+      + '<div class="s2b">'
+      + box('고정비 · 변동비', fP, vP, '', seg('f', fP) + seg('v', vP), '고정', fixed, '변동', variable)
+      + box('필수 · 선택', eP, oP, 'amb', seg('e', eP) + seg('o', oP), '필수', ess, '선택', opt)
       + '</div></div>'
       + '<div class="cutcard" id="cutcard">'
       + '<div class="cutTop"><span class="cl">줄일 수 있는 돈</span><b>' + num(opt) + '<i>원</i></b></div>'
@@ -3793,7 +3793,7 @@ const SEED_RAW = [
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-    navigator.serviceWorker.register('sw.js?v=16').then(reg => {
+    navigator.serviceWorker.register('sw.js?v=17').then(reg => {
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;
         if (!w) return;
