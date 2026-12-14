@@ -855,9 +855,10 @@
   .emptyday,.dempty,.vempty{color:#8B95A1}
 
   /* ── 시트: 내용 높이에 맞춤 · 내부 스크롤 · 하단 버튼 고정 ── */
-  .sheet{max-height:92dvh}
-  .sheet.form,.sheet.pick,.sheet.drill,.sheet.settings{height:auto;max-height:92dvh}
-  .sheet.imp{height:auto;max-height:90dvh}
+  /* v3.16: iOS에서 키보드가 올라와도 시트 높이를 보이는 영역(--vvh)에 묶어 위쪽(방 코드·Supabase URL·anon 키)이 화면 밖으로 밀리지 않게 */
+  .sheet{max-height:92dvh;max-height:min(92dvh,calc(var(--vvh,100dvh) - 16px))}
+  .sheet.form,.sheet.pick,.sheet.drill,.sheet.settings{height:auto;max-height:92dvh;max-height:min(92dvh,calc(var(--vvh,100dvh) - 18px))}
+  .sheet.imp{height:auto;max-height:90dvh;max-height:min(90dvh,calc(var(--vvh,100dvh) - 18px))}
   .fbody,.sbody,.sset,.ibody,.dlist{min-height:0}
   .sh{padding:12px 16px 8px}
   .fhead{padding:12px 16px 8px}
@@ -1080,7 +1081,7 @@
 
       <div class="sgroup">
         <div class="gt">앱</div>
-        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.14</span></div>
+        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.16</span></div>
         <div class="srow"><span class="sl">홈 화면</span><span class="sv">Safari 공유 → 홈 화면에 추가</span></div>
         <div class="snote">앱은 오프라인에서도 열리고, 기록은 이 기기에 먼저 저장된 뒤 공유가 켜져 있으면 남편 폰과 맞춰집니다.</div>
       </div>
@@ -1392,7 +1393,7 @@ const SEED_RAW = [
   const V2_SYNC_KEY = 'woorijip-gagebu-v2-sync';
   const OLD_KEY = 'woorijip-gagebu-v1';
   const OLD_SYNC_KEY = 'woorijip-gagebu-sync';
-  const APP_VERSION = 'v3.15';
+  const APP_VERSION = 'v3.16';
 
   /* 기본 연결값 없음 — 설정에 직접 넣거나 공유 링크로 받아야만 연결됩니다. */
   const DEFAULT_SYNC = { url: '', key: '', room: '' };
@@ -3977,7 +3978,7 @@ const SEED_RAW = [
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-    navigator.serviceWorker.register('sw.js?v=18').then(reg => {
+    navigator.serviceWorker.register('sw.js?v=19').then(reg => {
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;
         if (!w) return;
@@ -3989,12 +3990,41 @@ const SEED_RAW = [
   }
 
   /* v3.11: 키보드가 올라오면 앱 높이를 보이는 영역에 맞추고, 입력칸이 가려지지 않게 스크롤 */
+  /* v3.16: iOS에서 키보드가 뜰 때 화면이 위로 밀리던 문제 — ① 앱·시트 높이를 --vvh(보이는 영역)에 묶고 ② 페이지가 밀리면 되돌리고 ③ 시트 안쪽 스크롤로만 입력칸을 보이게 */
   function setupKeyboard() {
     const vv = window.visualViewport;
+    const root = document.documentElement;
+    /* 시트 안쪽 스크롤(scrollTop)로만 입력칸을 보이게 — scrollIntoView/window 스크롤은 iOS에서 바깥 화면을 밀어 버림 */
+    const reveal = t => {
+      try {
+        if (!t || !t.closest || !t.closest('.sheet.on')) return;
+        const sc = t.closest('.fbody,.sbody,.sset,.dlist');
+        if (!sc || !sc.clientHeight) return;
+        const r = t.getBoundingClientRect(), sr = sc.getBoundingClientRect();
+        if (r.top < sr.top + 10 || r.bottom > sr.bottom - 12) {
+          sc.scrollTop += Math.round((r.top + r.bottom) / 2 - (sr.top + sr.bottom) / 2);
+        }
+      } catch (e) { }
+    };
+    const unpin = () => {
+      /* iOS Safari/PWA가 입력칸을 보이려고 페이지를 밀면 레이아웃이 위로 어긋남 → 되돌림 */
+      if (window.scrollY || root.scrollTop || document.body.scrollTop || (vv && vv.offsetTop > 0)) {
+        window.scrollTo(0, 0);
+        root.scrollTop = 0;
+        document.body.scrollTop = 0;
+      }
+    };
     if (vv) {
       const apply = () => {
         const kb = window.innerHeight - Math.round(vv.height);
-        document.documentElement.style.setProperty('--vvh', kb > 120 ? Math.round(vv.height) + 'px' : '');
+        const up = kb > 120;
+        /* 키보드가 올라온 동안만 앱 높이를 보이는 영역에 묶습니다(내려가면 원래 100dvh) */
+        if (up) root.style.setProperty('--vvh', Math.round(vv.height) + 'px');
+        else root.style.removeProperty('--vvh');
+        if (up) {
+          unpin();
+          reveal(document.activeElement);
+        }
       };
       vv.addEventListener('resize', apply);
       vv.addEventListener('scroll', apply);
@@ -4003,16 +4033,13 @@ const SEED_RAW = [
     document.addEventListener('focusin', ev => {
       const t = ev.target;
       if (!t || !t.closest || !t.closest('.sheet.on')) return;
-      setTimeout(() => {
-        try {
-          const sc = t.closest('.fbody,.sbody,.dlist');
-          if (!sc) return;
-          const r = t.getBoundingClientRect(), sr = sc.getBoundingClientRect();
-          if (r.bottom > sr.bottom - 12) sc.scrollTop += (r.bottom - sr.bottom + 28);
-          else if (r.top < sr.top + 8) sc.scrollTop -= (sr.top - r.top + 18);
-        } catch (e) { }
-      }, 280);
-    });
+      /* 키보드 애니메이션(약 250~300ms) 뒤에 시트 높이가 줄어드니 여러 번 맞춰 봅니다 */
+      [90, 280, 560].forEach(ms => setTimeout(() => {
+        if (document.activeElement !== t) return;
+        unpin();
+        reveal(t);
+      }, ms));
+    }, true);
   }
 
   /* ══════════════════ 시작 ══════════════════ */
