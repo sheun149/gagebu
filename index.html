@@ -1091,8 +1091,8 @@
     <div class="grab"></div>
     <div class="sh"><b>가져오기</b><button class="close" id="closeImport">닫기</button></div>
     <div class="ibody">
-      <div class="snote" style="padding:0 0 6px">엑셀에서 복사한 줄이나 CSV를 붙여넣으세요. <b>날짜·금액·내용</b>을 읽어 분류를 자동으로 맞춥니다. (예: <span style="font-family:monospace">2026-12-01,12000,이마트 장보기</span>)</div>
-      <textarea id="impText" placeholder="2026-12-01,12000,이마트 장보기&#10;2026-12-02,4500,카페 라떼&#10;2026-12-05,3200000,월급" spellcheck="false"></textarea>
+      <div class="snote" style="padding:0 0 6px">엑셀에서 복사한 줄, CSV, <b>부부 가계부</b> 내보내기 파일을 넣으세요. <b>날짜·금액·내용</b>을 읽어 분류를 자동으로 맞춥니다. (예: <span style="font-family:monospace">2026-12-01,12000,이마트 장보기</span>)</div>
+      <textarea id="impText" placeholder="날짜,입금/출금,입력자,카테고리,메모,금액 형식의 CSV도 그대로 읽습니다&#10;2026-12-01,12000,이마트 장보기&#10;2026-12-02,4500,카페 라떼&#10;2026-12-05,3200000,월급" spellcheck="false"></textarea>
       <div class="filebtn">
         <label class="btn line" for="impFile" style="display:inline-flex;align-items:center">파일 선택 (.csv/.txt)</label>
         <input type="file" id="impFile" accept=".csv,.txt,text/csv,text/plain">
@@ -1392,7 +1392,7 @@ const SEED_RAW = [
   const V2_SYNC_KEY = 'woorijip-gagebu-v2-sync';
   const OLD_KEY = 'woorijip-gagebu-v1';
   const OLD_SYNC_KEY = 'woorijip-gagebu-sync';
-  const APP_VERSION = 'v3.14';
+  const APP_VERSION = 'v3.15';
 
   /* 기본 연결값 없음 — 설정에 직접 넣거나 공유 링크로 받아야만 연결됩니다. */
   const DEFAULT_SYNC = { url: '', key: '', room: '' };
@@ -1670,7 +1670,7 @@ const SEED_RAW = [
     { re: /관리비/, m: '주거/통신', s: '관리비' },
     { re: /가스/, m: '주거/통신', s: '가스요금' },
     { re: /통신|휴대폰|핸드폰|인터넷|알뜰|skt|kt|유플러스|lgu/i, m: '주거/통신', s: '통신' },
-    { re: /수리|보일러|배관|에어컨 설치/, m: '주거/통신', s: '수리' },
+    { re: /수리|보일러|배관|에어컨 설치|도배|장판|도배비/, m: '주거/통신', s: '수리' },
     { re: /대출|이자|보금자리/, m: '금융', s: '대출이자' },
     { re: /보험/, m: '금융', s: '보험' },
     { re: /세금|재산세|자동차세|등록세/, m: '금융', s: '세금' },
@@ -1678,18 +1678,18 @@ const SEED_RAW = [
     { re: /주유|기름|휘발유|주유소/, m: '교통/차량', s: '주유' },
     { re: /주차|통행료|하이패스|톨게이트/, m: '교통/차량', s: '주차/통행료' },
     { re: /지하철|버스|교통카드|후불교통|택시|카카오T/i, m: '교통/차량', s: '대중교통' },
-    { re: /차량|자동차|정비|검사|세차/, m: '교통/차량', s: '차량관리비' },
+    { re: /차량|자동차|정비|세차/, m: '교통/차량', s: '차량관리비' },
     { re: /미용실|헤어|컷트|컷|파마|네일|화장품|뷰티/, m: '의류/미용', s: '헤어/뷰티' },
     { re: /옷|의류|신발|가방|패션|바지|티셔츠/, m: '의류/미용', s: '의류/잡화' },
     { re: /병원|약국|의원|한의원|치과|소아과|진료|상담|한약/, m: '건강/의료', s: '병원/약국' },
     { re: /영양제|건기식|비타민|오메가|유산균|홍삼/, m: '건강/의료', s: '건기식/의약품' },
     { re: /건강검진|검진/, m: '건강/의료', s: '건강검진' },
     { re: /헬스|요가|필라테스|운동|수영/, m: '건강/의료', s: '운동' },
-    { re: /스타벅스|카페|커피|라떼|투썸|메가|커피빈|빽다방/, m: '식비', s: '카페' },
+    { re: /스타벅스|카페|커피|라떼|투썸|메가|커피빈|빽다방|공차/, m: '식비', s: '카페' },
     { re: /배달|치킨|피자|배민|요기요|쿠팡이츠/, m: '식비', s: '배달' },
     { re: /이마트|마트|장보기|코스트코|트레이더스|하나로|농협|청년시장|야채|채소/, m: '식비', s: '장보기' },
-    { re: /외식|식당|김밥|국밥|고기|분식|우동|떡볶이|쭈꾸미|육회|타코|돈까스|한식|중식/, m: '식비', s: '외식/간식' },
-    { re: /간식|과자|아이스크림|편의점|붕어빵|빼빼로|호떡|도너츠|계란빵/, m: '식비', s: '외식/간식' },
+    { re: /외식|식당|김밥|국밥|고기|분식|우동|떡볶이|쭈꾸미|육회|타코|돈까스|한식|중식|탕수육/, m: '식비', s: '외식/간식' },
+    { re: /간식|과자|아이스크림|편의점|붕어빵|빼빼로|호떡|도너츠|도넛|계란빵/, m: '식비', s: '외식/간식' },
     { re: /생수|휴지|세제|주방|다이소|생활용품|크리넥스|물티슈|라면|쌈장|양파|마늘|계란|쌀|김치/, m: '생활/살림', s: '생활용품' },
     { re: /가전|가구|이케아|분무기|건조기|청소기/, m: '생활/살림', s: '가전/가구' },
     { re: /세탁|수선|드라이/, m: '생활/살림', s: '세탁/수선' },
@@ -1734,6 +1734,16 @@ const SEED_RAW = [
     return { amount: ok ? big.v : 0, start: ok ? big.start : -1, end: ok ? big.end : -1, needConfirm: true };
   }
 
+  /* v3.15: 키워드 규칙만으로 분류 — 한 번에 여러 건을 넣는 가져오기에서 이력에 흔들리지 않게 */
+  function ruleClassify(t) {
+    const hit = RULES.find(r => r.re.test(t));
+    const out = hit ? { m: hit.m, s: hit.s, income: !!hit.income } : { m: '식비', s: '식비 기타', income: false };
+    out.hit = !!hit;
+    out.fx = FIXED_RE.test(t + ' ' + out.s);
+    out.es = ESS_RE.test(t + ' ' + out.s);
+    return out;
+  }
+
   function classify(text) {
     const raw = String(text || '');
     const ap = parseAmount(raw);
@@ -1750,10 +1760,8 @@ const SEED_RAW = [
       fx = !!h.fx; es = !!h.es;
     } else {
       /* 2순위: 키워드 규칙 */
-      const hit = RULES.find(r => r.re.test(t));
-      out = hit ? { m: hit.m, s: hit.s, income: !!hit.income } : { m: '식비', s: '식비 기타', income: false };
-      fx = FIXED_RE.test(t + ' ' + out.s);
-      es = ESS_RE.test(t + ' ' + out.s);
+      out = ruleClassify(t);
+      fx = out.fx; es = out.es;
     }
     out.fx = fx;
     out.es = es;
@@ -3569,6 +3577,11 @@ const SEED_RAW = [
 
   /* ══════════════════ CSV · 텍스트 가져오기 ══════════════════ */
   let impItems = [];
+  const KR_DATE_RE = /(20\d{2})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일/;
+  function krDateISO(s) {
+    const m = String(s || '').match(KR_DATE_RE);
+    return m ? m[1] + '-' + pad(m[2]) + '-' + pad(m[3]) : null;
+  }
   function normDate(s) {
     let m = s.match(/(20\d{2})[.\-\/](\d{1,2})[.\-\/](\d{1,2})/);
     if (m) return m[1] + '-' + pad(m[2]) + '-' + pad(m[3]);
@@ -3576,10 +3589,172 @@ const SEED_RAW = [
     if (m) return CUR_MO.slice(0, 4) + '-' + pad(m[1]) + '-' + pad(m[2]);
     return null;
   }
-  function parseImport(text) {
-    const lines = String(text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  /* v3.15: 한글 날짜(`2026년 12월 09일`)도 읽습니다. */
+  function normDateAny(s) {
+    return krDateISO(s) || normDate(String(s || ''));
+  }
+
+  /* v3.15: CSV 칸 나누기 — 따옴표 안의 쉼표(`"쿠팡_마요네즈, 참소스"`)를 지킵니다. */
+  function csvRows(text) {
+    const s = String(text || '').replace(/^\ufeff/, '');
+    const rows = [];
+    let row = [], fld = '', q = false, touched = false;
+    for (let i = 0; i < s.length; i++) {
+      const c = s[i];
+      if (q) {
+        if (c === '"') { if (s[i + 1] === '"') { fld += '"'; i++; } else q = false; }
+        else fld += c;
+        continue;
+      }
+      if (c === '"') { q = true; touched = true; continue; }
+      if (c === ',' || c === '\t') { row.push(fld); fld = ''; touched = true; continue; }
+      if (c === '\n' || c === '\r') {
+        if (c === '\r' && s[i + 1] === '\n') i++;
+        row.push(fld); fld = '';
+        if (touched || row.some(v => v.trim() !== '')) rows.push(row);
+        row = []; touched = false;
+        continue;
+      }
+      fld += c; touched = true;
+    }
+    if (touched || fld !== '' || row.length) { row.push(fld); rows.push(row); }
+    return rows.filter(r => r.some(v => v.trim() !== ''));
+  }
+
+  /* v3.15: 머리줄에서 열 위치 찾기 — 부부 가계부(BuBoo) 내보내기 `날짜,입금/출금,입력자,주체,카테고리,지불 방식,메모,금액` */
+  const HEAD_RES = {
+    d: /날짜|일자|거래일|date/i,
+    dir: /입금\s*\/?\s*출금|입출금|수입\s*\/?\s*지출|구분|거래유형|type/i,
+    by: /입력자|작성자|등록자|^by$/i,
+    subj: /주체|대상|사용자/,
+    cat: /카테고리|분류|category/i,
+    pay: /지불|결제|수단|payment/i,
+    memo: /메모|내용|적요|항목|memo|desc/i,
+    amt: /금액|amount/i
+  };
+  function pickCols(head) {
+    const cols = {};
+    const cells = (head || []).map(h => String(h || '').trim());
+    Object.keys(HEAD_RES).forEach(k => { cols[k] = cells.findIndex(h => HEAD_RES[k].test(h)); });
+    if (cols.d < 0 || cols.amt < 0) return null;
+    if (cols.dir < 0 && cols.memo < 0) return null;
+    return cols;
+  }
+
+  /* v3.15: 부부 가계부 카테고리 → 우리 가계부 대분류/소분류 */
+  const BUBOO_MAP = {
+    '식비': ['식비', '식비 기타'],
+    '생필품': ['생활/살림', '생활용품'],
+    '육아': ['육아', '육아용품'],
+    '건강': ['건강/의료', '병원/약국'],
+    '교육': ['교육/학습', '교재/도서'],
+    '차량': ['교통/차량', '차량관리비'],
+    '교통': ['교통/차량', '대중교통'],
+    '주거비': ['주거/통신', '주거 기타'],
+    '공과금': ['주거/통신', '주거 기타'],
+    '보험': ['금융', '보험'],
+    '대출이자': ['금융', '대출이자'],
+    '구독': ['문화/여가', '구독'],
+    '여행': ['문화/여가', '여행'],
+    '회비': ['경조사/선물/용돈', '모임회비'],
+    '경조사': ['경조사/선물/용돈', '경조사'],
+    '선물': ['경조사/선물/용돈', '선물'],
+    '미용': ['의류/미용', '헤어/뷰티'],
+    '의류': ['의류/미용', '의류/잡화'],
+    '반려동물': ['방울이', '방울이 기타'],
+    '기타': null
+  };
+  const BUBOO_FIXED = ['보험', '대출이자', '주거비', '공과금', '구독', '회비'];
+  const BUBOO_ESS = ['생필품', '육아', '건강', '교육', '보험', '대출이자', '주거비', '공과금', '회비'];
+  function bubooCat(ckey, title, kind) {
+    const mp = BUBOO_MAP[ckey] || null;
+    const rc = ruleClassify(title);
+    const usable = rc.hit && !(kind === '지출' && rc.income);
+    if (mp) {
+      /* 적어 둔 카테고리를 먼저 믿고, 같은 대분류 안에서만 메모 키워드로 소분류를 다듬습니다. */
+      if (usable && rc.m === mp[0] && rc.s) return { m: mp[0], s: rc.s, rc: rc };
+      return { m: mp[0], s: mp[1], rc: rc };
+    }
+    /* 카테고리가 '기타'이거나 모르는 값 — 메모 키워드, 그래도 모르면 생활/살림 */
+    if (usable) return { m: rc.m, s: rc.s, rc: rc };
+    return { m: '생활/살림', s: '생활 기타', rc: rc };
+  }
+
+  function parseTable(rows, cols) {
     const out = [];
-    lines.forEach(line => {
+    const headLen = rows[0].length;
+    let lastDate = '';
+    for (let r = 1; r < rows.length; r++) {
+      const row = rows[r];
+      const cell = i => (i >= 0 && i < row.length ? String(row[i] == null ? '' : row[i]).trim() : '');
+      const dRaw = cell(cols.d);
+      let d = normDateAny(dRaw);
+      if (!d && !dRaw && lastDate) d = lastDate; /* 날짜를 비워 둔 이어지는 줄 */
+      if (!d) continue;
+      lastDate = d;
+
+      let amtRaw = cell(cols.amt);
+      let memo = cell(cols.memo);
+      /* 따옴표 없이 메모에 쉼표가 들어가 칸이 남는 줄 — 금액은 끝 칸, 메모는 그 앞까지 */
+      if (row.length > headLen) {
+        const tail = String(row[row.length - 1] == null ? '' : row[row.length - 1]).trim();
+        const tailNum = Number(tail.replace(/[^\d]/g, ''));
+        if (tailNum > 0 && cols.memo >= 0 && cols.memo < row.length - 1) {
+          amtRaw = tail;
+          memo = row.slice(cols.memo, row.length - 1).map(v => String(v == null ? '' : v)).join(',').replace(/^,+|,+$/g, '').trim();
+        }
+      }
+      const amount = Math.abs(Number(String(amtRaw).replace(/[^\d]/g, '')));
+      if (!amount) continue;
+
+      const dirRaw = cell(cols.dir);
+      const kind = /입금|수입|income|^\+?in$|^\+$/i.test(dirRaw) ? '수입' : '지출';
+      const ckey = cell(cols.cat).replace(/\s+/g, '');
+      const subj = cell(cols.subj);
+      const byRaw = cell(cols.by);
+      const by = /뿡뿡|남편|아빠/.test(byRaw) ? '남편' : (/은둥|아내|엄마/.test(byRaw) ? '아내' : store.settings.me);
+      let title = memo;
+      if (!title) title = [subj, cell(cols.cat)].filter(Boolean).join(' ').trim();
+      if (!title) title = kind === '수입' ? '수입' : '지출';
+
+      let m = '', s = '', fx = 0, es = 0;
+      if (kind === '수입') {
+        const rc = ruleClassify(title);
+        s = rc.income && INCOME.indexOf(rc.s) >= 0 ? rc.s : '기타수입';
+      } else {
+        if (cols.cat < 0) {
+          /* 카테고리 열이 없는 파일 — 내용으로 앱 자동 분류 */
+          const c = classify(title);
+          m = c.income ? '식비' : c.m; s = c.income ? '식비 기타' : c.s;
+          fx = c.fx ? 1 : 0; es = c.es ? 1 : 0;
+        } else {
+          const c = bubooCat(ckey, title, kind);
+          m = c.m; s = c.s;
+          fx = (BUBOO_FIXED.indexOf(ckey) >= 0 || c.rc.fx) ? 1 : 0;
+          es = (BUBOO_ESS.indexOf(ckey) >= 0 || c.rc.es) ? 1 : 0;
+        }
+      }
+      out.push({ d: d, t: title.slice(0, 120), m: m, s: s, a: amount, kind: kind, fx: fx, es: es, by: by });
+    }
+    return out;
+  }
+
+  function parseImport(text) {
+    const src = String(text || '');
+    /* 1순위: 머리줄이 있는 표(CSV) — 부부 가계부 같은 내보내기 파일 */
+    const rows = csvRows(src);
+    if (rows.length > 1) {
+      const cols = pickCols(rows[0]);
+      if (cols) {
+        const t = parseTable(rows, cols);
+        if (t.length) return t;
+      }
+    }
+    /* 2순위: 줄마다 `2026-12-01,12000,이마트` · `2026년 12월 1일 이마트 12000원` */
+    const lines = src.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const out = [];
+    lines.forEach(raw => {
+      const line = raw.replace(KR_DATE_RE, (s0, y, mo, dd) => y + '-' + pad(mo) + '-' + pad(dd));
       if (/날짜/.test(line) && /금액/.test(line)) return;
       if (/^\s*date\b/i.test(line) && /amount/i.test(line)) return;
       const d = normDate(line);
@@ -3793,7 +3968,7 @@ const SEED_RAW = [
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-    navigator.serviceWorker.register('sw.js?v=17').then(reg => {
+    navigator.serviceWorker.register('sw.js?v=18').then(reg => {
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;
         if (!w) return;
