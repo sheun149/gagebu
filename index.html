@@ -181,12 +181,25 @@
   .chips{display:flex;gap:5px;padding:5px 2px 0;align-items:center;flex-wrap:wrap}
   .chips .cchip{height:24px;padding:0 8px;border-radius:7px;background:#fff;border:1px solid #E3E8EF;font-size:10.5px;font-weight:600;color:var(--ink3)}
   .chips .cchip b{color:var(--ink2)}
-  /* v3.17: 지역화폐 -10% 칩 — 흰색 → 누르면 초록(#00A88F)으로 켜짐 */
+  /* v3.17: 지역화폐 칩 — 흰색 → 누르면 초록(#00A88F)으로 켜짐 (v3.19: 할인율 표시) */
   .chips .cchip.lp{letter-spacing:-.02em}
   .chips .cchip.lp.on{background:#00A88F;border-color:#00A88F;color:#fff;box-shadow:0 1px 4px rgba(0,168,143,.28)}
   .chips .cchip.lp.on b{color:rgba(255,255,255,.9)}
   .chips .cchip.lpa b{color:#00A88F}
   .chips .cchip.lpa{border-color:#BEEDE6;background:#F3FCFA}
+  /* v3.19: 한 줄 입력 — 지역화폐를 켜면 아래에 할인율 작은 칩 줄 */
+  .qrate{display:none;align-items:center;gap:4px;padding:5px 2px 0}
+  .qrate.on{display:flex}
+  .qrate .lb{font-size:9.5px;font-weight:700;color:#9AA4B0;letter-spacing:-.02em;margin-right:1px}
+  .qrate .rp{height:22px;padding:0 7px;border-radius:6px;background:#fff;border:1px solid #E3E8EF;font-size:10px;font-weight:700;
+    color:var(--ink3);display:inline-flex;align-items:center;gap:3px;letter-spacing:-.02em;white-space:nowrap}
+  .qrate .rp b{font-size:10px;font-weight:800;letter-spacing:-.02em}
+  .qrate .rp i{font-style:normal;font-size:8.5px;font-weight:700;color:#B4BCC7}
+  .qrate .rp.on{background:#00A88F;border-color:#00A88F;color:#fff;box-shadow:0 1px 4px rgba(0,168,143,.28)}
+  .qrate .rp.on i{color:rgba(255,255,255,.82)}
+  .qrate .rp.dir{cursor:text}
+  .qrate .dwrap{min-width:14px;height:14px;padding:0 2px;background:#EFF2F6;font-size:8.5px}
+  .qrate .rp.on .dwrap{background:rgba(255,255,255,.24);color:#fff}
 
   /* ── 선택일 헤더 ── */
   .daybar{display:flex;align-items:center;gap:6px;padding:0 14px 6px;flex:none}
@@ -446,7 +459,7 @@
   .frow.amt input{font-size:21px;font-weight:800;text-align:right;letter-spacing:-.04em;padding-right:2px}
   .frow.amt .cur{font-size:13px;font-weight:700;color:var(--ink3);flex:none}
 
-  /* v3.17: 정식 입력 — 일반 결제 | 지역화폐 -10% 세그먼트와 실제 저장 안내 */
+  /* v3.17: 정식 입력 — 일반 결제 | 지역화폐 -N% 세그먼트 / v3.19: 그 아래 할인율 한 줄 */
   .lpseg{display:flex;gap:3px;background:#F2F4F7;border-radius:10px;padding:3px;margin-top:9px}
   .lpseg button{
     flex:1;height:33px;border-radius:8px;font-size:11.5px;font-weight:700;color:var(--ink3);
@@ -456,11 +469,25 @@
   .lpseg button .pc{font-size:9.5px;font-weight:800;padding:1.5px 5px;border-radius:5px;background:#E4E9F0;color:#8B95A1;letter-spacing:-.02em}
   .lpseg button.on{background:#00A88F;color:#fff;box-shadow:0 2px 7px rgba(0,168,143,.26)}
   .lpseg button.on .pc{background:rgba(255,255,255,.24);color:#fff}
-  .lpnote{display:none;align-items:baseline;justify-content:flex-end;gap:5px;margin-top:7px;font-size:10px;font-weight:600;color:var(--ink3);letter-spacing:-.01em}
-  .lpnote.on{display:flex}
-  .lpnote b{font-size:11.5px;font-weight:800;color:var(--ink);letter-spacing:-.035em}
-  .lpnote .cut{font-size:10px;font-weight:800;color:#00A88F;letter-spacing:-.02em}
-  .lpnote .tick{width:12px;height:12px;border-radius:50%;background:#00A88F;color:#fff;display:grid;place-items:center;font-size:8px;font-weight:800;align-self:center;margin-right:1px}
+  /* v3.19: 할인율 알약(10% 화성 · 8% 오산 · 직접 %) + 오른쪽 실제 저장 금액 한 줄 */
+  .lprate{display:none;align-items:center;gap:4px;margin-top:6px;min-height:23px}
+  .lprate.on{display:flex}
+  .lprate .rp{height:23px;padding:0 7px;border-radius:7px;background:#F2F4F7;color:var(--ink2);font-size:10.5px;font-weight:700;
+    display:inline-flex;align-items:center;gap:3px;letter-spacing:-.03em;white-space:nowrap;transition:background .12s ease,color .12s ease}
+  .lprate .rp b{font-size:10.5px;font-weight:800;letter-spacing:-.03em}
+  .lprate .rp i{font-style:normal;font-size:9px;font-weight:700;color:#A6B0BB;letter-spacing:-.02em}
+  .lprate .rp.on{background:#00A88F;color:#fff;box-shadow:0 1px 4px rgba(0,168,143,.24)}
+  .lprate .rp.on i{color:rgba(255,255,255,.82)}
+  .lprate .rp.dir{cursor:text}
+  .lprate .dwrap,.qrate .dwrap{display:inline-flex;align-items:center;justify-content:center;min-width:15px;height:15px;padding:0 3px;border-radius:4px;
+    background:#E4E9F0;color:#8B95A1;font-size:8.5px;font-weight:800;letter-spacing:-.02em}
+  .lprate .rp.on .dwrap{background:rgba(255,255,255,.24);color:#fff}
+  .lprate .din,.qrate .din{width:0;min-width:0;height:14px;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:800;
+    text-align:right;outline:none;-webkit-appearance:none;appearance:none;caret-color:currentColor}
+  .lprate .lpsum{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:10px;font-weight:600;color:var(--ink3);letter-spacing:-.01em;white-space:nowrap}
+  .lprate .lpsum .tick{width:12px;height:12px;border-radius:50%;background:#00A88F;color:#fff;display:grid;place-items:center;font-size:8px;font-weight:800}
+  .lprate .lpsum b{font-size:11.5px;font-weight:800;color:var(--ink);letter-spacing:-.035em}
+  .lprate .lpsum .cut{font-size:10px;font-weight:800;color:#00A88F;letter-spacing:-.02em}
   .frow.date input{text-align:right;font-size:12.5px;color:var(--ink2);font-weight:600}
   .dstep{margin-left:auto;display:flex;align-items:center;gap:2px;flex:1;justify-content:flex-end}
   .dstep button{width:27px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--ink3);font-size:15px;line-height:1;background:#F4F6F9}
@@ -1031,6 +1058,12 @@
       </button>
     </div>
     <div class="chips" id="chips" style="display:none"></div>
+    <div class="qrate" id="qRate">
+      <span class="lb">할인율</span>
+      <button class="rp" data-rate="10"><b>10%</b><i>화성</i></button>
+      <button class="rp" data-rate="8"><b>8%</b><i>오산</i></button>
+      <span class="rp dir" id="qDirPill" role="button" tabindex="0" aria-label="직접 할인율 입력"><b>직접</b><span class="dwrap"><input id="qDir" class="din" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="직접 할인율"><span>%</span></span></span>
+    </div>
     <div class="sugg qsugg" id="qSugg"></div>
   </section>
 
@@ -1077,8 +1110,11 @@
         <button data-v="0" class="on">일반 결제</button>
         <button data-v="1">지역화폐<span class="pc">-10%</span></button>
       </div>
-      <div class="lpnote" id="lpNote">
-        <span class="tick">✓</span><span>실제 저장</span><b id="lpNet">0원</b><span class="cut" id="lpCut"></span>
+      <div class="lprate" id="lpRate">
+        <button class="rp" data-rate="10"><b>10%</b><i>화성</i></button>
+        <button class="rp" data-rate="8"><b>8%</b><i>오산</i></button>
+        <span class="rp dir" id="lpDirPill" role="button" tabindex="0" aria-label="직접 할인율 입력"><b>직접</b><span class="dwrap"><input id="lpDir" class="din" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="직접 할인율"><span>%</span></span></span>
+        <span class="lpsum"><span class="tick">✓</span>저장 <b id="lpNet">—</b><span class="cut" id="lpCut"></span></span>
       </div>
       <div class="frow date">
         <span class="fl">날짜</span>
@@ -1561,7 +1597,7 @@ const SEED_RAW = [
   const V2_SYNC_KEY = 'woorijip-gagebu-v2-sync';
   const OLD_KEY = 'woorijip-gagebu-v1';
   const OLD_SYNC_KEY = 'woorijip-gagebu-sync';
-  const APP_VERSION = 'v3.18';
+  const APP_VERSION = 'v3.19';
 
   /* 기본 연결값 없음 — 설정에 직접 넣거나 공유 링크로 받아야만 연결됩니다. */
   const DEFAULT_SYNC = { url: '', key: '', room: '' };
@@ -1875,28 +1911,42 @@ const SEED_RAW = [
   const FIXED_RE = /관리비|통신|보험|원비|구독|용돈|대출|정기|자동이체|월세|세금|핸드폰|인터넷/;
   const ESS_RE = /장보기|관리비|통신|병원|주유|원비|보험|용돈|대출|생활용품|기관|약국|기저귀|물티슈|분유|교통|가스/;
 
-  /* ══════════════════ v3.17: 지역화폐 -10% ══════════════════ */
-  /* 결제수단 표기 — 내용에서는 걷어내고 토글을 켭니다. (`지역화폐`·`지역 화폐`·`경기지역화폐`·`지역화폐로`) */
-  const LP_RE = /(?:(?:경기|화성|수원|오산|평택|용인|안성|시흥|부천|김포|하남|광주)\s*)?지역\s*화폐(?:로|으로|은|는|이|가|을|를|에서|에|도|만)?(?:\s*-?\s*10\s*%\s*(?:할인)?)?/;
+  /* ══════════════════ v3.17: 지역화폐 자동 할인 — v3.19: 할인율 10%·8%·직접% ══════════════════ */
+  const LP_DEF = 10;
+  const LP_PRESET = [10, 8];
+  const LP_DIR_KEY = 'gagebu_lp_dir';
+  let lpLastDir = 13;
+  try { const v = Number(localStorage.getItem(LP_DIR_KEY)); if (v >= 1 && v <= 99) lpLastDir = v; } catch (e) { }
+  function lpRateOk(r) { return r >= 1 && r <= 99; }
+  function lpSaveDir(r) { if (!lpRateOk(r) || LP_PRESET.indexOf(r) >= 0) return; lpLastDir = r; try { localStorage.setItem(LP_DIR_KEY, String(r)); } catch (e) { } }
+  /* 결제수단 표기 — 내용에서는 걷어내고 토글을 켭니다. (`지역화폐`·`지역 화폐`·`경기지역화폐`·`지역화폐 8%`) */
+  const LP_RE = /(?:(?:경기|화성|수원|오산|평택|용인|안성|시흥|부천|김포|하남|광주)\s*)?지역\s*화폐(?:로|으로|은|는|이|가|을|를|에서|에|도|만)?(?:\s*-?\s*(\d{1,2})\s*%\s*(?:할인)?)?/;
   function lpStrip(text) {
     const s = String(text || '');
-    if (!LP_RE.test(s)) return { text: s, lp: false };
+    const m = s.match(LP_RE);
+    if (!m) return { text: s, lp: false, rate: 0 };
     const t = s.replace(new RegExp(LP_RE.source, 'g'), ' ')
       .replace(/\s+/g, ' ')
       .replace(/^[\s,·.\-]+|[\s,·.\-]+$/g, '')
       .trim();
-    return { text: t, lp: true };
+    return { text: t, lp: true, rate: m[1] && lpRateOk(Number(m[1])) ? Number(m[1]) : 0 };
   }
-  /* 원금을 메모에 남깁니다 — 이미 적어 둔 메모 뒤에 이어 붙이고, 예전 표기는 지우고 다시 씀 */
-  const LP_MEMO_RE = /원금\s*([\d,]+)\s*원\s*·\s*지역화폐\s*-\s*10%/;
-  function lpMemo(memo, raw) {
-    const tag = '원금 ' + num(raw) + '원 · 지역화폐 -10%';
+  /* 원금과 할인율을 메모에 남깁니다 — 이미 적어 둔 메모 뒤에 이어 붙이고, 예전 표기는 지우고 다시 씀 */
+  const LP_MEMO_RE = /원금\s*([\d,]+)\s*원\s*·\s*지역화폐\s*-\s*(\d{1,2})\s*%/;
+  function lpMemo(memo, raw, rate) {
+    const r = lpRateOk(rate) ? Math.round(rate) : LP_DEF;
+    const tag = '원금 ' + num(raw) + '원 · 지역화폐 -' + r + '%';
     const base = String(memo || '')
       .replace(new RegExp(LP_MEMO_RE.source, 'g'), ' ')
       .replace(/\s+/g, ' ')
       .replace(/^[\s·,]+|[\s·,]+$/g, '')
       .trim();
     return base ? base + ' · ' + tag : tag;
+  }
+  /* v3.19: 원금에서 할인율만큼 뺀 실제 저장 금액 */
+  function lpNet(raw, rate) {
+    const r = lpRateOk(rate) ? rate : LP_DEF;
+    return Math.round(raw * (1 - r / 100));
   }
 
   /* v3.17: 한글 단위 금액 — `5만원`·`5만 원`·`1만 5천원`·`3천원`·`오만원` */
@@ -2874,6 +2924,7 @@ const SEED_RAW = [
       fx: inc ? 0 : (f.fx ? 1 : 0),
       es: inc ? 0 : (f.es ? 1 : 0),
       localPay: (inc || !f.localPay) ? 0 : 1,
+      localPayRate: (inc || !f.localPay) ? 0 : (lpRateOk(Number(f.localPayRate)) ? Number(f.localPayRate) : LP_DEF),
       memo: favMemoClean(f.memo),
       up: Number(f.up) || Date.now()
     };
@@ -2935,7 +2986,7 @@ const SEED_RAW = [
       + '<button class="fvopen" data-fav="' + esc(f.id) + '" aria-label="' + esc(f.name + ' ' + num(f.amount) + '원 등록') + '">'
       + badgeHTML(inc ? '' : f.cat)
       + '<div class="fvb"><div class="fvl1"><span class="fvn">' + esc(f.name) + '</span>' + tags + '</div>'
-      + '<div class="fvl2">' + (inc ? '수입 › ' + esc(f.sub) : esc(f.cat) + ' › ' + esc(f.sub)) + (f.localPay ? ' · 지역화폐' : '') + '</div></div>'
+      + '<div class="fvl2">' + (inc ? '수입 › ' + esc(f.sub) : esc(f.cat) + ' › ' + esc(f.sub)) + (f.localPay ? ' · 지역화폐 -' + (lpRateOk(Number(f.localPayRate)) ? f.localPayRate : LP_DEF) + '%' : '') + '</div></div>'
       + '<div class="fvr"><span class="fva' + (inc ? ' inc' : '') + '">' + num(f.amount) + '원</span>'
       + (done ? '<span class="fvd done">✓ 이번 달</span>' : '<span class="fvd todo">이번 달 아직</span>') + '</div>'
       + '</button>'
@@ -3015,11 +3066,15 @@ const SEED_RAW = [
       });
       return;
     }
+    /* v3.19: 지역화폐로 담은 항목은 원금·할인율까지 즐겨찾기에 살립니다 */
+    const em = String(e.memo || '').match(LP_MEMO_RE);
+    const eLp = !!em && e.kind !== '수입';
     const nf = normFav({
-      id: favUid(), type: e.kind === '수입' ? 'inc' : 'exp', amount: e.a, name: e.t,
-      cat: e.m, sub: e.s, fx: e.fx, es: e.es, localPay: 0, memo: e.memo, up: Date.now()
-    });
-    favs = [nf].concat(favs);
+      id: favUid(), type: e.kind === '수입' ? 'inc' : 'exp',
+      amount: eLp ? Number(em[1].replace(/,/g, '')) : e.a, name: e.t,
+      cat: e.m, sub: e.s, fx: e.fx, es: e.es, localPay: eLp ? 1 : 0,
+      localPayRate: eLp ? Number(em[2]) : 0, memo: e.memo, up: Date.now()
+    });    favs = [nf].concat(favs);
     saveFavs(); renderFavUI();
     toast('즐겨찾기에 담았어요', {
       undo: () => { favs = prev; saveFavs(); renderFavUI(); toast('되돌렸어요'); }
@@ -3032,12 +3087,13 @@ const SEED_RAW = [
     const raw = f.amount || 0;
     if (!raw) { toast('금액을 먼저 넣어 주세요'); openFavForm(f); return; }
     const lp = f.type === 'exp' && f.localPay;
-    const amt = lp ? lpNet(raw) : raw;
+    const rate = lpRateOk(Number(f.localPayRate)) ? Number(f.localPayRate) : LP_DEF;
+    const amt = lp ? lpNet(raw, rate) : raw;
     const d = state.mo + '-' + pad(state.day);
     const ne = normEntry({
       id: uid(), d: d, t: f.name, m: f.type === 'inc' ? '' : f.cat, s: f.sub, a: amt,
       kind: f.type === 'inc' ? '수입' : '지출', fx: f.type === 'inc' ? 0 : f.fx, es: f.type === 'inc' ? 0 : f.es,
-      by: store.settings.me, memo: lp ? lpMemo(f.memo || '', raw) : (f.memo || ''),
+      by: store.settings.me, memo: lp ? lpMemo(f.memo || '', raw, rate) : (f.memo || ''),
       up: Date.now(), del: 0, ex: 0, fav: f.id
     });
     entries.push(ne);
@@ -3057,7 +3113,7 @@ const SEED_RAW = [
   }
 
   /* ── 즐겨찾기 항목 추가·수정 폼 ── */
-  const ff = { id: null, type: '지출', m: '식비', s: '장보기', fx: 0, es: 1, localPay: 0 };
+  const ff = { id: null, type: '지출', m: '식비', s: '장보기', fx: 0, es: 1, localPay: 0, rate: LP_DEF };
   function openFavForm(f) {
     $('#ffTitle').textContent = f ? '즐겨찾기 수정' : '즐겨찾기 추가';
     $('#ffSave').textContent = f ? '수정하기' : '즐겨찾기에 담기';
@@ -3068,13 +3124,14 @@ const SEED_RAW = [
       ff.m = f.cat || '식비';
       ff.s = f.sub;
       ff.fx = f.fx; ff.es = f.es; ff.localPay = f.localPay;
+      ff.rate = lpRateOk(Number(f.localPayRate)) ? Number(f.localPayRate) : LP_DEF;
       $('#ffAmount').value = f.amount ? num(f.amount) : '';
       $('#ffName').value = f.name;
       $('#ffMemo').value = f.memo || '';
     } else {
       const tc = topCat();
       ff.id = null; ff.type = '지출'; ff.m = tc.m; ff.s = tc.s;
-      ff.fx = 0; ff.es = 1; ff.localPay = 0;
+      ff.fx = 0; ff.es = 1; ff.localPay = 0; ff.rate = LP_DEF;
       $('#ffAmount').value = '';
       $('#ffName').value = '';
       $('#ffMemo').value = '';
@@ -3094,6 +3151,8 @@ const SEED_RAW = [
     $('#ffEsRow').style.display = inc ? 'none' : '';
     $('#ffLp').style.display = inc ? 'none' : 'flex';
     $$('#ffLp button').forEach(b => b.classList.toggle('on', (b.dataset.v === '1') === (!inc && ff.localPay === 1)));
+    const fpc = $('#ffLp button[data-v="1"] .pc');
+    if (fpc) fpc.textContent = '-' + (lpRateOk(Number(ff.rate)) ? ff.rate : LP_DEF) + '%';
     if (inc) {
       if (INCOME.indexOf(ff.s) < 0) ff.s = INCOME[0];
       $('#ffCats').innerHTML = INCOME.map(s => '<button class="catc inc ' + (ff.s === s ? 'on' : '') + '" data-s="' + esc(s) + '">' + s + '</button>').join('');
@@ -3125,7 +3184,9 @@ const SEED_RAW = [
     const nf = normFav({
       id: ff.id || favUid(), type: inc ? 'inc' : 'exp', amount: raw, name: name,
       cat: inc ? '' : ff.m, sub: ff.s, fx: inc ? 0 : ff.fx, es: inc ? 0 : ff.es,
-      localPay: (!inc && ff.localPay) ? 1 : 0, memo: $('#ffMemo').value, up: Date.now()
+      localPay: (!inc && ff.localPay) ? 1 : 0,
+      localPayRate: (!inc && ff.localPay) ? (lpRateOk(Number(ff.rate)) ? ff.rate : LP_DEF) : 0,
+      memo: $('#ffMemo').value, up: Date.now()
     });
     const ix = favs.findIndex(x => x.id === nf.id);
     const isEdit = ix >= 0;
@@ -3193,6 +3254,7 @@ const SEED_RAW = [
       cat: inc ? '' : fs.m, sub: fs.s,
       fx: inc ? 0 : fs.fx, es: inc ? 0 : fs.es,
       localPay: (!inc && fs.lp === 1) ? 1 : 0,
+      localPayRate: (!inc && fs.lp === 1) ? lpRateOf() : 0,
       memo: $('#fMemo').value
     };
   }
@@ -3234,9 +3296,10 @@ const SEED_RAW = [
 
   /* ══════════════════ 빠른 입력 ══════════════════ */
   const q = $('#qinput');
-  const st = { m: '식비', s: '카페', fx: false, es: false, income: false, typed: false, amount: 0, name: '', lp: false, lpAuto: false, lpMute: false };
+  const st = { m: '식비', s: '카페', fx: false, es: false, income: false, typed: false, amount: 0, name: '', lp: false, lpAuto: false, lpMute: false, rate: LP_DEF, rateFromText: 0 };
 
-  /* v3.17: 한 줄 입력을 읽어 상태를 갱신 — `지역화폐`가 들어 있으면 내용에서 빼고 토글을 켭니다. */
+  /* v3.17→v3.19: 한 줄 입력을 읽어 상태를 갱신 — `지역화폐`·`지역화폐 8%`가 들어 있으면
+     내용에서 빼고 토글·할인율을 켜 줍니다. */
   function quickState() {
     const txt = q.value.trim();
     const sp = lpStrip(txt);
@@ -3244,19 +3307,49 @@ const SEED_RAW = [
     if (sp.lp) {
       /* 글에 적혀 있으면 자동으로 켭니다 — 단, 사용자가 일부러 꺼 둔 동안은 건드리지 않음 */
       if (!st.lpMute) { st.lp = true; st.lpAuto = true; }
+      /* 글에 할인율이 적혀 있으면 그 값을 — 같은 값이면 사용자가 고른 알약을 그대로 둠 */
+      if (sp.rate && sp.rate !== st.rateFromText) {
+        st.rate = sp.rate;
+        st.rateFromText = sp.rate;
+        lpSaveDir(sp.rate);
+      } else if (!sp.rate && st.rateFromText) {
+        st.rateFromText = 0;
+        st.rate = LP_DEF;
+      }
     } else {
       st.lpMute = false;
       if (st.lpAuto) { st.lp = false; st.lpAuto = false; }
+      st.rateFromText = 0;
+      st.rate = LP_DEF;
     }
     if (!st.typed) {
       st.m = r.m; st.s = r.s; st.fx = r.fx; st.es = r.es; st.income = r.income;
     }
     st.amount = r.amount;
     st.name = r.name;
+    r.rate = lpRateOk(st.rate) ? st.rate : LP_DEF;
     r.lp = !!(st.lp && !st.income && r.amount);
     r.raw = r.amount;
-    r.net = r.lp ? Math.round(r.amount * 0.9) : r.amount;
+    r.net = r.lp ? lpNet(r.amount, r.rate) : r.amount;
     return r;
+  }
+
+  /* v3.19: 한 줄 입력 — 지역화폐를 켜면 할인율 칩 줄을 보이고 현재 알약을 칠합니다. */
+  let qTyping = false;
+  function qRatePaint() {
+    const row = $('#qRate');
+    if (!row) return;
+    row.classList.toggle('on', !!st.lp && !st.income);
+    const rate = lpRateOk(st.rate) ? st.rate : LP_DEF;
+    const dir = lpIsDir(rate);
+    $$('#qRate .rp[data-rate]').forEach(b => b.classList.toggle('on', Number(b.dataset.rate) === rate));
+    const pill = $('#qDirPill');
+    if (pill) pill.classList.toggle('on', dir);
+    const din = $('#qDir');
+    if (din) {
+      if (!qTyping) din.value = dir ? String(rate) : '';
+      lpSizeDin(din);
+    }
   }
 
   function renderInput() {
@@ -3268,6 +3361,8 @@ const SEED_RAW = [
       $('#chips').innerHTML = '';
       hideSugg('#qSugg');
       st.amount = 0; st.name = ''; st.lp = false; st.lpAuto = false; st.lpMute = false;
+      st.rate = LP_DEF; st.rateFromText = 0;
+      qRatePaint();
       return;
     }
     const r = quickState();
@@ -3279,14 +3374,57 @@ const SEED_RAW = [
     c.style.display = 'flex';
     const amtTxt = !st.amount ? '직접 입력'
       : (r.lp ? num(st.amount) + '원 → ' + num(r.net) + '원' : num(st.amount) + '원');
+    const rate = lpRateOk(st.rate) ? st.rate : LP_DEF;
     c.innerHTML = '<span class="cchip' + (r.lp ? ' lpa' : '') + '">금액 <b>' + amtTxt + '</b></span>'
       + (st.income ? '' : '<button class="cchip" data-t="fx">' + (st.fx ? '고정' : '변동') + '</button>'
         + '<button class="cchip" data-t="es">' + (st.es ? '필수' : '선택') + '</button>'
-        + '<button class="cchip lp' + (r.lp ? ' on' : '') + '" data-t="lp" aria-pressed="' + (r.lp ? 'true' : 'false') + '">지역화폐' + (r.lp ? ' <b>-10%</b>' : '') + '</button>');
+        + '<button class="cchip lp' + (r.lp ? ' on' : '') + '" data-t="lp" aria-pressed="' + (r.lp ? 'true' : 'false') + '">지역화폐' + (r.lp ? ' <b>-' + rate + '%</b>' : '') + '</button>');
     const fxb = c.querySelector('[data-t="fx"]'), esb = c.querySelector('[data-t="es"]'), lpb = c.querySelector('[data-t="lp"]');
     if (fxb) fxb.onclick = () => { st.typed = true; st.fx = !st.fx; renderInput(); };
     if (esb) esb.onclick = () => { st.typed = true; st.es = !st.es; renderInput(); };
     if (lpb) lpb.onclick = () => { st.typed = true; st.lp = !st.lp; st.lpAuto = false; st.lpMute = !st.lp; renderInput(); };
+    qRatePaint();
+  }
+  /* 한 줄 입력 — 할인율 알약 · 직접% 입력 */
+  $$('#qRate .rp[data-rate]').forEach(b => b.onclick = () => {
+    st.lp = true; st.lpAuto = false; st.lpMute = false;
+    st.rate = Number(b.dataset.rate);
+    st.rateFromText = 0;
+    lpSaveDir(st.rate);
+    renderInput();
+  });
+  function qPickDir(e) {
+    if (e) e.preventDefault();
+    st.lp = true; st.lpAuto = false; st.lpMute = false;
+    if (!lpIsDir(st.rate)) st.rate = lpLastDir;
+    qTyping = false;
+    renderInput();
+    const din = $('#qDir');
+    if (din) {
+      din.value = String(lpRateOk(st.rate) ? st.rate : LP_DEF);
+      lpSizeDin(din);
+      if (document.activeElement !== din) din.focus();
+      try { din.select(); } catch (err) { }
+    }
+  }
+  const qDirPill = $('#qDirPill');
+  if (qDirPill) {
+    qDirPill.onclick = qPickDir;
+    qDirPill.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') qPickDir(e); };
+  }
+  const qDirIn = $('#qDir');
+  if (qDirIn) {
+    qDirIn.addEventListener('input', () => {
+      qTyping = true;
+      const v = qDirIn.value.replace(/[^\d]/g, '').slice(0, 2);
+      if (qDirIn.value !== v) qDirIn.value = v;
+      const n = Number(v);
+      if (lpRateOk(n)) { st.rate = n; st.rateFromText = 0; lpSaveDir(n); }
+      lpSizeDin(qDirIn);
+      renderInput();
+    });
+    qDirIn.addEventListener('focus', () => { st.lp = true; renderInput(); });
+    qDirIn.addEventListener('blur', () => { qTyping = false; qRatePaint(); });
   }
 
   q.addEventListener('input', () => { if (!q.value) st.typed = false; renderInput(); });
@@ -3303,17 +3441,20 @@ const SEED_RAW = [
     }
     const lp = r.lp;
     const raw = r.amount;
-    const amt = lp ? Math.round(raw * 0.9) : raw;
+    const rate = lpRateOk(r.rate) ? r.rate : LP_DEF;
+    const amt = lp ? lpNet(raw, rate) : raw;
     const e = {
       id: uid(), d: state.mo + '-' + pad(state.day), t: r.name || '지출', m: st.income ? '' : st.m, s: st.s,
       a: amt, kind: st.income ? '수입' : '지출', fx: st.income ? 0 : (st.fx ? 1 : 0), es: st.income ? 0 : (st.es ? 1 : 0),
-      by: store.settings.me, memo: lp ? lpMemo('', raw) : '', up: Date.now(), del: 0, ex: 0
+      by: store.settings.me, memo: lp ? lpMemo('', raw, rate) : '', up: Date.now(), del: 0, ex: 0
     };
     const ne = normEntry(e);
     entries.push(ne);
     rememberHist(ne);
     saveStore();
-    q.value = ''; st.typed = false; st.amount = 0; st.lp = false; st.lpAuto = false; st.lpMute = false; renderInput();
+    q.value = ''; st.typed = false; st.amount = 0; st.lp = false; st.lpAuto = false; st.lpMute = false;
+    st.rate = LP_DEF; st.rateFromText = 0;
+    renderInput();
     renderAll();
     toast(num(amt) + '원 기록했어요');
   };
@@ -3446,7 +3587,7 @@ const SEED_RAW = [
   }
 
   /* ══════════════════ 정식 입력 폼 ══════════════════ */
-  const fs = { id: null, type: '지출', m: '식비', s: '장보기', fx: 0, es: 1, by: '아내', date: TODAY, catManual: false, lp: 0 };
+  const fs = { id: null, type: '지출', m: '식비', s: '장보기', fx: 0, es: 1, by: '아내', date: TODAY, catManual: false, lp: 0, rate: LP_DEF };
 
   /* ══════════════════ 이력 자동완성 (첫 글자) ══════════════════ */
   function hideSugg(sel) {
@@ -3570,24 +3711,93 @@ const SEED_RAW = [
     syncHeadFav();
   }
 
-  /* v3.17: 지역화폐 -10% — 지출일 때만 보이고, 켜면 실제 저장 금액·저장 버튼 문구를 바로 바꿉니다. */
-  function lpNet(raw) { return Math.round(raw * 0.9); }
+  /* v3.17→v3.19: 지역화폐 할인 — 지출일 때만 보이고, 할인율(10·8·직접)에 따라 실제 저장 금액·
+     배지·저장 버튼 문구를 바로 바꿉니다. 기본값은 10%(화성). */
+  function lpRateOf() { return lpRateOk(fs.rate) ? Math.round(fs.rate) : LP_DEF; }
+  function lpIsDir(r) { return LP_PRESET.indexOf(r) < 0; }
+  /* 직접% 입력칸은 숫자 길이에 맞춰 폭을 줄입니다 — 비면 `%`만 남습니다. */
+  function lpSizeDin(el) {
+    if (!el) return;
+    el.style.width = el.value ? (el.value.length * 5.4 + 1) + 'px' : '0px';
+  }
+  let lpTyping = false;
   function lpPaint() {
     const raw = Number(($('#fAmount').value || '').replace(/[^\d]/g, '')) || 0;
     const able = fs.type === '지출';
     const on = able && fs.lp === 1;
+    const rate = lpRateOf();
+    const dir = lpIsDir(rate);
     const seg = $('#lpSeg');
     if (seg) seg.style.display = able ? 'flex' : 'none';
     $$('#lpSeg button').forEach(b => b.classList.toggle('on', (b.dataset.v === '0') !== on));
-    const note = $('#lpNote');
-    if (note) note.classList.toggle('on', on);
+    const pc = $('#lpSeg button[data-v="1"] .pc');
+    if (pc) pc.textContent = '-' + rate + '%';
+    const row = $('#lpRate');
+    if (row) row.classList.toggle('on', on);
     if (on) {
-      const net = lpNet(raw);
-      $('#lpNet').textContent = raw ? num(net) + '원' : '—';
-      $('#lpCut').textContent = raw ? '(-' + num(raw - net) + '원)' : '';
+      $$('#lpRate .rp[data-rate]').forEach(b => b.classList.toggle('on', Number(b.dataset.rate) === rate));
+      const pill = $('#lpDirPill');
+      if (pill) pill.classList.toggle('on', dir);
+      const din = $('#lpDir');
+      if (din) {
+        /* 손으로 치는 동안에는 건드리지 않음 — 다 치거나 칸을 벗어나면 상태로 맞춤 */
+        if (!lpTyping) din.value = dir ? String(rate) : '';
+        lpSizeDin(din);
+      }
+      const net = lpNet(raw, rate);
+      const $net = $('#lpNet');
+      if ($net) $net.textContent = raw ? num(net) + '원' : '—';
+      const $cut = $('#lpCut');
+      if ($cut) $cut.textContent = raw ? '(-' + num(raw - net) + '원)' : '';
+    } else {
+      const din = $('#lpDir');
+      if (din && !lpTyping) { din.value = ''; lpSizeDin(din); }
     }
     const base = fs.id ? '수정하기' : '등록하기';
-    $('#fSave').textContent = on && raw ? num(lpNet(raw)) + '원 ' + base : base;
+    $('#fSave').textContent = on && raw ? num(lpNet(raw, rate)) + '원 ' + base : base;
+  }
+  /* 정식 입력 — 할인율 알약 · 직접% 입력 */
+  $$('#lpRate .rp[data-rate]').forEach(b => b.onclick = () => {
+    lpTyping = false;
+    fs.lp = 1;
+    fs.rate = Number(b.dataset.rate);
+    lpPaint();
+  });
+  function lpPickDir(e) {
+    if (e) e.preventDefault();
+    const cur = lpRateOf();
+    if (fs.lp !== 1 || !lpIsDir(cur)) {
+      fs.lp = 1;
+      fs.rate = lpLastDir;
+    }
+    lpTyping = false;
+    lpPaint();
+    const din = $('#lpDir');
+    if (din) {
+      din.value = String(lpRateOf());
+      lpSizeDin(din);
+      if (document.activeElement !== din) din.focus();
+      try { din.select(); } catch (err) { }
+    }
+  }
+  const lpDirPill = $('#lpDirPill');
+  if (lpDirPill) {
+    lpDirPill.onclick = lpPickDir;
+    lpDirPill.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') lpPickDir(e); };
+  }
+  const lpDirIn = $('#lpDir');
+  if (lpDirIn) {
+    lpDirIn.addEventListener('input', () => {
+      lpTyping = true;
+      const v = lpDirIn.value.replace(/[^\d]/g, '').slice(0, 2);
+      if (lpDirIn.value !== v) lpDirIn.value = v;
+      const n = Number(v);
+      if (lpRateOk(n)) { fs.rate = n; lpSaveDir(n); }
+      lpSizeDin(lpDirIn);
+      lpPaint();
+    });
+    lpDirIn.addEventListener('focus', () => { fs.lp = 1; lpPaint(); });
+    lpDirIn.addEventListener('blur', () => { lpTyping = false; lpPaint(); });
   }
   function applyAutoClassify() {
     if (fs.type !== '지출') return;
@@ -3628,9 +3838,10 @@ const SEED_RAW = [
       fs.by = editEntry.by;
       fs.date = editEntry.d;
       fs.catManual = false;
-      /* v3.17: 지역화폐로 담은 항목은 원금으로 되돌려 보여 주고 토글을 켤게 */
+      /* v3.17→v3.19: 지역화폐로 담은 항목은 원금으로 되돌려 보여 주고, 할인율도 그대로 되살립니다 */
       const mm = String(editEntry.memo || '').match(LP_MEMO_RE);
       fs.lp = mm ? 1 : 0;
+      fs.rate = mm && lpRateOk(Number(mm[2])) ? Number(mm[2]) : LP_DEF;
       $('#fAmount').value = mm ? num(Number(mm[1].replace(/,/g, ''))) : num(editEntry.a);
       $('#fName').value = editEntry.t;
       $('#fMemo').value = mm
@@ -3655,8 +3866,9 @@ const SEED_RAW = [
       fs.by = store.settings.me;
       fs.date = state.mo + '-' + pad(state.day);
       fs.catManual = false;
-      /* v3.17: 한 줄 입력에서 지역화폐로 담았으면 정식 입력에서도 켜 둡니다. */
+      /* v3.17→v3.19: 한 줄 입력에서 지역화폐로 담았으면 정식 입력에서도 할인율까지 그대로 켜 둡니다. */
       fs.lp = r && r.lp ? 1 : 0;
+      fs.rate = r && lpRateOk(Number(r.rate)) ? Number(r.rate) : LP_DEF;
       $('#fAmount').value = r && r.amount ? num(r.amount) : '';
       $('#fName').value = r && r.name ? r.name : '';
       $('#fMemo').value = '';
@@ -3672,9 +3884,10 @@ const SEED_RAW = [
     const raw = Number(($('#fAmount').value || '').replace(/[^\d]/g, ''));
     if (!raw) { $('#fAmount').focus(); return false; }
     const lp = fs.type === '지출' && fs.lp === 1;
-    const amount = lp ? lpNet(raw) : raw;
+    const rate = lpRateOf();
+    const amount = lp ? lpNet(raw, rate) : raw;
     const name = $('#fName').value.trim() || fs.s;
-    const memo = lp ? lpMemo($('#fMemo').value.trim(), raw) : $('#fMemo').value.trim();
+    const memo = lp ? lpMemo($('#fMemo').value.trim(), raw, rate) : $('#fMemo').value.trim();
     if (fs.id) {
       const e = entries.find(x => x.id === fs.id);
       if (e) {
@@ -3769,6 +3982,7 @@ const SEED_RAW = [
     const sp = lpStrip(txt);
     const r = classify(sp.text || txt);
     r.lp = sp.lp;
+    r.rate = sp.rate || st.rate;
     openForm(r);
   };
   $('#addBtn').onclick = openFormFromBar;
@@ -4711,7 +4925,7 @@ const SEED_RAW = [
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-    navigator.serviceWorker.register('sw.js?v=21').then(reg => {
+    navigator.serviceWorker.register('sw.js?v=22').then(reg => {
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;
         if (!w) return;
