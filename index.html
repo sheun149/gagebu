@@ -3375,10 +3375,11 @@ const SEED_RAW = [
     const amtTxt = !st.amount ? '직접 입력'
       : (r.lp ? num(st.amount) + '원 → ' + num(r.net) + '원' : num(st.amount) + '원');
     const rate = lpRateOk(st.rate) ? st.rate : LP_DEF;
+    const lpOn = !!st.lp && !st.income;
     c.innerHTML = '<span class="cchip' + (r.lp ? ' lpa' : '') + '">금액 <b>' + amtTxt + '</b></span>'
       + (st.income ? '' : '<button class="cchip" data-t="fx">' + (st.fx ? '고정' : '변동') + '</button>'
         + '<button class="cchip" data-t="es">' + (st.es ? '필수' : '선택') + '</button>'
-        + '<button class="cchip lp' + (r.lp ? ' on' : '') + '" data-t="lp" aria-pressed="' + (r.lp ? 'true' : 'false') + '">지역화폐' + (r.lp ? ' <b>-' + rate + '%</b>' : '') + '</button>');
+        + '<button class="cchip lp' + (lpOn ? ' on' : '') + '" data-t="lp" aria-pressed="' + (lpOn ? 'true' : 'false') + '">지역화폐' + (lpOn ? ' <b>-' + rate + '%</b>' : '') + '</button>');
     const fxb = c.querySelector('[data-t="fx"]'), esb = c.querySelector('[data-t="es"]'), lpb = c.querySelector('[data-t="lp"]');
     if (fxb) fxb.onclick = () => { st.typed = true; st.fx = !st.fx; renderInput(); };
     if (esb) esb.onclick = () => { st.typed = true; st.es = !st.es; renderInput(); };
