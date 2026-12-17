@@ -33,6 +33,10 @@
   .app{
     width:100%; max-width:430px; height:100dvh; position:relative; overflow:hidden; background:var(--bg);
     display:flex; flex-direction:column; font-variant-numeric:tabular-nums;
+    /* v3.20: overflow:hidden은 '스크롤 컨테이너'라서, 안드로이드 크롬이 입력칸을 보이려고
+       .app.scrollTop을 밀면 아래에 숨어 있던 시트(백업 복원)가 딸려 올라옵니다.
+       clip은 스크롤 자체가 없어서 scrollTop이 절대 움직이지 않습니다. */
+    overflow:clip;
   }
   button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
   input{font:inherit;color:inherit;border:0;background:none;outline:none;min-width:0}
@@ -392,10 +396,12 @@
   .scrim.on{opacity:1;pointer-events:auto}
   .sheet{
     position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;z-index:21;
-    transform:translateY(101%);transition:transform .24s cubic-bezier(.32,.72,.28,1);display:flex;flex-direction:column;
+    transform:translateY(101%);transition:transform .24s cubic-bezier(.32,.72,.28,1),visibility 0s linear .24s;
+    display:flex;flex-direction:column;visibility:hidden;pointer-events:none;
     box-shadow:0 -8px 30px rgba(15,20,25,.14);
   }
-  .sheet.on{transform:translateY(0)}
+  /* v3.20: 닫힌 시트는 화면 밖으로 밀어 둘 뿐 아니라 아예 보이지·눌리지 않게 (브라우저가 화면을 밀어도 드러나지 않게) */
+  .sheet.on{transform:translateY(0);visibility:visible;pointer-events:auto;transition:transform .24s cubic-bezier(.32,.72,.28,1),visibility 0s linear 0s}
   .sh{display:flex;align-items:center;gap:8px;padding:14px 16px 10px;flex:none}
   .sh b{font-size:14px;font-weight:700;letter-spacing:-.03em}
   .sh .close{margin-left:auto;font-size:11px;color:var(--ink3);font-weight:700}
@@ -638,8 +644,9 @@
   .iprev .pr .pa{font-weight:700;flex:none}
   .iprev .pr .pa.inc{color:var(--blue)}
   .iprev .sumline{font-size:10.5px;color:var(--ink3);font-weight:600;padding:7px 2px}
-  .filebtn{display:flex;align-items:center;gap:6px;margin-top:8px}
-  .filebtn input{display:none}
+  .filebtn{display:flex;align-items:center;gap:6px;margin-top:8px;position:relative}
+  /* v3.20: 안드로이드·삼성 인터넷에서 파일 선택창이 열리도록 display:none 대신 화면 밖으로만 숨김 */
+  .filebtn input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;overflow:hidden;border:0;padding:0}
   .ffoot2{padding:8px 16px 18px;border-top:1px solid #F1F4F8;display:flex;gap:8px}
   .ffoot2 .btn{flex:1;height:44px;border-radius:12px;font-size:13px}
 
@@ -816,6 +823,45 @@
 
   /* 키보드가 올라오면 앱 높이를 보이는 화면에 맞춤 (--vvh 는 JS가 채움) */
   .app{height:var(--vvh,100dvh)}
+
+  /* ══ v3.20 · 안드로이드 키보드 대응 ══
+     안드로이드 크롬은 키보드가 올라오면 화면을 줄여서(interactive-widget=resizes-content)
+     앱 내용(약 770px)이 화면보다 길어집니다. 그때 브라우저가 입력칸을 보이려고 앱을 스크롤하면서
+     아래에 숨어 있던 시트가 딸려 올라와 '백업 복원'이 뜨던 것이니,
+     ① 앱을 스크롤 불가(clip)로 만들고 ② 키보드가 올라온 동안은 요약 카드·달력을 접어
+     한 줄 입력과 내역만 키보드 위에 남깁니다. */
+  .app.kbup .summary,.app.kbup .calwrap,.app.kbup .favrow,.app.kbup .fab,.app.kbup .tabbar{display:none}
+  .app.kbup main{padding-bottom:12px}
+  .app.kbup .qsugg .schip{height:29px}
+
+  /* 안드로이드: 버튼을 두 번 눌러도 확대되지 않게(입력 지연 제거) · 길게 눌러도 글자 선택·메뉴가 뜨지 않게 */
+  button,.tab,.cd,.row,.drow,.mbtn,.sbtn,.cchip,.rp{
+    touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  }
+  main{overscroll-behavior:contain}
+
+  /* 작은 안드로이드 폰(주소창까지 보이는 540~740px)에서 달력·요약이 탭바를 밀어내지 않게
+     — 화면 높이는 기기마다 달라서, 고정 브레이크포인트 대신 JS(fitApp)가 단계별로 필요한 만큼만 접습니다.
+     (누적으로 적용: 뒤 단계가 앞 단계를 덮어씀) */
+  .app.fit1 .calgrid{grid-auto-rows:40px}
+  .app.fit2 main{padding-bottom:calc(112px + env(safe-area-inset-bottom, 0px))}
+  .app.fit3 .topbar{padding-top:max(calc(env(safe-area-inset-top, 0px) + 10px), 22px);padding-bottom:8px}
+  .app.fit3 main{padding-bottom:calc(100px + env(safe-area-inset-bottom, 0px))}
+  .app.fit4 .calgrid{grid-auto-rows:34px}
+  .app.fit4 .cd .dn{width:19px;height:19px;font-size:11px}
+  .app.fit5 .calgrid{grid-auto-rows:30px}
+  .app.fit5 .cd .dn{width:18px;height:18px;font-size:10.5px}
+  .app.fit5 main{padding-bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
+  .app.fit6 .calgrid{grid-auto-rows:27px}
+  .app.fit6 .cd .dn{width:17px;height:17px;font-size:10px}
+  .app.fit6 .daybar{padding-bottom:4px}
+  .app.fit6 main{padding-bottom:calc(84px + env(safe-area-inset-bottom, 0px))}
+  .app.fit7 .calgrid{grid-auto-rows:25px}
+  .app.fit7 .cd .dn{width:16px;height:16px;font-size:9.5px}
+  .app.fit7 .quick .favrow{display:none}
+  .app.fit7 .qbar{height:40px}
+  .app.fit8 .summary{display:none}
+  .app.fit9 .calwrap{display:none}
 
   /* ── 상단 바: 연월 크게 · 화살표 균형 · 터치 44px ── */
   .topbar{gap:6px}
@@ -1046,7 +1092,7 @@
     </div>
     <div class="qbar" id="qbar">
       <span class="mag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
-      <input id="qinput" placeholder="오늘 쓴 돈, 한 줄로" autocomplete="off">
+      <input id="qinput" placeholder="오늘 쓴 돈, 한 줄로" autocomplete="off" enterkeyhint="done" autocapitalize="off">
       <button class="mchip" id="mchip"><span id="mchipTx">식비·카페</span><span class="cv">▾</span></button>
       <button class="mic" id="mic" aria-label="음성으로 입력">
         <svg class="mici" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
@@ -1286,7 +1332,7 @@
       <div class="sgroup">
         <div class="gt">앱</div>
         <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.17</span></div>
-        <div class="srow"><span class="sl">홈 화면</span><span class="sv">Safari 공유 → 홈 화면에 추가</span></div>
+        <div class="srow"><span class="sl">홈 화면</span><span class="sv" id="homeHint">Safari 공유 → 홈 화면에 추가</span></div>
         <div class="snote">앱은 오프라인에서도 열리고, 기록은 이 기기에 먼저 저장된 뒤 공유가 켜져 있으면 남편 폰과 맞춰집니다.</div>
       </div>
     </div>
@@ -1597,7 +1643,9 @@ const SEED_RAW = [
   const V2_SYNC_KEY = 'woorijip-gagebu-v2-sync';
   const OLD_KEY = 'woorijip-gagebu-v1';
   const OLD_SYNC_KEY = 'woorijip-gagebu-sync';
-  const APP_VERSION = 'v3.19';
+  const APP_VERSION = 'v3.20';
+  /* v3.20: 안드로이드 여부 — 권한 안내 문구·키보드 문구를 플랫폼에 맞게 */
+  const ANDROID = /Android/i.test(navigator.userAgent || '');
 
   /* 기본 연결값 없음 — 설정에 직접 넣거나 공유 링크로 받아야만 연결됩니다. */
   const DEFAULT_SYNC = { url: '', key: '', room: '' };
@@ -2848,15 +2896,37 @@ const SEED_RAW = [
   }
 
   /* ══════════════════ 시트 공통 ══════════════════ */
+  /* v3.20: 안드로이드 뒤로가기(제스처 포함)로 앱이 꺼지지 않고 열린 시트가 닫히게 — 시트를 열 때 히스토리를 한 칸 쌓습니다 */
+  let sheetHist = 0, sheetHistTimer = null;
+  function pushSheetHist() {
+    if (sheetHist) return;
+    try { history.pushState({ gbSheet: 1 }, ''); sheetHist = 1; } catch (e) { }
+  }
+  const SHEET_SELS = ['#drillSheet', '#pickSheet', '#formSheet', '#settingsSheet', '#importSheet', '#pasteSheet', '#favSheet', '#favForm'];
   function showSheet(sel) {
-    ['#drillSheet', '#pickSheet', '#formSheet', '#settingsSheet', '#importSheet', '#pasteSheet', '#favSheet', '#favForm'].forEach(s => { if (s !== sel) $(s).classList.remove('on'); });
+    SHEET_SELS.forEach(s => { if (s !== sel) $(s).classList.remove('on'); });
     $(sel).classList.add('on');
     $('#scrim').classList.add('on');
+    pushSheetHist();
   }
-  function closeSheets() {
-    ['#drillSheet', '#pickSheet', '#formSheet', '#settingsSheet', '#importSheet', '#pasteSheet', '#favSheet', '#favForm'].forEach(s => $(s).classList.remove('on'));
+  function closeSheets(skipHist) {
+    SHEET_SELS.forEach(s => $(s).classList.remove('on'));
     $('#scrim').classList.remove('on');
+    if (sheetHist && !skipHist) {
+      /* 바로 다른 시트를 열면(시트→시트 이동) 뒤로가기를 쌓지 않습니다 */
+      clearTimeout(sheetHistTimer);
+      sheetHistTimer = setTimeout(() => {
+        if (document.querySelector('.sheet.on')) return;
+        sheetHist = 0;
+        try { history.back(); } catch (e) { }
+      }, 0);
+    }
   }
+  window.addEventListener('popstate', () => {
+    if (!sheetHist) return;
+    sheetHist = 0;
+    closeSheets(true);
+  });
 
   let toastTimer = null, toastUndoFn = null;
   function toast(msg, opt) {
@@ -3429,6 +3499,12 @@ const SEED_RAW = [
   }
 
   q.addEventListener('input', () => { if (!q.value) st.typed = false; renderInput(); });
+  /* v3.20: 안드로이드 키보드의 완료(↵)를 눌러도 바로 기록되게 (한글 조합 중에는 무시) */
+  q.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
+    e.preventDefault();
+    $('#qsave').click();
+  });
   $('#mchip').onclick = () => openPick(st.income);
   $('#qsave').onclick = () => {
     const txt = q.value.trim();
@@ -3534,7 +3610,7 @@ const SEED_RAW = [
       };
       rec.onerror = ev => {
         const err = (ev && ev.error) || '';
-        if (err === 'not-allowed' || err === 'service-not-allowed') recNote = '마이크 권한을 허용해 주세요 · 아이폰은 설정 › Safari › 마이크';
+        if (err === 'not-allowed' || err === 'service-not-allowed') recNote = ANDROID ? '마이크 권한을 허용해 주세요 · 크롬 › 주소창 왼쪽 자물쇠 › 마이크' : '마이크 권한을 허용해 주세요 · 아이폰은 설정 › Safari › 마이크';
         else if (err === 'audio-capture') recNote = '마이크를 찾지 못했어요 · 통화·녹음 중인 앱이 있는지 확인해 주세요';
         else if (err === 'network') recNote = '음성 인식 서버에 연결하지 못했어요 · 잠시 뒤 다시 눌러 주세요';
         else if (err === 'no-speech') recNote = '말소리가 들리지 않았어요 · 다시 눌러 말해 주세요';
@@ -4301,6 +4377,9 @@ const SEED_RAW = [
     $('#keyEye').textContent = '보기';
     $('#keyEye').classList.remove('on');
     $('#verText').textContent = APP_VERSION;
+    /* v3.20: 안드로이드는 크롬 메뉴로 홈 화면에 추가 */
+    const hh = $('#homeHint');
+    if (hh) hh.textContent = ANDROID ? '크롬 오른쪽 위 ⋮ → 홈 화면에 추가' : 'Safari 공유 → 홈 화면에 추가';
     $('#syncOffBtn').textContent = SYNC.cfg.enabled ? '공유 끄기' : '공유 켜기';
     $('#syncOffBtn').classList.toggle('warn', SYNC.cfg.enabled);
     setStatus(SYNC.status);
@@ -4926,7 +5005,7 @@ const SEED_RAW = [
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-    navigator.serviceWorker.register('sw.js?v=22').then(reg => {
+    navigator.serviceWorker.register('sw.js?v=23').then(reg => {
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;
         if (!w) return;
@@ -4939,14 +5018,21 @@ const SEED_RAW = [
 
   /* v3.11: 키보드가 올라오면 앱 높이를 보이는 영역에 맞추고, 입력칸이 가려지지 않게 스크롤 */
   /* v3.16: iOS에서 키보드가 뜰 때 화면이 위로 밀리던 문제 — ① 앱·시트 높이를 --vvh(보이는 영역)에 묶고 ② 페이지가 밀리면 되돌리고 ③ 시트 안쪽 스크롤로만 입력칸을 보이게 */
+  /* v3.20: 안드로이드 — 키보드가 올라오면 요약·달력을 접고(.kbup) 한 줄 입력을 키보드 바로 위에 남깁니다.
+     앱은 overflow:clip이라 브라우저가 앱을 밀어도 숨은 시트(백업 복원)가 딸려 올라오지 않습니다. */
   function setupKeyboard() {
     const vv = window.visualViewport;
     const root = document.documentElement;
+    const appEl = document.getElementById('app');
+    /* 기준 높이 — 키보드가 innerHeight까지 줄이는 안드로이드 크롬에서도 키보드를 알아보기 위해 */
+    let baseH = Math.round(window.innerHeight || 0);
+    window.addEventListener('orientationchange', () => { baseH = Math.round(window.innerHeight || 0); });
+    const bumpBase = () => { const h = Math.round(window.innerHeight || 0); if (h > baseH) baseH = h; };
     /* 시트 안쪽 스크롤(scrollTop)로만 입력칸을 보이게 — scrollIntoView/window 스크롤은 iOS에서 바깥 화면을 밀어 버림 */
     const reveal = t => {
       try {
         if (!t || !t.closest || !t.closest('.sheet.on')) return;
-        const sc = t.closest('.fbody,.sbody,.sset,.dlist');
+        const sc = t.closest('.fbody,.sbody,.sset,.dlist,.ibody');
         if (!sc || !sc.clientHeight) return;
         const r = t.getBoundingClientRect(), sr = sc.getBoundingClientRect();
         if (r.top < sr.top + 10 || r.bottom > sr.bottom - 12) {
@@ -4961,32 +5047,95 @@ const SEED_RAW = [
         root.scrollTop = 0;
         document.body.scrollTop = 0;
       }
+      /* v3.20: 브라우저가 앱(.app)까지 스크롤해 버리면 숨은 시트가 드러남 → 무조건 제자리로 */
+      if (appEl && appEl.scrollTop) appEl.scrollTop = 0;
+    };
+    const isTextField = el => {
+      if (!el || !el.tagName) return false;
+      if (el.tagName === 'TEXTAREA') return true;
+      if (el.tagName !== 'INPUT') return false;
+      const ty = String(el.type || 'text').toLowerCase();
+      return !/^(button|checkbox|radio|file|submit|reset|range|color|date|time|month|week|image)$/.test(ty);
+    };
+    const inSheet = el => !!(el && el.closest && el.closest('.sheet.on'));
+    let kbup = false;
+    const FIT_STEPS = ['fit1', 'fit2', 'fit3', 'fit4', 'fit5', 'fit6', 'fit7', 'fit8', 'fit9'];
+    /* 화면이 짧은 안드로이드 폰에서 탭바가 화면 밖으로 밀리지 않게 단계별로 접습니다 */
+    const fitApp = () => {
+      const tb = document.querySelector('.tabbar');
+      if (!tb) return;
+      if (kbup) { FIT_STEPS.forEach(c => appEl.classList.remove(c)); return; }
+      const fits = () => tb.getBoundingClientRect().bottom <= appEl.getBoundingClientRect().bottom + 0.5;
+      FIT_STEPS.forEach(c => appEl.classList.remove(c));
+      for (const c of FIT_STEPS) {
+        if (fits()) break;
+        appEl.classList.add(c);
+      }
+    };
+    const setKb = on => {
+      if (on === kbup) return;
+      kbup = on;
+      appEl.classList.toggle('kbup', on);
+      if (!on) { try { appEl.scrollTop = 0; } catch (e) { } }
+      fitApp();
+    };
+    let fitTimer = null;
+    const fitSoon = () => {
+      if (fitTimer) return;
+      fitTimer = setTimeout(() => { fitTimer = null; fitApp(); }, 120);
+    };
+    /* 키보드가 올라왔는지 — ① iOS: innerHeight는 그대로고 visualViewport만 줄어듦
+       ② 안드로이드 resizes-content: innerHeight까지 줄어서 ①로는 모름 → 입력칸에 초점이 있을 때만
+       기준 높이와 비교합니다(짧은 창·가로 회전과 구분). */
+    const kbIsUp = () => {
+      const ih = Math.round(window.innerHeight || 0);
+      if (vv && ih - Math.round(vv.height) > 120) return true;
+      const vis = vv ? Math.round(vv.height) : ih;
+      if (isTextField(document.activeElement) && baseH > 240 && vis < baseH * 0.78) return true;
+      return false;
+    };
+    const apply = () => {
+      bumpBase();
+      const up = kbIsUp();
+      /* 키보드가 올라온 동안만 앱 높이를 보이는 영역에 묶습니다(내려가면 원래 100dvh) */
+      if (up) root.style.setProperty('--vvh', Math.round((vv ? vv.height : window.innerHeight)) + 'px');
+      else root.style.removeProperty('--vvh');
+      const a = document.activeElement;
+      /* 시트 안에서 입력할 때는 시트가 알아서 처리하고(자체 스크롤), 기록 화면에서는 요약·달력을 접습니다 */
+      setKb(up && isTextField(a) && !inSheet(a));
+      if (up) {
+        unpin();
+        reveal(a);
+      }
+      /* 요약·달력을 접지 않는 상태(시트 입력·짧은 화면)에서도 탭바가 화면 안에 오도록 높이를 맞춥니다 */
+      if (!kbup) fitSoon();
     };
     if (vv) {
-      const apply = () => {
-        const kb = window.innerHeight - Math.round(vv.height);
-        const up = kb > 120;
-        /* 키보드가 올라온 동안만 앱 높이를 보이는 영역에 묶습니다(내려가면 원래 100dvh) */
-        if (up) root.style.setProperty('--vvh', Math.round(vv.height) + 'px');
-        else root.style.removeProperty('--vvh');
-        if (up) {
-          unpin();
-          reveal(document.activeElement);
-        }
-      };
       vv.addEventListener('resize', apply);
       vv.addEventListener('scroll', apply);
       apply();
     }
+    window.addEventListener('resize', apply);
+    fitApp();
+    window.addEventListener('orientationchange', () => setTimeout(fitApp, 260));
     document.addEventListener('focusin', ev => {
       const t = ev.target;
-      if (!t || !t.closest || !t.closest('.sheet.on')) return;
+      if (!t || !t.closest) return;
+      if (isTextField(t) && !inSheet(t)) setKb(true);
+      else if (inSheet(t)) setKb(false);
+      if (!t.closest('.sheet.on')) return;
       /* 키보드 애니메이션(약 250~300ms) 뒤에 시트 높이가 줄어드니 여러 번 맞춰 봅니다 */
       [90, 280, 560].forEach(ms => setTimeout(() => {
         if (document.activeElement !== t) return;
         unpin();
         reveal(t);
       }, ms));
+    }, true);
+    document.addEventListener('focusout', () => {
+      setTimeout(() => {
+        const a = document.activeElement;
+        if (!isTextField(a) || inSheet(a) || !kbIsUp()) setKb(false);
+      }, 140);
     }, true);
   }
 
