@@ -375,6 +375,52 @@
   .ctable .cfoot.bal{border-top:1px dashed #DCE2EA;margin-top:0;height:30px}
   .ctable .cfoot.bal .cname{color:var(--ink2);font-weight:800}
   .ctable .cfoot.bal .cval{color:var(--ink);font-weight:800;font-size:11px}
+
+  /* ══════════ v3.21: 카테고리별 월 수입·지출 — 소분류 아코디언 · 전체 펼치기 ══════════ */
+  .accall{
+    display:inline-flex;align-items:center;justify-content:center;height:21px;padding:0 9px;margin-left:auto;
+    border-radius:11px;background:#F2F4F7;color:#8B95A1;font-size:9.5px;font-weight:700;letter-spacing:-.02em;
+    white-space:nowrap;flex:none;transition:background .15s ease,color .15s ease;
+  }
+  .accall:active{background:#E6EBF1}
+  .accall.all{background:#E7F0FF;color:#1F63D6}
+  .ctable .rowbtn.accu .cname{gap:4px}
+  .ctable .rowbtn.accu .accv{
+    flex:none;width:9px;height:9px;margin-top:1px;color:#B7C0CC;
+    transition:transform .18s ease,color .18s ease;
+  }
+  .ctable .rowbtn.accu.open .accv{transform:rotate(90deg);color:#3182F6}
+  .ctable .rowbtn.accu.open .cname{color:#1F63D6}
+  /* 소분류 행을 담는 칸 — 높이만 부드럽게 여닫습니다(overflow:clip 이라 이름 열 고정이 그대로 동작) */
+  .ctable .msubs{width:max-content;min-width:100%;overflow:clip;background:#FBFCFE;transition:height .2s cubic-bezier(.32,.72,.28,1)}
+  .ctable .mrw{
+    display:grid;grid-template-columns:var(--cols);align-items:center;
+    min-height:26px;width:max-content;min-width:100%;background:#FBFCFE;border-top:1px solid #F4F7FB;
+  }
+  .ctable .mrw > .stick{
+    position:sticky;left:0;z-index:3;background:#FBFCFE;padding-right:5px;align-self:stretch;
+    box-shadow:7px 0 7px -7px rgba(23,31,40,.22);
+  }
+  .ctable .mrw .cname{
+    align-items:center;gap:0;padding:3px 3px 3px 12px;
+    font-size:9.4px;font-weight:600;color:var(--ink3);letter-spacing:-.03em;line-height:1.28;
+  }
+  .ctable .mrw .cname .mnm{min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+  .ctable .mrw .cname .mpc{margin-left:auto;padding-left:4px;font-size:7.9px;font-weight:700;color:#AEB7C2;letter-spacing:0;flex:none}
+  .ctable .mrw .mrail{position:absolute;left:8px;top:0;bottom:0;width:1px;background:#E9EEF5;border-radius:1px}
+  .ctable .mrw .mdot{position:absolute;left:6px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:2px;background:#D7DFE9}
+  .ctable .mrw .mv{font-size:10px;font-weight:600;text-align:right;letter-spacing:-.03em;color:#5A6472;white-space:nowrap;line-height:1.1}
+  .ctable .mrw .mv.z{color:#D5DBE3}
+  .ctable .mrw .mv.av{color:#9AA4B0}
+  .ctable .mrw.last{border-bottom:1px solid #F0F3F8}
+  .ctable .mrw.last .mrail{bottom:50%}
+  .ctable .mrw.sel{background:#F5F9FF}
+  .ctable .mrw.sel > .stick{background:#F5F9FF}
+  .ctable .mrw.sel .cname{color:#1F63D6;font-weight:700}
+  .ctable .mrw.sel .mpc{color:#5C86C8}
+  .ctable .mrw.sel .mrail{background:#DCE7F8}
+  .ctable .mrw.sel .mdot{background:#8FB8FB}
+
   .note{font-size:9px;color:#AEB7C2;font-weight:500;margin-top:6px;display:flex;align-items:center;gap:3px;flex-wrap:wrap;row-gap:2px;line-height:1.45;word-break:keep-all}
   .note i{width:3px;height:3px;border-radius:50%;background:#C9D1DA;display:block}
   .lg{display:flex;gap:7px;align-items:center;margin-left:auto;font-size:8.5px;color:#AEB7C2;font-weight:600;flex-wrap:wrap;row-gap:2px;line-height:1.45;word-break:keep-all}
@@ -1643,7 +1689,7 @@ const SEED_RAW = [
   const V2_SYNC_KEY = 'woorijip-gagebu-v2-sync';
   const OLD_KEY = 'woorijip-gagebu-v1';
   const OLD_SYNC_KEY = 'woorijip-gagebu-sync';
-  const APP_VERSION = 'v3.20';
+  const APP_VERSION = 'v3.21';
   /* v3.20: 안드로이드 여부 — 권한 안내 문구·키보드 문구를 플랫폼에 맞게 */
   const ANDROID = /Android/i.test(navigator.userAgent || '');
 
@@ -2115,6 +2161,8 @@ const SEED_RAW = [
     mo: CUR_MO, day: TODAY_DAY, all: false, range: 3, drillK: null, drillMo: null, tab: 'record',
     cRange: 6, cFrom: null, cTo: null,
     vfx: 'all', vess: 'all', inlineK: null, inlineMo: null, inlineSrc: null, inlineSub: null,
+    /* v3.21: 카테고리별 월 수입·지출의 소분류 아코디언 — 펼쳐 둔 대분류 */
+    accOpen: {},
   };
 
   function resetDayForMonth(mo) {
@@ -2538,6 +2586,133 @@ const SEED_RAW = [
     }
     return lastNMonths(state.mo, state.cRange === 'c' ? 6 : (Number(state.cRange) || 6));
   }
+
+  /* ══════════ v3.21: 소분류 아코디언 ══════════ */
+  /* renderCompare 가 매 렌더마다 채우는 문맥(달 목록 · 소분류별 금액 · 평균 함수) */
+  let cmpCtx = { months: [], sub: {}, avg: () => 0 };
+  const subAt = (k, s, mo) => {
+    const m = cmpCtx.sub[k];
+    return (m && m[s] && m[s][mo]) || 0;
+  };
+  /* 그 대분류에서 금액이 있는 소분류 — 분류 체계 순서대로, 체계에 없는 옛 소분류는 금액 큰 순으로 뒤에 */
+  function subListOf(k) {
+    const m = cmpCtx.sub[k] || {};
+    const months = cmpCtx.months;
+    const has = s => months.some(mo => (m[s] || {})[mo] > 0);
+    const tot = s => sum(months.map(mo => (m[s] || {})[mo] || 0));
+    const base = ((CATS[catIx(k)] || { subs: [] }).subs || []).filter(has);
+    const extra = Object.keys(m).filter(s => base.indexOf(s) < 0 && has(s))
+      .sort((a, b) => tot(b) - tot(a) || a.localeCompare(b));
+    return base.concat(extra);
+  }
+  /* 비중(%)의 기준 달 — 보고 있는 기간의 가장 최근 기록이 있는 달 */
+  function subPctMo(k) {
+    const months = cmpCtx.months;
+    for (let i = months.length - 1; i >= 0; i--) {
+      if (subListOf(k).some(s => subAt(k, s, months[i]) > 0)) return months[i];
+    }
+    return months[months.length - 1] || state.mo;
+  }
+  /* 소분류 % — 합이 100이 되도록 최대잔여법으로 반올림 */
+  function pctList(vals, tot) {
+    if (!tot) return vals.map(() => 0);
+    const raw = vals.map(v => v / tot * 100);
+    const fl = raw.map(v => Math.floor(v));
+    const rest = 100 - sum(fl);
+    const order = raw.map((v, i) => ({ i: i, f: v - Math.floor(v) }))
+      .sort((a, b) => b.f - a.f || a.i - b.i);
+    for (let i = 0; i < rest && i < order.length; i++) fl[order[i].i]++;
+    if (rest < 0) for (let i = 0; i < -rest; i++) fl[order[order.length - 1 - i].i]--;
+    return fl;
+  }
+  function subRowsHTML(k) {
+    const subs = subListOf(k);
+    if (!subs.length) return '';
+    const pm = subPctMo(k);
+    const pcs = pctList(subs.map(s => subAt(k, s, pm)), sum(subs.map(s => subAt(k, s, pm))));
+    const months = cmpCtx.months;
+    return subs.map((s, ix) => {
+      const cells = months.map(mo => {
+        const v = subAt(k, s, mo);
+        return '<span class="mv' + (v ? '' : ' z') + '">' + shortWon(v) + '</span>';
+      }).join('');
+      const avg = cmpCtx.avg(mo => subAt(k, s, mo));
+      return '<div class="mrw' + (ix === subs.length - 1 ? ' last' : '') + '" data-k="' + esc(k) + '" data-s="' + esc(s) + '">'
+        + '<span class="cname stick"><i class="mrail"></i><i class="mdot"></i>'
+        + '<span class="mnm">' + esc(s) + '</span><span class="mpc">' + pcs[ix] + '%</span></span>'
+        + cells + '<span class="mv av">' + shortWon(avg) + '</span></div>';
+    }).join('');
+  }
+  /* 높이를 부드럽게 — 열 때는 재어 둔 높이에서 auto 로, 닫을 때는 0 까지 */
+  function expandBox(box, html) {
+    if (!box) return;
+    clearTimeout(box._ht);
+    box.innerHTML = html || '';
+    box.style.height = 'auto';
+    const h = box.getBoundingClientRect().height;
+    if (!h) { box.style.height = ''; return; }
+    box.style.height = '0px';
+    void box.offsetHeight;
+    box.style.height = h + 'px';
+    box._ht = setTimeout(() => { box.style.height = 'auto'; box._ht = null; }, 240);
+  }
+  function collapseBox(box) {
+    if (!box) return;
+    clearTimeout(box._ht);
+    const h = box.getBoundingClientRect().height;
+    box.style.height = h + 'px';
+    void box.offsetHeight;
+    box.style.height = '0px';
+    box._ht = setTimeout(() => { box.innerHTML = ''; box.style.height = ''; box._ht = null; }, 220);
+  }
+  function syncAccAll(root) {
+    const btn = $('#accAll', root || document);
+    if (!btn) return;
+    const wraps = $$('.cwrap[data-src="cmp"]', root || document).filter(w => w.querySelector('.msubs'));
+    const all = wraps.length > 0 && wraps.every(w => !!state.accOpen[w.dataset.k]);
+    btn.classList.toggle('all', all);
+    btn.textContent = all ? '전체 접기' : '전체 펼치기';
+  }
+  /* 대분류 한 칸 — 누를 때마다 소분류가 그 자리에서 펼쳐지고 접힙니다 */
+  function toggleAcc(w) {
+    const k = w.dataset.k, box = w.querySelector('.msubs'), btn = w.querySelector('.rowbtn');
+    if (!box) return;
+    const open = !state.accOpen[k];
+    state.accOpen[k] = open;
+    if (btn) { btn.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    if (open) expandBox(box, subRowsHTML(k));
+    else {
+      collapseBox(box);
+      if (state.inlineK === k && state.inlineSrc === 'cmp') closeInline();
+    }
+    syncAccAll(w.closest('#anBody') || document);
+  }
+  function toggleAccAll(root) {
+    const wraps = $$('.cwrap[data-src="cmp"]', root).filter(w => w.querySelector('.msubs'));
+    if (!wraps.length) return;
+    const open = !wraps.every(w => !!state.accOpen[w.dataset.k]);
+    wraps.forEach((w, i) => {
+      const k = w.dataset.k, box = w.querySelector('.msubs'), btn = w.querySelector('.rowbtn');
+      if (!!state.accOpen[k] === open) return;
+      state.accOpen[k] = open;
+      if (btn) { btn.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+      if (open) setTimeout(() => { if (state.accOpen[k]) expandBox(box, subRowsHTML(k)); }, Math.min(i * 14, 120));
+      else collapseBox(box);
+    });
+    if (!open && state.inlineSrc === 'cmp') closeInline();
+    syncAccAll(root);
+  }
+  /* 소분류 줄을 누르면 그 소분류의 그 달 내역이 표 아래에 열립니다 (다시 누르면 닫힘) */
+  function openSub(k, s) {
+    if (state.inlineK === k && state.inlineSrc === 'cmp' && state.inlineSub === s) { closeInline(); return; }
+    let mo = state.mo;
+    const months = cmpCtx.months;
+    for (let i = months.length - 1; i >= 0; i--) {
+      if (subAt(k, s, months[i]) > 0) { mo = months[i]; break; }
+    }
+    openInline(k, mo, false, 'cmp', s);
+  }
+
   function renderCompare() {
     const months = cmpMonths();
     const nMo = months.length;
@@ -2559,6 +2734,20 @@ const SEED_RAW = [
     const totAvg = avgOf(totVal);
     const incTot = months.map(incTotVal);
     const incTotAvg = avgOf(incTotVal);
+    /* v3.21: 소분류별 금액 지도 — 대분류 → 소분류 → 달 → 금액 */
+    const subCells = {};
+    months.forEach(mo => expOf(mo).forEach(e => {
+      if (!e.m || !inCut(e, mo)) return;
+      const byS = subCells[e.m] || (subCells[e.m] = {});
+      const sk = subKey(e);
+      const byMo = byS[sk] || (byS[sk] = {});
+      byMo[mo] = (byMo[mo] || 0) + e.a;
+    }));
+    cmpCtx = { months: months, sub: subCells, avg: avgOf };
+    /* 소분류가 있는 대분류가 하나라도 있으면 카드 머리에 '전체 펼치기' */
+    const openCats = data.filter(d => subListOf(d.k).length > 0);
+    const allOpen = openCats.length > 0 && openCats.every(d => !!state.accOpen[d.k]);
+    const CARET = '<svg class="accv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
     const head = '<div class="cgrid mth">'
       + '<div class="ch stick">카테고리</div>'
       + months.map(m => '<div class="ch">' + Number(m.slice(5)) + '월' + (isCurMo(m) ? '<sup>*</sup>' : '') + '</div>').join('')
@@ -2597,12 +2786,16 @@ const SEED_RAW = [
         const prev = isCurMo(months[j]) ? catValToDay(prevM, d.k, TODAY_DAY) : catVal(prevM, d.k);
         return cellHTML(v, prev, d.k, months[j]);
       }).join('');
+      const hasSub = subListOf(d.k).length > 0;
+      const open = hasSub && !!state.accOpen[d.k];
       return '<div class="cwrap" data-k="' + esc(d.k) + '" data-src="cmp">'
-        + '<button class="rowbtn mth" data-k="' + esc(d.k) + '">'
-        + '<span class="cname stick">' + CATS[d.i].k + '</span>'
+        + '<button class="rowbtn mth' + (hasSub ? ' accu' : '') + (open ? ' open' : '') + '" data-k="' + esc(d.k) + '"'
+        + (hasSub ? ' aria-expanded="' + (open ? 'true' : 'false') + '"' : '') + '>'
+        + '<span class="cname stick">' + (hasSub ? CARET : '') + CATS[d.i].k + '</span>'
         + cells
         + '<span class="cval av" style="color:#8B95A1;font-weight:700" data-k="' + esc(d.k) + '" data-mo="__avg">' + shortWon(d.avg) + '</span>'
         + '</button>'
+        + (hasSub ? '<div class="msubs">' + (open ? subRowsHTML(d.k) : '') + '</div>' : '')
         + '<div class="cinline"></div>'
         + '</div>';
     }).join('');
@@ -2627,7 +2820,9 @@ const SEED_RAW = [
       ? ' · 이번 달 화살표는 ' + Number(months[months.length - 2].slice(5)) + '월 1~' + TODAY_DAY + '일과 비교'
       : '';
     return '<div class="block">'
-      + '<div class="chead"><h3>카테고리별 월 수입·지출<span class="unit">만원</span></h3></div>'
+      + '<div class="chead"><h3>카테고리별 월 수입·지출<span class="unit">만원</span></h3>'
+      + (openCats.length ? '<button class="accall' + (allOpen ? ' all' : '') + '" id="accAll">' + (allOpen ? '전체 접기' : '전체 펼치기') + '</button>' : '')
+      + '</div>'
       + '<div class="crmy"><div class="segr crng">'
       + [{ k: 3, t: '3개월' }, { k: 6, t: '6개월' }, { k: 12, t: '1년' }, { k: 'c', t: '직접' }]
         .map(x => '<button data-cr="' + x.k + '" class="' + (String(state.cRange) === String(x.k) ? 'on' : '') + '">' + x.t + '</button>').join('')
@@ -2639,7 +2834,7 @@ const SEED_RAW = [
       + '<div class="note"><i></i>' + (first === last ? Number(first.slice(5)) + '월' : Number(first.slice(5)) + '~' + Number(last.slice(5)) + '월') + ' · '
       + (activeMonths.length ? '평균 · 기록 있는 ' + activeMonths.length + '개월 기준' : '기록이 쌓이면 평균이 나와요')
       + (cur ? ' · ' + cur : '') + cmp + '</div>'
-      + '<div class="lg" style="margin-top:3px"><b class="up">▲증가</b><b class="dn">▼감소</b> 전월 대비 · 표 금액은 만원 단위(반올림) · 칸을 누르면 그 달 항목이 바로 아래에 펼쳐져요</div>'
+      + '<div class="lg" style="margin-top:3px"><b class="up">▲증가</b><b class="dn">▼감소</b> 전월 대비 · 만원 단위 · 대분류를 누르면 소분류가, 소분류를 누르면 내역이 펼쳐져요</div>'
       + '</div>';
   }
 
@@ -2713,6 +2908,8 @@ const SEED_RAW = [
       });
       return;
     }
+    /* v3.21: 소분류 내역이 열려 있으면 그 대분류는 펼친 채로 다시 그립니다 */
+    if (state.inlineK && state.inlineSrc === 'cmp' && state.inlineSub) state.accOpen[state.inlineK] = true;
     /* v3.9: 월별 수입·지출 막대 카드 제거 — 첫 카드는 지출 구조입니다 */
     an.innerHTML = renderStruct() + renderVolume() + renderCompare();
     setupMonthScroll();
@@ -2748,7 +2945,12 @@ const SEED_RAW = [
       }
       renderAnalysis();
     });
-    $$('.cwrap > button', an).forEach(b => b.onclick = () => toggleInline(b, null));
+    $$('.cwrap > button', an).forEach(b => b.onclick = () => {
+      const w = b.closest('.cwrap');
+      /* v3.21: 소분류가 있는 대분류 줄은 아코디언 — 소분류가 펼쳐집니다 */
+      if (w && w.dataset.src === 'cmp' && b.classList.contains('accu')) { toggleAcc(w); return; }
+      toggleInline(b, null);
+    });
     $$('.vsrow', an).forEach(b => b.onclick = () => {
       const k = b.dataset.k, s = b.dataset.s;
       const same = state.inlineK === k && state.inlineSub === s && state.inlineMo === state.mo && state.inlineSrc === 'vol';
@@ -2757,6 +2959,16 @@ const SEED_RAW = [
     });
     $$('.vbd[data-g]', an).forEach(b => b.onclick = ev => { ev.stopPropagation(); toggleBadge(b.dataset.k, b.dataset.g === 'fx', b.dataset.s); });
     $$('.cval[data-mo]', an).forEach(s => s.onclick = ev => { ev.stopPropagation(); toggleInline(s.closest('.cwrap').querySelector('button'), s.dataset.mo === '__avg' ? null : s.dataset.mo); });
+    /* v3.21: 소분류 줄 → 그 소분류·달 내역 · 카드 머리 '전체 펴치기/접기'
+       (소분류 줄은 펼칠 때 새로 생기므로 #anBody 에 한 번만 위임으로 걸어 둡니다) */
+    an.onclick = ev => {
+      const r = ev.target.closest ? ev.target.closest('.mrw[data-s]') : null;
+      if (!r || !an.contains(r)) return;
+      ev.stopPropagation();
+      openSub(r.dataset.k, r.dataset.s);
+    };
+    const accBtn = $('#accAll', an);
+    if (accBtn) accBtn.onclick = ev => { ev.stopPropagation(); toggleAccAll(an); };
     if (state.inlineK) openInline(state.inlineK, state.inlineMo || state.mo, true, state.inlineSrc, state.inlineSub);
   }
 
@@ -2782,7 +2994,9 @@ const SEED_RAW = [
       w.classList.remove('open');
       const p = w.querySelector('.cinline');
       if (p) { p.classList.remove('on'); p.innerHTML = ''; }
-      w.querySelectorAll('button').forEach(rb => rb.classList.remove('open'));
+      /* v3.21: 아코디언으로 펼쳐 둔 대분류 줄(accu)의 표시는 그대로 둡니다 */
+      w.querySelectorAll('button').forEach(rb => { if (!rb.classList.contains('accu')) rb.classList.remove('open'); });
+      w.querySelectorAll('.mrw').forEach(r => r.classList.remove('sel'));
     });
   }
   function openInline(k, mo, silent, src, sub) {
@@ -2799,14 +3013,16 @@ const SEED_RAW = [
       if (x === w) return;
       x.classList.remove('open');
       if (p) { p.classList.remove('on'); p.innerHTML = ''; }
-      x.querySelectorAll('button').forEach(rb => rb.classList.remove('open'));
+      x.querySelectorAll('button').forEach(rb => { if (!rb.classList.contains('accu')) rb.classList.remove('open'); });
+      x.querySelectorAll('.mrw').forEach(r => r.classList.remove('sel'));
     });
     w.classList.add('open');
     const rb = w.querySelector('button');
-    if (rb) rb.classList.add('open');
+    if (rb && !rb.classList.contains('accu')) rb.classList.add('open');
     const p = w.querySelector('.cinline');
     if (!p) return;
     $$('.vsrow', w).forEach(r => r.classList.toggle('open', !!sub && r.dataset.s === sub));
+    $$('.mrw', w).forEach(r => r.classList.toggle('sel', !!sub && r.dataset.s === sub));
     p.innerHTML = inlineHTML(k, mo, w.dataset.src, sub);
     p.classList.add('on');
     bindInline(p, k, mo, w.dataset.src, sub);
@@ -5005,7 +5221,7 @@ const SEED_RAW = [
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-    navigator.serviceWorker.register('sw.js?v=23').then(reg => {
+    navigator.serviceWorker.register('sw.js?v=24').then(reg => {
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;
         if (!w) return;
