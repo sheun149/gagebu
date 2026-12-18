@@ -2620,6 +2620,21 @@ const SEED_RAW = [
     }
     return months[months.length - 1] || state.mo;
   }
+  /* v3.22: 비중(%)의 기준 달 — 그 대분류에서 소분류의 달을 골라 열어 두었으면 그 달,
+     아니면 예전처럼 가장 최근 기록이 있는 달 (안내 문구 `소분류 %는 그 달 대분류 안 비중`과 맞춤) */
+  function subPctMoOf(k) {
+    if (state.inlineSrc === 'cmp' && state.inlineK === k && state.inlineSub
+      && cmpCtx.months.indexOf(state.inlineMo) >= 0) return state.inlineMo;
+    return subPctMo(k);
+  }
+  /* v3.22: 고른 달이 바뀌면 비중(%) 기준 달도 바뀌므로 소분류 행만 다시 그림(높이·스크롤 그대로) */
+  function refreshSubRows() {
+    $$('.cwrap[data-src="cmp"] .msubs').forEach(box => {
+      if (!box.children.length) return;
+      const w = box.closest('.cwrap');
+      if (w) box.innerHTML = subRowsHTML(w.dataset.k);
+    });
+  }
   /* 소분류 % — 합이 100이 되도록 최대잔여법으로 반올림 */
   function pctList(vals, tot) {
     if (!tot) return vals.map(() => 0);
@@ -2635,19 +2650,19 @@ const SEED_RAW = [
   function subRowsHTML(k) {
     const subs = subListOf(k);
     if (!subs.length) return '';
-    const pm = subPctMo(k);
+    const pm = subPctMoOf(k);
     const pcs = pctList(subs.map(s => subAt(k, s, pm)), sum(subs.map(s => subAt(k, s, pm))));
     const months = cmpCtx.months;
-    const selRow = state.inlineSrc === 'cmp' && state.inlineK === k && state.inlineSub === s;
     return subs.map((s, ix) => {
       /* v3.22: 달 칸마다 그 달을 data-mo 로 달고, 열린 소분류·달이면 그 칸만 표시합니다 */
+      const selRow = state.inlineSrc === 'cmp' && state.inlineK === k && state.inlineSub === s;
       const cells = months.map(mo => {
         const v = subAt(k, s, mo);
         const on = selRow && state.inlineMo === mo;
         return '<span class="mv' + (v ? '' : ' z') + (on ? ' msel' : '') + '" data-mo="' + mo + '">' + shortWon(v) + '</span>';
       }).join('');
       const avg = cmpCtx.avg(mo => subAt(k, s, mo));
-      return '<div class="mrw' + (ix === subs.length - 1 ? ' last' : '') + '" data-k="' + esc(k) + '" data-s="' + esc(s) + '">'
+      return '<div class="mrw' + (selRow ? ' sel' : '') + (ix === subs.length - 1 ? ' last' : '') + '" data-k="' + esc(k) + '" data-s="' + esc(s) + '">'
         + '<span class="cname stick"><i class="mrail"></i><i class="mdot"></i>'
         + '<span class="mnm">' + esc(s) + '</span><span class="mpc">' + pcs[ix] + '%</span></span>'
         + cells + '<span class="mv av">' + shortWon(avg) + '</span></div>';
@@ -3015,6 +3030,7 @@ const SEED_RAW = [
       w.querySelectorAll('.mrw').forEach(r => r.classList.remove('sel'));
       w.querySelectorAll('.mrw .mv.msel').forEach(c => c.classList.remove('msel'));
     });
+    refreshSubRows();
   }
   function openInline(k, mo, silent, src, sub) {
     mo = mo || state.mo;
@@ -3048,6 +3064,7 @@ const SEED_RAW = [
     p.innerHTML = inlineHTML(k, mo, w.dataset.src, sub);
     p.classList.add('on');
     bindInline(p, k, mo, w.dataset.src, sub);
+    refreshSubRows();
     if (!silent) scrollInline(p);
   }
   function inlineItems(k, mo, src, sub) {
