@@ -118,12 +118,13 @@
   .dow span{text-align:center;font-size:10px;font-weight:600;color:var(--ink3);letter-spacing:0}
   .dow span:first-child{color:#E5645E}
   .dow span:last-child{color:#4B8BE8}
-  /* v3.23: 날짜 + 수입 + 지출 두 줄이 모두 들어도 줄 높이를 넘지 않게 — 행 높이는 최소값만 두고
+  /* v3.24: 날짜 + 수입 + 지출 두 줄이 들어가도 아랫줄 금액이 행 구분선에 닿지 않게 — 셀 위 3px·아래 8px
+     패딩을 두고 행 최소 높이를 내용(3+22+10+10+8)에 맞춰 53px로 넓혔습니다.
      (minmax(min, auto)) 내용이 더 크면 행이 늘어나 다음 행 날짜와 절대 겹치지 않습니다. */
-  .calgrid{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:minmax(44px,auto)}
+  .calgrid{display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:minmax(53px,auto)}
   .cd{
     display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
-    padding-top:1px;gap:0;position:relative;min-width:0;
+    padding:3px 0 8px;gap:0;position:relative;min-width:0;
   }
   .cd .dn{
     width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
@@ -142,7 +143,7 @@
   .cd .ce{color:#5B6675}
   .cd.void .ci,.cd.void .ce,.cd.empty .ci,.cd.empty .ce{display:none}
   .cd.past0 .ci,.cd.past0 .ce{color:#C4CCD6}
-  /* v3.23: 행 구분선은 높이를 차지하지 않게 inset 그림자로 — 두 줄이 행 높이에 꼭 맞아도 1px 밀리지 않게 */
+  /* v3.23: 행 구분선은 높이를 차지하지 않게 inset 그림자로 — 셀 아래 패딩이 그대로 여백으로 남습니다 */
   .wk{box-shadow:inset 0 -1px 0 #F5F7F9}
   .calgrid .cd:nth-last-child(-n+7){box-shadow:none}
 
@@ -899,30 +900,33 @@
   /* 작은 안드로이드 폰(주소창까지 보이는 540~740px)에서 달력·요약이 탭바를 밀어내지 않게
      — 화면 높이는 기기마다 달라서, 고정 브레이크포인트 대신 JS(fitApp)가 단계별로 필요한 만큼만 접습니다.
      (누적으로 적용: 뒤 단계가 앞 단계를 덮어씀) */
-  /* v3.23: 단계마다 '줄 높이 = 날짜 원 + 금액 두 줄(수입·지출) + 위 여백'에 딱 맞게 줄입니다 —
-     fit1 1+20+9.5+9.5=40 · fit4 0+17+8.5+8.5=34 · fit5 0+15+8+8=31 · fit6 0+13+7.5+7.5=29 · fit7 0+12+7+7=26 */
-  .app.fit1 .calgrid{grid-auto-rows:minmax(40px,auto)}
+  /* v3.24: 단계마다 '줄 높이 = 셀 위 여백 + 날짜 원 + 금액 두 줄(수입·지출) + 셀 아래 여백' —
+     아랫줄 금액과 다음 행 구분선 사이 여백을 기본 8px · fit1 6px · fit4~fit7 5px 확보했습니다.
+     기본 3+22+10+10+8=53 · fit1 2+20+9.5+9.5+6=47 · fit4 0+17+8.5+8.5+5=39 · fit5 0+15+8+8+5=36
+     · fit6 0+13+7.5+7.5+5=33 · fit7 0+12+7+7+5=31 */
+  .app.fit1 .calgrid{grid-auto-rows:minmax(47px,auto)}
+  .app.fit1 .cd{padding-top:2px;padding-bottom:6px}
   .app.fit1 .cd .dn{width:20px;height:20px;font-size:11px}
   .app.fit1 .cd .ci,.app.fit1 .cd .ce{line-height:9.5px}
   .app.fit2 main{padding-bottom:calc(112px + env(safe-area-inset-bottom, 0px))}
   .app.fit3 .topbar{padding-top:max(calc(env(safe-area-inset-top, 0px) + 10px), 22px);padding-bottom:8px}
   .app.fit3 main{padding-bottom:calc(100px + env(safe-area-inset-bottom, 0px))}
-  .app.fit4 .calgrid{grid-auto-rows:minmax(34px,auto)}
-  .app.fit4 .cd{padding-top:0}
+  .app.fit4 .calgrid{grid-auto-rows:minmax(39px,auto)}
+  .app.fit4 .cd{padding-top:0;padding-bottom:5px}
   .app.fit4 .cd .dn{width:17px;height:17px;font-size:10px}
   .app.fit4 .cd .ci,.app.fit4 .cd .ce{font-size:8px;line-height:8.5px}
-  .app.fit5 .calgrid{grid-auto-rows:minmax(31px,auto)}
+  .app.fit5 .calgrid{grid-auto-rows:minmax(36px,auto)}
   .app.fit5 .cd .dn{width:15px;height:15px;font-size:9.8px}
   .app.fit5 .cd .ci,.app.fit5 .cd .ce{font-size:7.6px;line-height:8px}
   .app.fit5 main{padding-bottom:calc(92px + env(safe-area-inset-bottom, 0px))}
-  .app.fit6 .calgrid{grid-auto-rows:minmax(29px,auto)}
+  .app.fit6 .calgrid{grid-auto-rows:minmax(33px,auto)}
   .app.fit6 .cd .dn{width:13px;height:13px;font-size:9.2px}
   .app.fit6 .cd .ci,.app.fit6 .cd .ce{font-size:7.2px;line-height:7.5px}
   .app.fit6 .calwrap{padding-top:4px}
   .app.fit6 .quick{margin-bottom:4px}
   .app.fit6 .daybar{padding-bottom:4px}
   .app.fit6 main{padding-bottom:calc(84px + env(safe-area-inset-bottom, 0px))}
-  .app.fit7 .calgrid{grid-auto-rows:minmax(26px,auto)}
+  .app.fit7 .calgrid{grid-auto-rows:minmax(31px,auto)}
   .app.fit7 .cd .dn{width:12px;height:12px;font-size:8.8px}
   .app.fit7 .cd .ci,.app.fit7 .cd .ce{font-size:6.8px;line-height:7px}
   .app.fit7 .quick .favrow{display:none}
@@ -1710,7 +1714,7 @@ const SEED_RAW = [
   const V2_SYNC_KEY = 'woorijip-gagebu-v2-sync';
   const OLD_KEY = 'woorijip-gagebu-v1';
   const OLD_SYNC_KEY = 'woorijip-gagebu-sync';
-  const APP_VERSION = 'v3.23';
+  const APP_VERSION = 'v3.24';
   /* v3.20: 안드로이드 여부 — 권한 안내 문구·키보드 문구를 플랫폼에 맞게 */
   const ANDROID = /Android/i.test(navigator.userAgent || '');
 
@@ -5279,7 +5283,7 @@ const SEED_RAW = [
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-    navigator.serviceWorker.register('sw.js?v=26').then(reg => {
+    navigator.serviceWorker.register('sw.js?v=27').then(reg => {
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;
         if (!w) return;
