@@ -420,6 +420,13 @@
   .ctable .mrw.sel .mpc{color:#5C86C8}
   .ctable .mrw.sel .mrail{background:#DCE7F8}
   .ctable .mrw.sel .mdot{background:#8FB8FB}
+  /* v3.22: 달 칸을 눌러 그 달 내역 열기 — 칸 전체를 누를 수 있게 하고, 고른 달을 표시 */
+  .ctable .mrw .mv[data-mo]{align-self:stretch;display:flex;align-items:center;justify-content:flex-end;border-radius:6px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .ctable .mrw .mv[data-mo]:active{background:#E4EDFB}
+  .ctable .mrw .mv.msel{
+    background:#E7F0FF;color:#1F63D6;font-weight:800;box-shadow:inset 0 0 0 1px #C7DCFB;
+  }
+  .ctable .mrw.sel .mv.msel{background:#DCEAFF;box-shadow:inset 0 0 0 1px #B7D2F9}
 
   .note{font-size:9px;color:#AEB7C2;font-weight:500;margin-top:6px;display:flex;align-items:center;gap:3px;flex-wrap:wrap;row-gap:2px;line-height:1.45;word-break:keep-all}
   .note i{width:3px;height:3px;border-radius:50%;background:#C9D1DA;display:block}
@@ -1689,7 +1696,7 @@ const SEED_RAW = [
   const V2_SYNC_KEY = 'woorijip-gagebu-v2-sync';
   const OLD_KEY = 'woorijip-gagebu-v1';
   const OLD_SYNC_KEY = 'woorijip-gagebu-sync';
-  const APP_VERSION = 'v3.21';
+  const APP_VERSION = 'v3.22';
   /* v3.20: 안드로이드 여부 — 권한 안내 문구·키보드 문구를 플랫폼에 맞게 */
   const ANDROID = /Android/i.test(navigator.userAgent || '');
 
@@ -2631,10 +2638,13 @@ const SEED_RAW = [
     const pm = subPctMo(k);
     const pcs = pctList(subs.map(s => subAt(k, s, pm)), sum(subs.map(s => subAt(k, s, pm))));
     const months = cmpCtx.months;
+    const selRow = state.inlineSrc === 'cmp' && state.inlineK === k && state.inlineSub === s;
     return subs.map((s, ix) => {
+      /* v3.22: 달 칸마다 그 달을 data-mo 로 달고, 열린 소분류·달이면 그 칸만 표시합니다 */
       const cells = months.map(mo => {
         const v = subAt(k, s, mo);
-        return '<span class="mv' + (v ? '' : ' z') + '">' + shortWon(v) + '</span>';
+        const on = selRow && state.inlineMo === mo;
+        return '<span class="mv' + (v ? '' : ' z') + (on ? ' msel' : '') + '" data-mo="' + mo + '">' + shortWon(v) + '</span>';
       }).join('');
       const avg = cmpCtx.avg(mo => subAt(k, s, mo));
       return '<div class="mrw' + (ix === subs.length - 1 ? ' last' : '') + '" data-k="' + esc(k) + '" data-s="' + esc(s) + '">'
@@ -2702,15 +2712,19 @@ const SEED_RAW = [
     if (!open && state.inlineSrc === 'cmp') closeInline();
     syncAccAll(root);
   }
-  /* 소분류 줄을 누르면 그 소분류의 그 달 내역이 표 아래에 열립니다 (다시 누르면 닫힘) */
-  function openSub(k, s) {
-    if (state.inlineK === k && state.inlineSrc === 'cmp' && state.inlineSub === s) { closeInline(); return; }
-    let mo = state.mo;
+  /* 소분류 줄을 누르면 그 소분류의 내역이 표 아래에 열립니다 (다시 누르면 닫힘)
+     v3.22: 달 칸(10월·11월·12월…)을 누르면 그 달, 이름·비중·평균 칸을 누르면 가장 최근 기록이 있는 달 */
+  function openSub(k, s, mo) {
     const months = cmpCtx.months;
-    for (let i = months.length - 1; i >= 0; i--) {
-      if (subAt(k, s, months[i]) > 0) { mo = months[i]; break; }
+    let pick = (mo && months.indexOf(mo) >= 0) ? mo : null;
+    if (!pick) {
+      pick = state.mo;
+      for (let i = months.length - 1; i >= 0; i--) {
+        if (subAt(k, s, months[i]) > 0) { pick = months[i]; break; }
+      }
     }
-    openInline(k, mo, false, 'cmp', s);
+    if (state.inlineK === k && state.inlineSrc === 'cmp' && state.inlineSub === s && state.inlineMo === pick) { closeInline(); return; }
+    openInline(k, pick, false, 'cmp', s);
   }
 
   function renderCompare() {
@@ -2834,7 +2848,7 @@ const SEED_RAW = [
       + '<div class="note"><i></i>' + (first === last ? Number(first.slice(5)) + '월' : Number(first.slice(5)) + '~' + Number(last.slice(5)) + '월') + ' · '
       + (activeMonths.length ? '평균 · 기록 있는 ' + activeMonths.length + '개월 기준' : '기록이 쌓이면 평균이 나와요')
       + (cur ? ' · ' + cur : '') + cmp + '</div>'
-      + '<div class="lg" style="margin-top:3px"><b class="up">▲증가</b><b class="dn">▼감소</b> 전월 대비 · 만원 단위 · 대분류를 누르면 소분류가, 소분류를 누르면 내역이 펼쳐져요 · 소분류 %는 그 달 대분류 안 비중</div>'
+      + '<div class="lg" style="margin-top:3px"><b class="up">▲증가</b><b class="dn">▼감소</b> 전월 대비 · 만원 단위 · 대분류를 누르면 소분류가 펼쳐지고, 소분류의 달 칸을 누르면 그 달 내역이 펼쳐져요 · 소분류 %는 그 달 대분류 안 비중</div>'
       + '</div>';
   }
 
@@ -2965,7 +2979,9 @@ const SEED_RAW = [
       const r = ev.target.closest ? ev.target.closest('.mrw[data-s]') : null;
       if (!r || !an.contains(r)) return;
       ev.stopPropagation();
-      openSub(r.dataset.k, r.dataset.s);
+      /* v3.22: 누른 칸이 달 칸이면 그 달, 이름·비중·평균 칸이면 최근 달 */
+      const cell = ev.target.closest ? ev.target.closest('.mv[data-mo]') : null;
+      openSub(r.dataset.k, r.dataset.s, (cell && r.contains(cell)) ? cell.dataset.mo : null);
     };
     const accBtn = $('#accAll', an);
     if (accBtn) accBtn.onclick = ev => { ev.stopPropagation(); toggleAccAll(an); };
@@ -2997,6 +3013,7 @@ const SEED_RAW = [
       /* v3.21: 아코디언으로 펼쳐 둔 대분류 줄(accu)의 표시는 그대로 둡니다 */
       w.querySelectorAll('button').forEach(rb => { if (!rb.classList.contains('accu')) rb.classList.remove('open'); });
       w.querySelectorAll('.mrw').forEach(r => r.classList.remove('sel'));
+      w.querySelectorAll('.mrw .mv.msel').forEach(c => c.classList.remove('msel'));
     });
   }
   function openInline(k, mo, silent, src, sub) {
@@ -3015,6 +3032,7 @@ const SEED_RAW = [
       if (p) { p.classList.remove('on'); p.innerHTML = ''; }
       x.querySelectorAll('button').forEach(rb => { if (!rb.classList.contains('accu')) rb.classList.remove('open'); });
       x.querySelectorAll('.mrw').forEach(r => r.classList.remove('sel'));
+      x.querySelectorAll('.mrw .mv.msel').forEach(c => c.classList.remove('msel'));
     });
     w.classList.add('open');
     const rb = w.querySelector('button');
@@ -3022,7 +3040,11 @@ const SEED_RAW = [
     const p = w.querySelector('.cinline');
     if (!p) return;
     $$('.vsrow', w).forEach(r => r.classList.toggle('open', !!sub && r.dataset.s === sub));
-    $$('.mrw', w).forEach(r => r.classList.toggle('sel', !!sub && r.dataset.s === sub));
+    $$('.mrw', w).forEach(r => {
+      const on = !!sub && r.dataset.s === sub;
+      r.classList.toggle('sel', on);
+      $$('.mv[data-mo]', r).forEach(c => c.classList.toggle('msel', on && c.dataset.mo === mo));
+    });
     p.innerHTML = inlineHTML(k, mo, w.dataset.src, sub);
     p.classList.add('on');
     bindInline(p, k, mo, w.dataset.src, sub);
@@ -3054,7 +3076,7 @@ const SEED_RAW = [
         + (e.kind === '수입' ? '' : itg('fx', !!e.fx, '고정', '변동') + itg('es', !!e.es, '필수', '선택')) + '</span></span>'
         + '<span class="da ' + (e.kind === '수입' ? 'inc' : 'exp') + '">' + num(e.a) + '원</span>'
         + '</button>';
-    }).join('') : '<div class="dempty">' + (fl ? '이 조건에 맞는 ' : '이 달에는 ') + (sub ? esc(sub) : esc(nm)) + ' ' + kw + '이 없어요</div>';
+    }).join('') : '<div class="dempty">' + (fl ? '이 조건에 맞는 ' : Number(mo.slice(5)) + '월에는 ') + (sub ? esc(sub) : esc(nm)) + ' ' + kw + '이 없어요</div>';
     const ti = sub ? esc(nm) + ' · ' + esc(sub) : esc(nm);
     return '<div class="cinh"><b>' + ti + ' · ' + monthLabel(mo) + '</b>'
       + '<span class="m">' + (items.length ? items.length + '건 · ' + won(total) + fl : '내역 없음') + '</span>'
@@ -5221,7 +5243,7 @@ const SEED_RAW = [
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-    navigator.serviceWorker.register('sw.js?v=24').then(reg => {
+    navigator.serviceWorker.register('sw.js?v=25').then(reg => {
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;
         if (!w) return;
