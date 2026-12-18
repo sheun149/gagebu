@@ -1117,6 +1117,59 @@
   .fhead .headfav.on{background:#FFF0D2;box-shadow:inset 0 0 0 1px #F1C878}
   .fhead .headfav + .close{margin-left:0}
 
+  /* ══════════ v3.25: 병원/약국 실비 보상 차감 (1안 단순화 · 남보라 = 지역화폐 민트와 구분) ══════════ */
+  :root{--sbi:#5865E8;--sbi-dk:#3A47C4;--sbi-ink:#2C39A8;--sbi-soft:#EEF0FE;--sbi-line:#C6CDFA}
+  .sbbox{margin-top:9px}
+  .sbbox.off{display:none}
+  .sbtg{
+    width:100%;display:flex;align-items:center;gap:9px;height:46px;padding:0 11px 0 10px;text-align:left;
+    border-radius:13px;background:#F7F9FC;box-shadow:inset 0 0 0 1.4px #EDF0F4;
+    transition:background .18s,box-shadow .18s;
+  }
+  .sbtg.on{background:linear-gradient(100deg,#EBEEFE 0%,#F8F9FF 72%);box-shadow:inset 0 0 0 1.4px var(--sbi-line)}
+  .sbic{width:27px;height:27px;border-radius:9px;background:#F0F2F7;color:#9AA4B0;display:grid;place-items:center;flex:none;transition:background .18s,color .18s}
+  .sbtg.on .sbic{background:var(--sbi);color:#fff}
+  .sbtx{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .sbtx b{font-size:12.5px;font-weight:700;letter-spacing:-.03em;color:var(--ink);line-height:1.25;white-space:nowrap}
+  .sbtx em{font-style:normal;font-size:9.5px;font-weight:600;color:var(--ink3);letter-spacing:-.01em;line-height:1.25;white-space:nowrap}
+  .sbtg.on .sbtx em{color:var(--sbi)}
+  .sbsw{margin-left:auto;width:41px;height:23px;border-radius:12px;background:#D8DEE7;position:relative;flex:none;transition:background .18s}
+  .sbsw i{position:absolute;top:2.5px;left:2.5px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(15,20,25,.24);transition:transform .18s}
+  .sbtg.on .sbsw{background:var(--sbi)}
+  .sbtg.on .sbsw i{transform:translateX(18px)}
+  .sbpanel{margin-top:6px;border-radius:12px;background:var(--sbi-soft);padding:0 10px}
+  .sbpanel.off{display:none}
+  .sbinrow{display:flex;align-items:center;gap:8px;min-height:42px;border-bottom:1px solid #DFE3FC}
+  .sbinrow .k{font-size:11px;font-weight:700;color:#5F6BB5;letter-spacing:-.02em;flex:none}
+  .sbin{margin-left:auto;display:flex;align-items:center;gap:1px;height:31px;padding:0 8px 0 7px;border-radius:9px;background:#fff;box-shadow:inset 0 0 0 1.4px var(--sbi-line)}
+  .sbin .sgn{font-size:12px;font-weight:800;color:var(--sbi);line-height:1}
+  .sbin input{width:78px;height:29px;padding:0 1px;text-align:right;font-size:14px;font-weight:800;letter-spacing:-.035em;color:var(--sbi-ink)}
+  .sbin input::placeholder{color:#B9C0EE;font-weight:700}
+  .sbin .u{font-size:10px;font-weight:700;color:#7C86C9;margin-left:2px}
+  .sbres{display:flex;align-items:center;gap:4px;height:34px;white-space:nowrap}
+  .sbres .tick{width:13px;height:13px;border-radius:50%;background:var(--sbi);color:#fff;display:grid;place-items:center;font-size:8px;font-weight:800;flex:none}
+  .sbres .k{font-size:10.5px;font-weight:700;color:#5F6BB5;letter-spacing:-.01em}
+  .sbres b{font-size:13px;font-weight:800;color:var(--sbi-ink);letter-spacing:-.035em}
+  .sbres .sv{font-size:9.5px;font-weight:700;color:#7C86C9;margin-left:1px}
+  .sbres .cut{margin-left:auto;display:inline-flex;align-items:center;height:19px;padding:0 7px;border-radius:10px;background:#fff;color:var(--sbi);font-size:9.5px;font-weight:800;letter-spacing:-.02em;box-shadow:0 1px 2px rgba(88,101,232,.14)}
+  /* 한 줄 입력 — 실비 칩 · 실비 보상금 줄 */
+  .chips .cchip.sb{letter-spacing:-.02em}
+  .chips .cchip.sb.on{background:var(--sbi);border-color:var(--sbi);color:#fff;box-shadow:0 1px 4px rgba(88,101,232,.28)}
+  .chips .cchip.sb.on b{color:rgba(255,255,255,.9)}
+  .chips .cchip.sba{border-color:var(--sbi-line);background:#F5F6FF}
+  .chips .cchip.sba b{color:var(--sbi-dk)}
+  .qsb{display:none;align-items:center;gap:5px;padding:5px 2px 0}
+  .qsb.on{display:flex}
+  .qsb .lb{font-size:9.5px;font-weight:700;color:#7C86C9;letter-spacing:-.02em;flex:none}
+  .qsb .qin{display:inline-flex;align-items:center;gap:1px;height:25px;padding:0 7px 0 6px;border-radius:7px;background:#fff;border:1px solid var(--sbi-line)}
+  .qsb .qin .sgn{font-size:11px;font-weight:800;color:var(--sbi);line-height:1}
+  .qsb .qin input{width:56px;height:23px;padding:0 1px;text-align:right;font-size:11.5px;font-weight:800;letter-spacing:-.03em;color:var(--sbi-ink)}
+  .qsb .qin input::placeholder{color:#B9C0EE;font-weight:700}
+  .qsb .qin .u{font-size:9.5px;font-weight:700;color:#7C86C9;margin-left:2px}
+  .qsb .qres{margin-left:auto;display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:700;color:#5F6BB5;white-space:nowrap}
+  .qsb .qres .tick{width:12px;height:12px;border-radius:50%;background:var(--sbi);color:#fff;display:grid;place-items:center;font-size:8px;font-weight:800}
+  .qsb .qres b{font-size:11px;font-weight:800;color:var(--sbi-ink);letter-spacing:-.03em}
+
 </style>
 </head>
 <body>
@@ -1181,6 +1234,11 @@
       <button class="rp" data-rate="8"><b>8%</b><i>오산</i></button>
       <span class="rp dir" id="qDirPill" role="button" tabindex="0" aria-label="직접 할인율 입력"><b>직접</b><span class="dwrap"><input id="qDir" class="din" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="직접 할인율"><span>%</span></span></span>
     </div>
+    <div class="qsb" id="qSilbiRow">
+      <span class="lb">실비 보상금</span>
+      <span class="qin"><span class="sgn">-</span><input id="qSilbi" inputmode="numeric" maxlength="9" placeholder="0" autocomplete="off" aria-label="실비 보상금"><span class="u">원</span></span>
+      <span class="qres"><span class="tick">✓</span>최종 <b id="qSbNet">—</b></span>
+    </div>
     <div class="sugg qsugg" id="qSugg"></div>
   </section>
 
@@ -1231,7 +1289,24 @@
         <button class="rp" data-rate="10"><b>10%</b><i>화성</i></button>
         <button class="rp" data-rate="8"><b>8%</b><i>오산</i></button>
         <span class="rp dir" id="lpDirPill" role="button" tabindex="0" aria-label="직접 할인율 입력"><b>직접</b><span class="dwrap"><input id="lpDir" class="din" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="직접 할인율"><span>%</span></span></span>
-        <span class="lpsum"><span class="tick">✓</span>저장 <b id="lpNet">—</b><span class="cut" id="lpCut"></span></span>
+        <span class="lpsum"><span class="tick">✓</span><span id="lpNetLb">저장</span> <b id="lpNet">—</b><span class="cut" id="lpCut"></span></span>
+      </div>
+      <div class="sbbox off" id="sbWrap">
+        <button class="sbtg" id="sbToggle" type="button" aria-pressed="false">
+          <span class="sbic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-2.6-1.7-2.6 1.7-2.6-1.7-2.6 1.7L6 19z"/><path d="M9.2 8.6h5.6M9.2 12.2h3.4"/></svg></span>
+          <span class="sbtx"><b>실비 보상 차감</b><em>실비 받은 금액만큼 빼고 저장해요</em></span>
+          <span class="sbsw"><i></i></span>
+        </button>
+        <div class="sbpanel off" id="sbPanel">
+          <div class="sbinrow">
+            <span class="k">실비 보상금</span>
+            <span class="sbin"><span class="sgn">-</span><input id="fSilbi" inputmode="numeric" placeholder="0" autocomplete="off" aria-label="실비 보상금"><span class="u">원</span></span>
+          </div>
+          <div class="sbres">
+            <span class="tick">✓</span><span class="k">최종 지출</span><b id="sbNet">—</b><span class="sv">저장</span>
+            <span class="cut" id="sbCut"></span>
+          </div>
+        </div>
       </div>
       <div class="frow date">
         <span class="fl">날짜</span>
@@ -1402,7 +1477,7 @@
 
       <div class="sgroup">
         <div class="gt">앱</div>
-        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.17</span></div>
+        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.25</span></div>
         <div class="srow"><span class="sl">홈 화면</span><span class="sv" id="homeHint">Safari 공유 → 홈 화면에 추가</span></div>
         <div class="snote">앱은 오프라인에서도 열리고, 기록은 이 기기에 먼저 저장된 뒤 공유가 켜져 있으면 남편 폰과 맞춰집니다.</div>
       </div>
@@ -1714,7 +1789,7 @@ const SEED_RAW = [
   const V2_SYNC_KEY = 'woorijip-gagebu-v2-sync';
   const OLD_KEY = 'woorijip-gagebu-v1';
   const OLD_SYNC_KEY = 'woorijip-gagebu-sync';
-  const APP_VERSION = 'v3.24';
+  const APP_VERSION = 'v3.25';
   /* v3.20: 안드로이드 여부 — 권한 안내 문구·키보드 문구를 플랫폼에 맞게 */
   const ANDROID = /Android/i.test(navigator.userAgent || '');
 
@@ -2066,6 +2141,57 @@ const SEED_RAW = [
   function lpNet(raw, rate) {
     const r = lpRateOk(rate) ? rate : LP_DEF;
     return Math.round(raw * (1 - r / 100));
+  }
+
+  /* ══════════════════ v3.25: 병원/약국 실비 보상 차감 — 1안 단순화 ══════════════════ */
+  /* 지출 & 건강/의료 › 병원/약국일 때만 씁니다. 계산 순서: 금액(결제 금액) → 지역화폐 할인 → 실비 차감 → 최종 지출(최소 0원).
+     항목 amount에는 최종 금액만 저장하고, 메모에 `결제 15,900원 · 실비 -5,600원`(지역화폐와 함께면 `원금 … · 지역화폐 -N% · 실비 -…원`)을 남겨 재편집 때 복원합니다. */
+  const SB_CAT = '건강/의료', SB_SUB = '병원/약국';
+  const SB_MEMO_RE = /실비\s*-\s*([\d,]+)\s*원/;
+  const SB_TAG_CLEAN_RE = /(?:결제\s*[\d,]+\s*원\s*·\s*)?실비\s*-\s*[\d,]+\s*원/g;
+  const SB_BASE_RE = /결제\s*([\d,]+)\s*원\s*·\s*실비/;
+  function sbEligible(m, s, type) { return type === '지출' && m === SB_CAT && s === SB_SUB; }
+  function sbNet(afterLp, silbi) { return Math.max(0, afterLp - Math.max(0, Math.round(Number(silbi) || 0))); }
+  /* 사용자 메모에서 지역화폐·실비 태그를 걷어 냅니다 */
+  function memoBase(memo) {
+    return String(memo || '')
+      .replace(new RegExp(LP_MEMO_RE.source, 'g'), ' ')
+      .replace(SB_TAG_CLEAN_RE, ' ')
+      .replace(/\s+/g, ' ')
+      .replace(/^[\s·,]+|[\s·,]+$/g, '')
+      .replace(/\s*·\s*·\s*/g, ' · ')
+      .trim();
+  }
+  /* 메모 기록 — 실비만이면 `결제 15,900원 · 실비 -5,600원`, 지역화폐와 함께면 `원금 15,900원 · 지역화폐 -10% · 실비 -5,600원` */
+  function payMemo(memo, raw, rate, silbi) {
+    const lp = lpRateOk(Number(rate));
+    const sb = Number(silbi) > 0;
+    const base = memoBase(memo);
+    if (!lp && !sb) return base;
+    const tags = [];
+    if (lp) tags.push('원금 ' + num(raw) + '원 · 지역화폐 -' + Math.round(rate) + '%');
+    if (sb) tags.push(lp ? ('실비 -' + num(silbi) + '원') : ('결제 ' + num(raw) + '원 · 실비 -' + num(silbi) + '원'));
+    const tag = tags.join(' · ');
+    return base ? base + ' · ' + tag : tag;
+  }
+  /* 메모에서 결제 금액(원금)·지역화폐 할인율·실비를 읽어 복원합니다 */
+  function payRestore(e) {
+    const memo = String(e.memo || '');
+    const lm = memo.match(LP_MEMO_RE);
+    const sm = memo.match(SB_MEMO_RE);
+    const silbi = sm ? (Number(sm[1].replace(/,/g, '')) || 0) : 0;
+    let raw, rate = LP_DEF, lp = false;
+    if (lm) {
+      lp = true;
+      raw = Number(lm[1].replace(/,/g, '')) || 0;
+      rate = lpRateOk(Number(lm[2])) ? Number(lm[2]) : LP_DEF;
+    } else if (sm) {
+      const bm = memo.match(SB_BASE_RE);
+      raw = bm ? (Number(bm[1].replace(/,/g, '')) || 0) : (Number(e.a) || 0) + silbi;
+    } else {
+      raw = Number(e.a) || 0;
+    }
+    return { raw: raw, lp: lp, rate: rate, silbi: silbi, base: memoBase(memo) };
   }
 
   /* v3.17: 한글 단위 금액 — `5만원`·`5만 원`·`1만 5천원`·`3천원`·`오만원` */
@@ -3247,11 +3373,7 @@ const SEED_RAW = [
   }
   const favNameKey = s => String(s == null ? '' : s).toLowerCase().replace(/\s+/g, '');
   function favMemoClean(memo) {
-    return String(memo || '')
-      .replace(new RegExp(LP_MEMO_RE.source, 'g'), ' ')
-      .replace(/\s+/g, ' ')
-      .replace(/^[\s·,]+|[\s·,]+$/g, '')
-      .trim().slice(0, 200);
+    return memoBase(memo).slice(0, 200);
   }
   function normFav(f) {
     if (!f || typeof f !== 'object') return null;
@@ -3644,7 +3766,7 @@ const SEED_RAW = [
 
   /* ══════════════════ 빠른 입력 ══════════════════ */
   const q = $('#qinput');
-  const st = { m: '식비', s: '카페', fx: false, es: false, income: false, typed: false, amount: 0, name: '', lp: false, lpAuto: false, lpMute: false, rate: LP_DEF, rateFromText: 0 };
+  const st = { m: '식비', s: '카페', fx: false, es: false, income: false, typed: false, amount: 0, name: '', lp: false, lpAuto: false, lpMute: false, rate: LP_DEF, rateFromText: 0, sb: false };
 
   /* v3.17→v3.19: 한 줄 입력을 읽어 상태를 갱신 — `지역화폐`·`지역화폐 8%`가 들어 있으면
      내용에서 빼고 토글·할인율을 켜 줍니다. */
@@ -3700,6 +3822,10 @@ const SEED_RAW = [
     }
   }
 
+  function qSilbiVal() {
+    const el = $('#qSilbi');
+    return el ? (Number(String(el.value || '').replace(/[^\d]/g, '')) || 0) : 0;
+  }
   function renderInput() {
     const txt = q.value.trim();
     const bar = $('#qbar');
@@ -3709,31 +3835,61 @@ const SEED_RAW = [
       $('#chips').innerHTML = '';
       hideSugg('#qSugg');
       st.amount = 0; st.name = ''; st.lp = false; st.lpAuto = false; st.lpMute = false;
-      st.rate = LP_DEF; st.rateFromText = 0;
+      st.rate = LP_DEF; st.rateFromText = 0; st.sb = false;
+      const qsb0 = $('#qSilbi'); if (qsb0) qsb0.value = '';
+      const qsbRow0 = $('#qSilbiRow'); if (qsbRow0) qsbRow0.classList.remove('on');
       qRatePaint();
       return;
     }
     const r = quickState();
+    /* v3.25: 실비 보상 차감 — 병원/약국 지출일 때만 칩·입력줄이 보입니다 */
+    const sbAble = !st.income && st.m === SB_CAT && st.s === SB_SUB;
+    if (!sbAble) st.sb = false;
+    const sbOn = sbAble && !!st.sb;
+    const silbi = sbOn ? qSilbiVal() : 0;
+    const afterLp = r.lp ? r.net : r.amount;
+    const final = silbi > 0 ? sbNet(afterLp, silbi) : afterLp;
     bar.classList.add('on');
     const chip = $('#mchip');
     chip.classList.toggle('income', st.income);
     $('#mchipTx').textContent = st.income ? '수입·' + st.s : st.m + '·' + st.s;
     const c = $('#chips');
     c.style.display = 'flex';
+    const cutOn = r.lp || (sbOn && silbi > 0);
     const amtTxt = !st.amount ? '직접 입력'
-      : (r.lp ? num(st.amount) + '원 → ' + num(r.net) + '원' : num(st.amount) + '원');
+      : (cutOn ? num(st.amount) + '원 → ' + num(final) + '원' : num(st.amount) + '원');
     const rate = lpRateOk(st.rate) ? st.rate : LP_DEF;
     const lpOn = !!st.lp && !st.income;
-    c.innerHTML = '<span class="cchip' + (r.lp ? ' lpa' : '') + '">금액 <b>' + amtTxt + '</b></span>'
+    const amtCls = (sbOn && silbi > 0) ? ' sba' : (r.lp ? ' lpa' : '');
+    c.innerHTML = '<span class="cchip' + amtCls + '">금액 <b>' + amtTxt + '</b></span>'
       + (st.income ? '' : '<button class="cchip" data-t="fx">' + (st.fx ? '고정' : '변동') + '</button>'
         + '<button class="cchip" data-t="es">' + (st.es ? '필수' : '선택') + '</button>'
+        + (sbAble ? '<button class="cchip sb' + (sbOn ? ' on' : '') + '" data-t="sb" aria-pressed="' + (sbOn ? 'true' : 'false') + '">실비' + (sbOn && silbi > 0 ? ' <b>-' + num(silbi) + '</b>' : '') + '</button>' : '')
         + '<button class="cchip lp' + (lpOn ? ' on' : '') + '" data-t="lp" aria-pressed="' + (lpOn ? 'true' : 'false') + '">지역화폐' + (lpOn ? ' <b>-' + rate + '%</b>' : '') + '</button>');
-    const fxb = c.querySelector('[data-t="fx"]'), esb = c.querySelector('[data-t="es"]'), lpb = c.querySelector('[data-t="lp"]');
+    const fxb = c.querySelector('[data-t="fx"]'), esb = c.querySelector('[data-t="es"]'), lpb = c.querySelector('[data-t="lp"]'), sbb = c.querySelector('[data-t="sb"]');
     if (fxb) fxb.onclick = () => { st.typed = true; st.fx = !st.fx; renderInput(); };
     if (esb) esb.onclick = () => { st.typed = true; st.es = !st.es; renderInput(); };
     if (lpb) lpb.onclick = () => { st.typed = true; st.lp = !st.lp; st.lpAuto = false; st.lpMute = !st.lp; renderInput(); };
+    if (sbb) sbb.onclick = () => {
+      st.sb = !st.sb;
+      renderInput();
+      if (st.sb) { const el = $('#qSilbi'); if (el) el.focus(); }
+    };
+    const srow = $('#qSilbiRow');
+    if (srow) srow.classList.toggle('on', sbOn);
+    if (sbOn) {
+      const el = $('#qSbNet');
+      if (el) el.textContent = (st.amount || silbi) ? num(final) + '원' : '—';
+    }
     qRatePaint();
   }
+  /* v3.25: 한 줄 입력 — 실비 보상금 입력 */
+  const qSilbiIn = $('#qSilbi');
+  if (qSilbiIn) qSilbiIn.addEventListener('input', () => {
+    const digits = qSilbiIn.value.replace(/[^\d]/g, '').slice(0, 9);
+    qSilbiIn.value = digits ? Number(digits).toLocaleString('ko-KR') : '';
+    renderInput();
+  });
   /* 한 줄 입력 — 할인율 알약 · 직접% 입력 */
   $$('#qRate .rp[data-rate]').forEach(b => b.onclick = () => {
     st.lp = true; st.lpAuto = false; st.lpMute = false;
@@ -3788,27 +3944,34 @@ const SEED_RAW = [
     const txt = q.value.trim();
     if (!txt) { q.focus(); return; }
     const r = quickState();
+    const sbAbleQ = !st.income && st.m === SB_CAT && st.s === SB_SUB;
     /* v3.10: 금액이 없거나 애매하면 조용히 저장하지 않고 정식 입력에서 금액 확인 */
     if (!r.amount || r.needConfirm) {
       r.lp = !!(st.lp && !st.income);
+      r.sb = sbAbleQ && !!st.sb;
+      r.silbi = r.sb ? qSilbiVal() : 0;
       openForm(r);
       return;
     }
     const lp = r.lp;
     const raw = r.amount;
     const rate = lpRateOk(r.rate) ? r.rate : LP_DEF;
-    const amt = lp ? lpNet(raw, rate) : raw;
+    const afterLp = lp ? lpNet(raw, rate) : raw;
+    /* v3.25: 실비 보상 차감 — 병원/약국 지출이고 토글이 켜져 있을 때만 */
+    const silbi = (sbAbleQ && st.sb) ? qSilbiVal() : 0;
+    const amt = silbi > 0 ? sbNet(afterLp, silbi) : afterLp;
     const e = {
       id: uid(), d: state.mo + '-' + pad(state.day), t: r.name || '지출', m: st.income ? '' : st.m, s: st.s,
       a: amt, kind: st.income ? '수입' : '지출', fx: st.income ? 0 : (st.fx ? 1 : 0), es: st.income ? 0 : (st.es ? 1 : 0),
-      by: store.settings.me, memo: lp ? lpMemo('', raw, rate) : '', up: Date.now(), del: 0, ex: 0
+      by: store.settings.me, memo: payMemo('', raw, lp ? rate : 0, silbi), up: Date.now(), del: 0, ex: 0
     };
     const ne = normEntry(e);
     entries.push(ne);
     rememberHist(ne);
     saveStore();
     q.value = ''; st.typed = false; st.amount = 0; st.lp = false; st.lpAuto = false; st.lpMute = false;
-    st.rate = LP_DEF; st.rateFromText = 0;
+    st.rate = LP_DEF; st.rateFromText = 0; st.sb = false;
+    const qsb = $('#qSilbi'); if (qsb) qsb.value = '';
     renderInput();
     renderAll();
     toast(num(amt) + '원 기록했어요');
@@ -3942,7 +4105,7 @@ const SEED_RAW = [
   }
 
   /* ══════════════════ 정식 입력 폼 ══════════════════ */
-  const fs = { id: null, type: '지출', m: '식비', s: '장보기', fx: 0, es: 1, by: '아내', date: TODAY, catManual: false, lp: 0, rate: LP_DEF };
+  const fs = { id: null, type: '지출', m: '식비', s: '장보기', fx: 0, es: 1, by: '아내', date: TODAY, catManual: false, lp: 0, rate: LP_DEF, sb: 0 };
 
   /* ══════════════════ 이력 자동완성 (첫 글자) ══════════════════ */
   function hideSugg(sel) {
@@ -4108,9 +4271,48 @@ const SEED_RAW = [
       const din = $('#lpDir');
       if (din && !lpTyping) { din.value = ''; lpSizeDin(din); }
     }
+    /* v3.25: 병원/약국 실비 보상 차감 — 지출 & 건강/의료 › 병원/약국일 때만 보입니다 */
+    const sbAble = sbEligible(fs.m, fs.s, fs.type);
+    const sbOn = sbAble && fs.sb === 1;
+    const wrap = $('#sbWrap');
+    if (wrap) wrap.classList.toggle('off', !sbAble);
+    const tg = $('#sbToggle');
+    if (tg) { tg.classList.toggle('on', sbOn); tg.setAttribute('aria-pressed', sbOn ? 'true' : 'false'); }
+    const panel = $('#sbPanel');
+    if (panel) panel.classList.toggle('off', !sbOn);
+    const afterLp = on ? lpNet(raw, rate) : raw;
+    const silbi = sbOn ? sbInputVal() : 0;
+    const final = silbi > 0 ? sbNet(afterLp, silbi) : afterLp;
+    if (sbOn) {
+      const $sbNet = $('#sbNet');
+      if ($sbNet) $sbNet.textContent = (raw || silbi) ? num(final) + '원' : '—';
+      const $sbCut = $('#sbCut');
+      if ($sbCut) $sbCut.textContent = (raw && silbi > 0) ? '(-' + num(Math.min(silbi, afterLp)) + '원)' : '';
+    }
+    const lb = $('#lpNetLb');
+    if (lb) lb.textContent = (sbOn && silbi > 0) ? '할인 후' : '저장';
     const base = fs.id ? '수정하기' : '등록하기';
-    $('#fSave').textContent = on && raw ? num(lpNet(raw, rate)) + '원 ' + base : base;
+    const cutOn = (sbOn && silbi > 0) || on;
+    $('#fSave').textContent = (raw && cutOn) ? num(final) + '원 ' + base : base;
   }
+  /* v3.25: 실비 보상 차감 토글 · 실비 보상금 입력 */
+  function sbInputVal() {
+    const el = $('#fSilbi');
+    return el ? (Number(String(el.value || '').replace(/[^\d]/g, '')) || 0) : 0;
+  }
+  const sbToggleEl = $('#sbToggle');
+  if (sbToggleEl) sbToggleEl.onclick = () => {
+    if (!sbEligible(fs.m, fs.s, fs.type)) return;
+    fs.sb = fs.sb === 1 ? 0 : 1;
+    lpPaint();
+    if (fs.sb === 1) { const el = $('#fSilbi'); if (el) el.focus(); }
+  };
+  const fSilbiEl = $('#fSilbi');
+  if (fSilbiEl) fSilbiEl.addEventListener('input', () => {
+    const digits = fSilbiEl.value.replace(/[^\d]/g, '').slice(0, 9);
+    fSilbiEl.value = digits ? Number(digits).toLocaleString('ko-KR') : '';
+    lpPaint();
+  });
   /* 정식 입력 — 할인율 알약 · 직접% 입력 */
   $$('#lpRate .rp[data-rate]').forEach(b => b.onclick = () => {
     lpTyping = false;
@@ -4193,15 +4395,16 @@ const SEED_RAW = [
       fs.by = editEntry.by;
       fs.date = editEntry.d;
       fs.catManual = false;
-      /* v3.17→v3.19: 지역화폐로 담은 항목은 원금으로 되돌려 보여 주고, 할인율도 그대로 되살립니다 */
-      const mm = String(editEntry.memo || '').match(LP_MEMO_RE);
-      fs.lp = mm ? 1 : 0;
-      fs.rate = mm && lpRateOk(Number(mm[2])) ? Number(mm[2]) : LP_DEF;
-      $('#fAmount').value = mm ? num(Number(mm[1].replace(/,/g, ''))) : num(editEntry.a);
+      /* v3.17→v3.19: 지역화폐로 담은 항목은 원금으로 되돌려 보여 주고, 할인율도 그대로 되살립니다
+         v3.25: 실비로 차감한 항목은 결제 금액·실비·토글을 함께 되살립니다 */
+      const pr = payRestore(editEntry);
+      fs.lp = pr.lp ? 1 : 0;
+      fs.rate = pr.rate;
+      fs.sb = (pr.silbi > 0 && sbEligible(fs.m, fs.s, fs.type)) ? 1 : 0;
+      $('#fAmount').value = pr.raw ? num(pr.raw) : '';
+      $('#fSilbi').value = pr.silbi > 0 ? num(pr.silbi) : '';
       $('#fName').value = editEntry.t;
-      $('#fMemo').value = mm
-        ? String(editEntry.memo).replace(new RegExp(LP_MEMO_RE.source, 'g'), ' ').replace(/\s+/g, ' ').replace(/^[\s·,]+|[\s·,]+$/g, '').trim()
-        : (editEntry.memo || '');
+      $('#fMemo').value = pr.base;
     } else {
       fs.id = null;
       const r = pre || null;
@@ -4221,10 +4424,13 @@ const SEED_RAW = [
       fs.by = store.settings.me;
       fs.date = state.mo + '-' + pad(state.day);
       fs.catManual = false;
-      /* v3.17→v3.19: 한 줄 입력에서 지역화폐로 담았으면 정식 입력에서도 할인율까지 그대로 켜 둡니다. */
+      /* v3.17→v3.19: 한 줄 입력에서 지역화폐로 담았으면 정식 입력에서도 할인율까지 그대로 켜 둡니다.
+         v3.25: 한 줄 입력에서 실비를 켜 두었으면 토글과 금액도 그대로 이어받습니다. */
       fs.lp = r && r.lp ? 1 : 0;
       fs.rate = r && lpRateOk(Number(r.rate)) ? Number(r.rate) : LP_DEF;
+      fs.sb = (r && r.sb && sbEligible(fs.m, fs.s, fs.type)) ? 1 : 0;
       $('#fAmount').value = r && r.amount ? num(r.amount) : '';
+      $('#fSilbi').value = (fs.sb && r && r.silbi) ? num(r.silbi) : '';
       $('#fName').value = r && r.name ? r.name : '';
       $('#fMemo').value = '';
     }
@@ -4240,9 +4446,12 @@ const SEED_RAW = [
     if (!raw) { $('#fAmount').focus(); return false; }
     const lp = fs.type === '지출' && fs.lp === 1;
     const rate = lpRateOf();
-    const amount = lp ? lpNet(raw, rate) : raw;
+    const afterLp = lp ? lpNet(raw, rate) : raw;
+    /* v3.25: 병원/약국 지출일 때만 실비 차감 — 최종 금액은 0원 아래로 내려가지 않습니다 */
+    const silbi = (sbEligible(fs.m, fs.s, fs.type) && fs.sb === 1) ? sbInputVal() : 0;
+    const amount = silbi > 0 ? sbNet(afterLp, silbi) : afterLp;
     const name = $('#fName').value.trim() || fs.s;
-    const memo = lp ? lpMemo($('#fMemo').value.trim(), raw, rate) : $('#fMemo').value.trim();
+    const memo = payMemo($('#fMemo').value.trim(), raw, lp ? rate : 0, silbi);
     if (fs.id) {
       const e = entries.find(x => x.id === fs.id);
       if (e) {
@@ -4338,6 +4547,8 @@ const SEED_RAW = [
     const r = classify(sp.text || txt);
     r.lp = sp.lp;
     r.rate = sp.rate || st.rate;
+    r.sb = !r.income && r.m === SB_CAT && r.s === SB_SUB && !!st.sb;
+    r.silbi = r.sb ? qSilbiVal() : 0;
     openForm(r);
   };
   $('#addBtn').onclick = openFormFromBar;
@@ -5283,7 +5494,7 @@ const SEED_RAW = [
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-    navigator.serviceWorker.register('sw.js?v=27').then(reg => {
+    navigator.serviceWorker.register('sw.js?v=28').then(reg => {
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;
         if (!w) return;
