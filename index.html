@@ -1191,6 +1191,84 @@
   .qsb .qres .tick{width:12px;height:12px;border-radius:50%;background:var(--sbi);color:#fff;display:grid;place-items:center;font-size:8px;font-weight:800}
   .qsb .qres b{font-size:11px;font-weight:800;color:var(--sbi-ink);letter-spacing:-.03em}
 
+  /* ══════════ v3.28: 내역 검색 (1안 — 헤더 돋보기 → 전용 검색 시트) ══════════ */
+  .topbar .srchbtn{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#5A6675;flex:none;position:relative}
+  .topbar .srchbtn::after{content:'';position:absolute;inset:-5px -3px}
+  .topbar .srchbtn:active{background:#EAEEF3}
+  .topbar .srchbtn.on{background:linear-gradient(180deg,#EFF5FF,#E4EFFF);color:var(--blue-dk);box-shadow:inset 0 0 0 1px rgba(49,130,246,.13)}
+  /* v3.28: 헤더에 돋보기가 들어가도 360~430 폭에서 글자가 안 잘리게 날짜칸·간격을 살짝 줄입니다 */
+  .topbar{gap:5px}
+  .month button{width:28px}
+  .month .val{font-size:20px;min-width:84px}
+  .addbtn,.gear{flex:none}
+  @media (max-width:400px){
+    .sync{padding:0 7px 0 6px;gap:4px}
+    .sync #syncPillText{font-size:9.5px}
+    .sync .sd{font-size:9px}
+  }
+  @media (max-width:380px){
+    .topbar{gap:4px}
+    .month button{width:26px}
+    .month .val{font-size:19px;min-width:80px}
+    .addbtn,.gear{width:32px;height:32px}
+    .topbar .srchbtn{width:32px;height:32px}
+    .sync .sd{display:none}
+    .sync #syncPillText{max-width:72px}
+  }
+
+  .sheet.search{height:auto;max-height:min(92dvh,calc(var(--vvh, 100dvh) - 16px))}
+  .sshead{display:flex;align-items:center;gap:7px;padding:4px 12px 9px 14px;flex:none}
+  .ssfield{flex:1;min-width:0;height:40px;border-radius:12px;background:#F2F4F7;display:flex;align-items:center;gap:6px;padding:0 6px 0 11px;transition:background .15s, box-shadow .15s}
+  .ssfield .ic{color:#AEB7C2;display:grid;place-items:center;flex:none}
+  .ssfield input{flex:1;min-width:0;height:100%;font-size:13px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+  .ssfield input::placeholder{color:#AEB7C2;font-weight:500}
+  .ssfield.focus{background:#fff;box-shadow:inset 0 0 0 1.5px var(--blue), 0 2px 10px rgba(49,130,246,.12)}
+  .ssfield.focus .ic{color:var(--blue)}
+  .ssfield .ssclr{width:22px;height:22px;border-radius:50%;background:#C4CCD6;color:#fff;display:none;place-items:center;flex:none}
+  .ssfield.has .ssclr{display:grid}
+  .ssfield .ssclr svg{width:9px;height:9px;display:block}
+  .sshead .close{font-size:11px;color:var(--ink3);font-weight:700;flex:none;padding:8px 2px 8px 5px}
+
+  .ssfilters{display:flex;flex-direction:column;gap:6px;padding:0 14px 7px;flex:none}
+  .ssrow{display:flex;align-items:center;gap:8px}
+  .ssrow .ssl{width:25px;flex:none;font-size:10px;font-weight:700;color:var(--ink3);letter-spacing:-.01em}
+  .ssseg{flex:1;display:flex;gap:3px;background:#F2F4F7;border-radius:9px;padding:3px}
+  .ssseg button{flex:1;height:27px;border-radius:7px;font-size:10.5px;font-weight:700;color:var(--ink3);letter-spacing:-.02em;white-space:nowrap}
+  .ssseg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.09)}
+  .schips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding:1px 14px 2px;margin:0 -14px;
+    -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent 100%);
+    mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent 100%)}
+  .schips::-webkit-scrollbar{display:none}
+  .schips .cchip{flex:none;display:inline-flex;align-items:center;gap:4px;height:27px;padding:0 9px;border-radius:8px;background:#fff;border:1px solid #E3E8EF;font-size:10.5px;font-weight:600;color:var(--ink2);white-space:nowrap}
+  .schips .cchip i{width:6px;height:6px;border-radius:2px;display:block;flex:none}
+  .schips .cchip.on{background:var(--blue-soft);border-color:#BCD6FB;color:var(--blue-dk);font-weight:800}
+
+  .sssum{display:flex;align-items:baseline;gap:5px;margin:0 14px 7px;padding:8px 10px;border-radius:10px;background:#F7F9FC;flex:none;font-size:10px;font-weight:600;color:var(--ink3);letter-spacing:-.01em}
+  .sssum .n{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.03em}
+  .sssum .r{margin-left:auto;display:flex;align-items:baseline;gap:3px;font-size:10px;font-weight:700;white-space:nowrap}
+  .sssum .r b{font-size:11.5px;font-weight:800;letter-spacing:-.03em}
+  .sssum .r .sep{color:#C9D1DA;margin:0 1px}
+  .sssum .exp{color:var(--red)} .sssum .inc{color:var(--blue)}
+
+  .sslist{flex:1 1 auto;min-height:0;overflow-y:auto;padding:4px 12px 14px;border-top:1px solid var(--line);scrollbar-width:none}
+  .sslist::-webkit-scrollbar{display:none}
+  .ssres{padding:8px 4px;align-items:center}
+  .ssres .dd{width:31px;font-size:9.5px}
+  .ssres .dn2{font-size:12px;display:block;line-height:1.35}
+  .ssres .ds{font-size:9.5px;margin-top:2px}
+  .sscat{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .ssres .da{font-size:12px;margin-left:auto;white-space:nowrap}
+  .ssres .who,.ssres .tag{flex:none}
+  .ssres .tag{padding:1px 4px}
+  mark.hl{background:#DCEAFF;color:#1B5FC9;border-radius:3px;padding:0 1px;font-weight:800}
+
+  .ssguide{padding:44px 14px 20px;text-align:center}
+  .ssguide .gico{width:44px;height:44px;border-radius:14px;background:#EAF2FF;color:var(--blue);display:grid;place-items:center;margin:0 auto 10px}
+  .ssguide b{display:block;font-size:12.5px;font-weight:700;color:var(--ink2);letter-spacing:-.02em}
+  .ssguide span{display:block;margin-top:4px;font-size:10.5px;font-weight:600;color:var(--ink3)}
+  .ssempty{padding:36px 10px;text-align:center;font-size:11px;font-weight:600;color:#AEB7C2;line-height:1.65}
+  .ssempty b{display:block;font-size:12px;font-weight:700;color:var(--ink2)}
+
 </style>
 </head>
 <body>
@@ -1202,6 +1280,9 @@
       <button id="nextMo" aria-label="다음 달">›</button>
     </div>
     <button class="sync" id="syncPill" aria-label="공유 설정 열기"><i></i><span id="syncPillText">남편과 공유</span> <span class="sd" id="syncPillSub">· 준비 중</span></button>
+    <button class="srchbtn" id="searchBtn" aria-label="내역 검색">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    </button>
     <button class="addbtn" id="addBtn" aria-label="가계부 등록">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
     </button>
@@ -1465,6 +1546,31 @@
     <div class="dlist" id="cutList"></div>
   </div>
 
+  <div class="sheet search" id="searchSheet" role="dialog" aria-label="내역 검색">
+    <div class="grab"></div>
+    <div class="sshead">
+      <div class="ssfield" id="ssField">
+        <span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+        <input id="ssInput" placeholder="이름·분류·메모·금액 검색" autocomplete="off" enterkeyhint="search" autocapitalize="off" aria-label="내역 검색어">
+        <button type="button" class="ssclr" id="ssClear" aria-label="검색어 지우기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <button class="close" id="closeSearch">닫기</button>
+    </div>
+    <div class="ssfilters">
+      <div class="ssrow" id="ssPeriod">
+        <span class="ssl">기간</span>
+        <div class="ssseg"><button type="button" data-v="1">이번 달</button><button type="button" data-v="3">최근 3개월</button><button type="button" data-v="all" class="on">전체</button></div>
+      </div>
+      <div class="ssrow" id="ssKind">
+        <span class="ssl">구분</span>
+        <div class="ssseg"><button type="button" data-v="all" class="on">전체</button><button type="button" data-v="지출">지출</button><button type="button" data-v="수입">수입</button></div>
+      </div>
+      <div class="schips" id="ssCats"></div>
+    </div>
+    <div class="sssum" id="ssSum"></div>
+    <div class="dlist sslist" id="ssList"></div>
+  </div>
+
   <div class="sheet settings" id="settingsSheet">
     <div class="grab"></div>
     <div class="sh"><b>설정</b><button class="close" id="closeSettings">닫기</button></div>
@@ -1510,7 +1616,7 @@
 
       <div class="sgroup">
         <div class="gt">앱</div>
-        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.27</span></div>
+        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.28</span></div>
         <div class="srow"><span class="sl">홈 화면</span><span class="sv" id="homeHint">Safari 공유 → 홈 화면에 추가</span></div>
         <div class="snote">앱은 오프라인에서도 열리고, 기록은 이 기기에 먼저 저장된 뒤 공유가 켜져 있으면 남편 폰과 맞춰집니다.</div>
       </div>
@@ -1822,7 +1928,7 @@ const SEED_RAW = [
   const V2_SYNC_KEY = 'woorijip-gagebu-v2-sync';
   const OLD_KEY = 'woorijip-gagebu-v1';
   const OLD_SYNC_KEY = 'woorijip-gagebu-sync';
-  const APP_VERSION = 'v3.27';
+  const APP_VERSION = 'v3.28';
   /* v3.20: 안드로이드 여부 — 권한 안내 문구·키보드 문구를 플랫폼에 맞게 */
   const ANDROID = /Android/i.test(navigator.userAgent || '');
 
@@ -3397,6 +3503,210 @@ const SEED_RAW = [
     });
   }
 
+  /* ══════════════════ v3.28: 내역 검색 시트 (1안 · 헤더 돋보기 → 전용 검색 시트) ══════════════════ */
+  /* 검색 대상: 이름 + 대분류 + 소분류 + 메모 + 금액 숫자(쉼표를 지운 숫자 토큰은 저장 금액과도 맞춤)
+     여러 낱말은 AND · 기간(이번 달/최근 3개월/전체) · 구분(전체/지출/수입) · 분류 칩 · 날짜 내림차순·같은 날 금액 내림차순 */
+  const SS_MO3 = lastNMonths(CUR_MO, 3)[0];
+  const SS_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+  const ssState = { period: 'all', kind: 'all', cat: '' };
+  let ssBack = false; /* 검색 결과에서 항목 수정을 열었을 때 저장·닫기 뒤 검색 시트로 돌아가기 */
+
+  function ssTokens(q) {
+    const s = String(q || '').trim().toLowerCase().replace(/,/g, '');
+    return s ? s.split(/\s+/).filter(Boolean) : [];
+  }
+  function ssHay(e) {
+    const base = [e.t, e.kind === '수입' ? '' : e.m, e.s, e.memo || ''].join(' ').toLowerCase();
+    /* 쉼표를 지운 검색어가 메모의 금액(`실비 -5,600원`)과도 맞도록 쉼표 없는 사본도 둠 */
+    return base + ' ' + base.replace(/,/g, '');
+  }
+  function ssHit(e, toks) {
+    if (!toks.length) return true;
+    const h = ssHay(e), a = String(e.a);
+    for (let i = 0; i < toks.length; i++) {
+      const t = toks[i];
+      let ok = h.indexOf(t) >= 0;
+      /* 숫자만 입력하거나 쉼표 포함 금액(39000 · 45,000)은 저장 금액과도 맞춰 봅니다 */
+      if (!ok && /^\d+$/.test(t) && a.indexOf(t) >= 0) ok = true;
+      if (!ok) return false;
+    }
+    return true;
+  }
+  function ssHl(text, toks) {
+    text = String(text == null ? '' : text);
+    if (!toks || !toks.length) return esc(text);
+    const low = text.toLowerCase();
+    let out = '', i = 0;
+    while (i < text.length) {
+      let best = -1, bl = 0;
+      for (let k = 0; k < toks.length; k++) {
+        const t = toks[k], p = low.indexOf(t, i);
+        if (p >= 0 && (best < 0 || p < best || (p === best && t.length > bl))) { best = p; bl = t.length; }
+      }
+      if (best < 0) { out += esc(text.slice(i)); break; }
+      out += esc(text.slice(i, best)) + '<mark class="hl">' + esc(text.slice(best, best + bl)) + '</mark>';
+      i = best + bl;
+    }
+    return out;
+  }
+  function ssTags(e) {
+    if (e.kind === '수입') return '';
+    return (e.fx ? '<span class="tag fx">고정</span>' : '') + (e.es ? '<span class="tag es">필수</span>' : '<span class="tag op">선택</span>');
+  }
+  /* 숫자 검색이 금액과 맞았을 때 금액도 파랗게 강조 */
+  function ssAmtHTML(e, toks) {
+    const plain = String(e.a);
+    const hitAmt = (toks || []).some(t => /^\d+$/.test(t) && plain.indexOf(t) >= 0);
+    const s = num(e.a) + '원';
+    return hitAmt ? '<mark class="hl">' + esc(s) + '</mark>' : esc(s);
+  }
+  /* 분류 칩 — 지출/전체는 대분류 12개(건수 많은 순), 수입은 수입 분류 4개 */
+  function ssCatList() {
+    if (ssState.kind === '수입') return INCOME.map(k => ({ k: k, label: k, color: '' }));
+    const cnt = {};
+    live().forEach(e => { if (e.kind === '지출' && e.m) cnt[e.m] = (cnt[e.m] || 0) + 1; });
+    return CATS.map(c => c.k)
+      .sort((a, b) => (cnt[b] || 0) - (cnt[a] || 0) || MI.indexOf(a) - MI.indexOf(b))
+      .map(k => ({ k: k, label: k, color: pal[catIx(k)] }));
+  }
+  function ssBuildCats() {
+    const el = $('#ssCats');
+    const list = ssCatList();
+    if (ssState.cat && !list.some(x => x.k === ssState.cat)) ssState.cat = '';
+    const chip = (v, label, color) => {
+      const on = (ssState.cat || '') === v;
+      return '<button type="button" class="cchip' + (on ? ' on' : '') + '" data-v="' + esc(v) + '" aria-pressed="' + (on ? 'true' : 'false') + '">'
+        + (color ? '<i style="background:' + color + '"></i>' : '') + esc(label) + '</button>';
+    };
+    el.innerHTML = chip('', '전체', '') + list.map(x => chip(x.k, x.label, x.color)).join('');
+    $$('#ssCats .cchip').forEach(c => c.onclick = () => {
+      ssState.cat = c.dataset.v || '';
+      ssPaintCats();
+      renderSearch();
+      $('#ssList').scrollTop = 0;
+    });
+  }
+  function ssPaintCats() {
+    $$('#ssCats .cchip').forEach(c => {
+      const on = (c.dataset.v || '') === (ssState.cat || '');
+      c.classList.toggle('on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function ssPaintSeg(sel) {
+    $$(sel + ' .ssseg button').forEach(b => {
+      const on = (sel === '#ssPeriod' ? ssState.period : ssState.kind) === b.dataset.v;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function ssResults() {
+    const toks = ssTokens($('#ssInput').value);
+    const arr = live().filter(e => {
+      const mo = e.d.slice(0, 7);
+      if (ssState.period === '1' && mo !== CUR_MO) return false;
+      if (ssState.period === '3' && mo < SS_MO3) return false;
+      if (ssState.kind !== 'all' && e.kind !== ssState.kind) return false;
+      if (ssState.cat) {
+        if (INCOME.indexOf(ssState.cat) >= 0) { if (e.kind !== '수입' || e.s !== ssState.cat) return false; }
+        else if (e.kind !== '지출' || e.m !== ssState.cat) return false;
+      }
+      return ssHit(e, toks);
+    });
+    return arr.sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : b.a - a.a));
+  }
+  function ssPaintField() {
+    const f = $('#ssField'), q = $('#ssInput').value.trim();
+    f.classList.toggle('focus', document.activeElement === $('#ssInput') || !!q);
+    f.classList.toggle('has', !!q);
+  }
+  function renderSearch() {
+    ssPaintField();
+    const q = $('#ssInput').value.trim(), toks = ssTokens(q);
+    const sumEl = $('#ssSum'), listEl = $('#ssList');
+    if (!q) {
+      sumEl.style.display = 'none';
+      const fl = ssState.cat ? ' · ' + esc(ssState.cat) : (ssState.kind !== 'all' ? ' · ' + esc(ssState.kind) : '');
+      listEl.innerHTML = '<div class="ssguide"><div class="gico">' + SS_SVG + '</div>'
+        + '<b>이름·분류·메모·금액으로 내역을 찾아요</b>'
+        + '<span>예: 약국 · 카페 · 장보기 · 39000' + fl + '</span></div>';
+      return;
+    }
+    const arr = ssResults();
+    let exp = 0, inc = 0;
+    arr.forEach(e => { if (e.kind === '수입') inc += e.a; else exp += e.a; });
+    sumEl.style.display = '';
+    let right = '';
+    if (exp) right += '<span>지출</span><b class="exp">' + num(exp) + '원</b>';
+    if (exp && inc) right += '<span class="sep">·</span>';
+    if (inc) right += '<span>수입</span><b class="inc">' + num(inc) + '원</b>';
+    sumEl.innerHTML = '<b class="n">' + arr.length + '건</b><span>‘' + esc(q) + '’ 검색 결과</span><span class="r">' + right + '</span>';
+    if (!arr.length) {
+      listEl.innerHTML = '<div class="ssempty"><b>‘' + esc(q) + '’에 맞는 내역이 없어요</b>다른 낱말이나 기간·구분으로 찾아보세요</div>';
+      return;
+    }
+    listEl.innerHTML = arr.map(e => {
+      const isInc = e.kind === '수입';
+      const mm = Number(e.d.slice(5, 7)), dd = e.d.slice(8, 10);
+      return '<button type="button" class="drow ssres" data-id="' + esc(e.id) + '">'
+        + '<span class="dd">' + mm + '.' + dd + '</span>'
+        + '<span class="db"><span class="dn2">' + ssHl(e.t, toks) + '</span>'
+        + '<span class="ds"><span class="sscat">' + (isInc ? '수입 › ' + ssHl(e.s, toks) : ssHl(e.m, toks) + ' › ' + ssHl(e.s, toks)) + '</span>'
+        + '<span class="who ' + (e.by === '아내' ? 'w' : 'h') + '">' + e.by + '</span>' + ssTags(e) + '</span></span>'
+        + '<span class="da ' + (isInc ? 'inc' : 'exp') + '">' + (isInc ? '+' : '') + ssAmtHTML(e, toks) + '</span></button>';
+    }).join('');
+    $$('#ssList .ssres').forEach(b => b.onclick = () => {
+      const e = entries.find(x => x.id === b.dataset.id);
+      if (!e) return;
+      ssBack = true;
+      closeSheets();
+      openForm(null, e);
+    });
+  }
+  function ssPaintAll() {
+    ssBuildCats();
+    ssPaintSeg('#ssPeriod');
+    ssPaintSeg('#ssKind');
+    renderSearch();
+  }
+  function openSearchSheet() {
+    ssBack = false;
+    ssPaintAll();
+    showSheet('#searchSheet');
+    setTimeout(() => { try { $('#ssInput').focus(); } catch (e) { } }, 60);
+  }
+  function ssBackToSearch() {
+    if (!ssBack) return;
+    ssBack = false;
+    ssPaintAll();
+    showSheet('#searchSheet');
+  }
+  function ssCloseOrBack() {
+    /* 항목 수정을 검색에서 열었으면 닫을 때 검색 결과로 돌아갑니다 */
+    closeSheets();
+    ssBackToSearch();
+  }
+  $('#searchBtn').onclick = openSearchSheet;
+  $('#closeSearch').onclick = closeSheets;
+  $('#ssClear').onclick = () => { $('#ssInput').value = ''; renderSearch(); try { $('#ssInput').focus(); } catch (e) { } };
+  $('#ssInput').addEventListener('input', renderSearch);
+  $('#ssInput').addEventListener('focus', ssPaintField);
+  $('#ssInput').addEventListener('blur', () => setTimeout(ssPaintField, 30));
+  $$('#ssPeriod .ssseg button').forEach(b => b.onclick = () => {
+    ssState.period = b.dataset.v;
+    ssPaintSeg('#ssPeriod');
+    renderSearch();
+    $('#ssList').scrollTop = 0;
+  });
+  $$('#ssKind .ssseg button').forEach(b => b.onclick = () => {
+    if (ssState.kind === b.dataset.v) return;
+    ssState.kind = b.dataset.v;
+    ssPaintSeg('#ssKind');
+    ssBuildCats();
+    renderSearch();
+    $('#ssList').scrollTop = 0;
+  });
+
   /* ══════════════════ 시트 공통 ══════════════════ */
   /* v3.20: 안드로이드 뒤로가기(제스처 포함)로 앱이 꺼지지 않고 열린 시트가 닫히게 — 시트를 열 때 히스토리를 한 칸 쌓습니다 */
   let sheetHist = 0, sheetHistTimer = null;
@@ -3404,16 +3714,20 @@ const SEED_RAW = [
     if (sheetHist) return;
     try { history.pushState({ gbSheet: 1 }, ''); sheetHist = 1; } catch (e) { }
   }
-  const SHEET_SELS = ['#drillSheet', '#cutSheet', '#pickSheet', '#formSheet', '#settingsSheet', '#importSheet', '#pasteSheet', '#favSheet', '#favForm'];
+  const SHEET_SELS = ['#drillSheet', '#cutSheet', '#searchSheet', '#pickSheet', '#formSheet', '#settingsSheet', '#importSheet', '#pasteSheet', '#favSheet', '#favForm'];
   function showSheet(sel) {
     SHEET_SELS.forEach(s => { if (s !== sel) $(s).classList.remove('on'); });
     $(sel).classList.add('on');
     $('#scrim').classList.add('on');
+    const sb = $('#searchBtn');
+    if (sb) sb.classList.toggle('on', sel === '#searchSheet');
     pushSheetHist();
   }
   function closeSheets(skipHist) {
     SHEET_SELS.forEach(s => $(s).classList.remove('on'));
     $('#scrim').classList.remove('on');
+    const sb = $('#searchBtn');
+    if (sb) sb.classList.remove('on');
     if (sheetHist && !skipHist) {
       /* 바로 다른 시트를 열면(시트→시트 이동) 뒤로가기를 쌓지 않습니다 */
       clearTimeout(sheetHistTimer);
@@ -3426,8 +3740,11 @@ const SEED_RAW = [
   }
   window.addEventListener('popstate', () => {
     if (!sheetHist) return;
+    const fromSearch = ssBack && $('#formSheet').classList.contains('on');
     sheetHist = 0;
     closeSheets(true);
+    /* 검색 결과에서 연 항목 수정을 뒤로가기로 닫으면 검색 결과로 돌아갑니다 */
+    if (fromSearch) ssBackToSearch();
   });
 
   let toastTimer = null, toastUndoFn = null;
@@ -4579,6 +4896,7 @@ const SEED_RAW = [
     state.all = false;
     renderAll();
     $('#scroll').scrollTop = 0;
+    ssBackToSearch();
     return true;
   }
 
@@ -4636,8 +4954,9 @@ const SEED_RAW = [
     const e = entries.find(x => x.id === fs.id);
     closeSheets();
     if (e) deleteEntry(e);
+    ssBackToSearch();
   };
-  $('#closeForm').onclick = closeSheets;
+  $('#closeForm').onclick = ssCloseOrBack;
   const openFormFromBar = () => {
     const txt = q.value.trim();
     if (!txt) { openForm(null); return; }
@@ -4690,7 +5009,7 @@ const SEED_RAW = [
   $('#prevMo').onclick = () => setMonth(prevMonthKey(state.mo));
   $('#nextMo').onclick = () => setMonth(nextMonthKey(state.mo));
   $('#viewAll').onclick = () => { state.all = !state.all; renderDay(); $('#scroll').scrollTop = 0; };
-  $('#scrim').onclick = closeSheets;
+  $('#scrim').onclick = ssCloseOrBack;
   $('#closePick').onclick = closeSheets;
   $('#closeDrill').onclick = closeSheets;
   $('#closeCut').onclick = closeSheets;
@@ -5593,7 +5912,7 @@ const SEED_RAW = [
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-    navigator.serviceWorker.register('sw.js?v=30').then(reg => {
+    navigator.serviceWorker.register('sw.js?v=31').then(reg => {
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;
         if (!w) return;
@@ -5800,6 +6119,8 @@ const SEED_RAW = [
     favForm: ff,
     favManaging: () => favManaging,
     cutState: () => ({ k: cutK, open: $('#cutSheet').classList.contains('on') }),
+    searchState: () => ({ period: ssState.period, kind: ssState.kind, cat: ssState.cat, q: $('#ssInput').value, open: $('#searchSheet').classList.contains('on'), back: ssBack }),
+    openSearch: openSearchSheet,
     version: APP_VERSION
   };
 
