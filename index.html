@@ -297,6 +297,11 @@
   .cutTop .cutv svg{width:10px;height:10px;display:block}
   /* 줄일 수 있는 돈 내역 시트 */
   .sheet.cut .dhead .badge{background:#FFF3E0;color:#B57709}
+  /* v3.27: 분류 칩을 누르면 그 대분류만 필터 — 맨 앞 '전체' 칩이 기본 선택 */
+  .cutchip{flex:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .12s ease,color .12s ease,border-color .12s ease}
+  .cutchip:active{opacity:.82}
+  .cutchip.on{background:var(--ink);color:#fff;border-color:transparent}
+  .cutchip.on b{color:#fff}
   /* 이름이 길어도 금액 문지 않게 한 줄 말줄임 (span 인라인은 ellipsis 가 안 먹어 블록으로) */
   .cutrow .dn2{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .cutnote{padding:0 16px 8px;flex:none;font-size:9.5px;font-weight:600;color:var(--ink3);letter-spacing:-.01em;line-height:1.45;word-break:keep-all}
@@ -1505,7 +1510,7 @@
 
       <div class="sgroup">
         <div class="gt">앱</div>
-        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.26</span></div>
+        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.27</span></div>
         <div class="srow"><span class="sl">홈 화면</span><span class="sv" id="homeHint">Safari 공유 → 홈 화면에 추가</span></div>
         <div class="snote">앱은 오프라인에서도 열리고, 기록은 이 기기에 먼저 저장된 뒤 공유가 켜져 있으면 남편 폰과 맞춰집니다.</div>
       </div>
@@ -1817,7 +1822,7 @@ const SEED_RAW = [
   const V2_SYNC_KEY = 'woorijip-gagebu-v2-sync';
   const OLD_KEY = 'woorijip-gagebu-v1';
   const OLD_SYNC_KEY = 'woorijip-gagebu-sync';
-  const APP_VERSION = 'v3.26';
+  const APP_VERSION = 'v3.27';
   /* v3.20: 안드로이드 여부 — 권한 안내 문구·키보드 문구를 플랫폼에 맞게 */
   const ANDROID = /Android/i.test(navigator.userAgent || '');
 
@@ -3331,9 +3336,12 @@ const SEED_RAW = [
   }
 
   /* ══════════════════ v3.26: 줄일 수 있는 돈 내역 시트 ══════════════════ */
+  /* v3.27: 분류 칩을 누르면 그 대분류만 걸러 보기 — 맨 앞 '전체' 칩이 기본 선택 */
   /* ‘줄일 수 있는 돈’ = 그 달 지출 중 ‘선택’(필수 아님)으로 표시된 항목 전부 */
   const cutItems = mo => expOf(mo).filter(e => !e.es).sort((a, b) => b.d.localeCompare(a.d) || b.a - a.a);
+  let cutK = null; /* v3.27: 고른 대분류 (null = 전체) */
   function openCutSheet() {
+    cutK = null; /* 시트를 새로 열 때는 항상 '전체'로 초기화 */
     drawCutSheet(state.mo);
     showSheet('#cutSheet');
   }
@@ -3342,17 +3350,36 @@ const SEED_RAW = [
     const items = cutItems(mo);
     const total = sum(items.map(e => e.a));
     const ml = Number(mo.slice(5, 7)) + '월';
-    $('#cutMeta').textContent = items.length
-      ? monthLabel(mo) + ' · 선택 지출 ' + items.length + '건 · ' + won(total)
-      : monthLabel(mo) + ' · 내역 없음';
     const byCat = {};
     items.forEach(e => { const k = e.m || '기타'; byCat[k] = (byCat[k] || 0) + e.a; });
     const chips = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
+    /* 골라 둔 분류가 이 달에 더는 없으면(항목 수정 등으로 빠짐) '전체'로 되돌립니다 */
+    if (cutK && !byCat[cutK]) cutK = null;
+    const shown = cutK ? items.filter(e => (e.m || '기타') === cutK) : items;
+    const shownTotal = sum(shown.map(e => e.a));
+    $('#cutMeta').textContent = items.length
+      ? (cutK
+        ? monthLabel(mo) + ' · ' + cutK + ' ' + shown.length + '건 · ' + won(shownTotal)
+        : monthLabel(mo) + ' · 선택 지출 ' + items.length + '건 · ' + won(total))
+      : monthLabel(mo) + ' · 내역 없음';
     const subsEl = $('#cutSubs');
-    subsEl.innerHTML = chips.map(([k, v]) => '<span class="dchip">' + esc(k) + '<b>' + shortWon(v) + '</b></span>').join('');
-    subsEl.style.display = chips.length ? '' : 'none';
+    if (chips.length) {
+      const chipBtn = (k, label, v) => { const on = (cutK || '') === k; return '<button type="button" class="dchip cutchip' + (on ? ' on' : '') + '" data-k="' + esc(k) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(label) + '<b>' + shortWon(v) + '</b></button>'; };
+      subsEl.innerHTML = chipBtn('', '전체', total) + chips.map(([k, v]) => chipBtn(k, k, v)).join('');
+      subsEl.style.display = '';
+    } else {
+      subsEl.innerHTML = '';
+      subsEl.style.display = 'none';
+    }
+    $$('#cutSubs .cutchip').forEach(b => b.onclick = () => {
+      const k = b.dataset.k || null;
+      if (cutK === k) return;
+      cutK = k;
+      drawCutSheet(mo);
+      $('#cutList').scrollTop = 0;
+    });
     $('#cutNote').style.display = items.length ? '' : 'none';
-    $('#cutList').innerHTML = items.length ? items.map(e => {
+    $('#cutList').innerHTML = items.length ? shown.map(e => {
       const dd = e.d.slice(8).replace(/^0/, '');
       return '<button class="drow cutrow" data-id="' + esc(e.id) + '">'
         + '<span class="dd">' + Number(mo.slice(5)) + '.' + dd + '</span>'
@@ -5566,7 +5593,7 @@ const SEED_RAW = [
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-    navigator.serviceWorker.register('sw.js?v=29').then(reg => {
+    navigator.serviceWorker.register('sw.js?v=30').then(reg => {
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;
         if (!w) return;
@@ -5772,6 +5799,7 @@ const SEED_RAW = [
     saveFavForm: saveFavForm,
     favForm: ff,
     favManaging: () => favManaging,
+    cutState: () => ({ k: cutK, open: $('#cutSheet').classList.contains('on') }),
     version: APP_VERSION
   };
 
