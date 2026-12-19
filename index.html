@@ -286,7 +286,23 @@
   .cutTop .cl{font-size:11.5px;font-weight:700;color:#8A6218;letter-spacing:-.02em}
   .cutTop b{margin-left:auto;font-size:17.5px;font-weight:800;color:#E07A00;letter-spacing:-.05em;white-space:nowrap}
   .cutTop b i{font-style:normal;font-size:10px;font-weight:800;margin-left:1px;letter-spacing:0}
-  .cutSub{margin-top:3px;font-size:9px;font-weight:600;color:#B08A45;line-height:1.4;word-break:keep-all}
+  .cutSub{display:block;margin-top:3px;font-size:9px;font-weight:600;color:#B08A45;line-height:1.4;word-break:keep-all}
+  /* v3.26: 줄일 수 있는 돈 — 누르면 선택 지출 내역 시트가 열립니다 */
+  button.cutcard{display:block;width:100%;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .1s ease,filter .1s ease}
+  button.cutcard:active{transform:scale(.992);filter:brightness(.975)}
+  .cutTop .cutv{
+    flex:none;align-self:center;width:20px;height:20px;margin-left:1px;border-radius:50%;
+    background:#FFEFD2;color:#D88A1B;display:grid;place-items:center;
+  }
+  .cutTop .cutv svg{width:10px;height:10px;display:block}
+  /* 줄일 수 있는 돈 내역 시트 */
+  .sheet.cut .dhead .badge{background:#FFF3E0;color:#B57709}
+  /* 이름이 길어도 금액 문지 않게 한 줄 말줄임 (span 인라인은 ellipsis 가 안 먹어 블록으로) */
+  .cutrow .dn2{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cutnote{padding:0 16px 8px;flex:none;font-size:9.5px;font-weight:600;color:var(--ink3);letter-spacing:-.01em;line-height:1.45;word-break:keep-all}
+  .cutempty{padding:30px 10px 26px;line-height:1.55}
+  .cutempty b{display:block;font-size:12px;font-weight:700;color:var(--ink2);letter-spacing:-.02em}
+  .cutempty span{display:block;margin-top:3px;font-size:10px;font-weight:600;color:var(--ink3)}
 
   /* 비교 표 */
   .chead{display:flex;align-items:center;gap:6px;margin-bottom:7px}
@@ -1432,6 +1448,18 @@
     <div class="dlist" id="dList"></div>
   </div>
 
+  <div class="sheet drill cut" id="cutSheet">
+    <div class="grab"></div>
+    <div class="dhead">
+      <div class="badge">선택</div>
+      <div class="dt"><b>줄일 수 있는 돈</b><small id="cutMeta"></small></div>
+      <button class="close" id="closeCut">닫기</button>
+    </div>
+    <div class="dsubs" id="cutSubs"></div>
+    <div class="cutnote" id="cutNote">‘필수’로 표시하지 않은 지출이에요 · 항목을 누르면 수정할 수 있어요</div>
+    <div class="dlist" id="cutList"></div>
+  </div>
+
   <div class="sheet settings" id="settingsSheet">
     <div class="grab"></div>
     <div class="sh"><b>설정</b><button class="close" id="closeSettings">닫기</button></div>
@@ -1477,7 +1505,7 @@
 
       <div class="sgroup">
         <div class="gt">앱</div>
-        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.25</span></div>
+        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.26</span></div>
         <div class="srow"><span class="sl">홈 화면</span><span class="sv" id="homeHint">Safari 공유 → 홈 화면에 추가</span></div>
         <div class="snote">앱은 오프라인에서도 열리고, 기록은 이 기기에 먼저 저장된 뒤 공유가 켜져 있으면 남편 폰과 맞춰집니다.</div>
       </div>
@@ -1789,7 +1817,7 @@ const SEED_RAW = [
   const V2_SYNC_KEY = 'woorijip-gagebu-v2-sync';
   const OLD_KEY = 'woorijip-gagebu-v1';
   const OLD_SYNC_KEY = 'woorijip-gagebu-sync';
-  const APP_VERSION = 'v3.25';
+  const APP_VERSION = 'v3.26';
   /* v3.20: 안드로이드 여부 — 권한 안내 문구·키보드 문구를 플랫폼에 맞게 */
   const ANDROID = /Android/i.test(navigator.userAgent || '');
 
@@ -2705,12 +2733,12 @@ const SEED_RAW = [
       + box('고정비 · 변동비', fP, vP, '', seg('f', fP) + seg('v', vP), '고정', fixed, '변동', variable)
       + box('필수 · 선택', eP, oP, 'amb', seg('e', eP) + seg('o', oP), '필수', ess, '선택', opt)
       + '</div></div>'
-      + '<div class="cutcard" id="cutcard">'
-      + '<div class="cutTop"><span class="cl">줄일 수 있는 돈</span><b>' + num(opt) + '<i>원</i></b></div>'
-      + '<div class="cutSub">' + (opt
+      + '<button type="button" class="cutcard" id="cutcard" aria-haspopup="dialog" aria-label="줄일 수 있는 돈 ' + num(opt) + '원 내역 보기">'
+      + '<span class="cutTop"><span class="cl">줄일 수 있는 돈</span><b>' + num(opt) + '<i>원</i></b><span class="cutv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></span>'
+      + '<span class="cutSub">' + (opt
           ? '선택 지출 ' + oP + '%' + (tops ? ' · ' + tops : '')
           : (t.exp ? ml + '은 선택 지출이 없어요' : ml + ' 지출이 아직 없어요'))
-      + '</div></div>';
+      + '</span></button>';
   }
 
   const isCurMo = mo => mo === CUR_MO;
@@ -3091,6 +3119,9 @@ const SEED_RAW = [
     /* v3.9: 월별 수입·지출 막대 카드 제거 — 첫 카드는 지출 구조입니다 */
     an.innerHTML = renderStruct() + renderVolume() + renderCompare();
     setupMonthScroll();
+    /* v3.26: 줄일 수 있는 돈 박스 → 선택 지출 내역 시트 */
+    const cutBtn = $('#cutcard', an);
+    if (cutBtn) cutBtn.onclick = () => openCutSheet();
     $$('.segr button', an).forEach(b => { if (b.dataset.r) b.onclick = () => { state.range = Number(b.dataset.r); renderAnalysis(); }; });
     /* v3.8: 카테고리별 월 수입·지출 기간 선택 (3개월·6개월·1년·직접) */
     $$('.segr.crng button', an).forEach(b => b.onclick = () => {
@@ -3299,6 +3330,46 @@ const SEED_RAW = [
     });
   }
 
+  /* ══════════════════ v3.26: 줄일 수 있는 돈 내역 시트 ══════════════════ */
+  /* ‘줄일 수 있는 돈’ = 그 달 지출 중 ‘선택’(필수 아님)으로 표시된 항목 전부 */
+  const cutItems = mo => expOf(mo).filter(e => !e.es).sort((a, b) => b.d.localeCompare(a.d) || b.a - a.a);
+  function openCutSheet() {
+    drawCutSheet(state.mo);
+    showSheet('#cutSheet');
+  }
+  function drawCutSheet(mo) {
+    mo = mo || state.mo;
+    const items = cutItems(mo);
+    const total = sum(items.map(e => e.a));
+    const ml = Number(mo.slice(5, 7)) + '월';
+    $('#cutMeta').textContent = items.length
+      ? monthLabel(mo) + ' · 선택 지출 ' + items.length + '건 · ' + won(total)
+      : monthLabel(mo) + ' · 내역 없음';
+    const byCat = {};
+    items.forEach(e => { const k = e.m || '기타'; byCat[k] = (byCat[k] || 0) + e.a; });
+    const chips = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
+    const subsEl = $('#cutSubs');
+    subsEl.innerHTML = chips.map(([k, v]) => '<span class="dchip">' + esc(k) + '<b>' + shortWon(v) + '</b></span>').join('');
+    subsEl.style.display = chips.length ? '' : 'none';
+    $('#cutNote').style.display = items.length ? '' : 'none';
+    $('#cutList').innerHTML = items.length ? items.map(e => {
+      const dd = e.d.slice(8).replace(/^0/, '');
+      return '<button class="drow cutrow" data-id="' + esc(e.id) + '">'
+        + '<span class="dd">' + Number(mo.slice(5)) + '.' + dd + '</span>'
+        + '<span class="db"><span class="dn2">' + esc(e.t) + '</span>'
+        + '<span class="ds">' + esc(e.m || '기타') + ' › ' + esc(subKey(e))
+        + '<span class="who ' + (e.by === '아내' ? 'w' : 'h') + '">' + e.by + '</span>'
+        + '<span class="tag op">선택</span></span></span>'
+        + '<span class="da exp">' + num(e.a) + '원</span>'
+        + '</button>';
+    }).join('') : '<div class="dempty cutempty"><b>' + ml + '에는 선택 지출이 없어요</b>'
+      + '<span>지출을 ‘선택’으로 바꾸면 이 목록에 모여요</span></div>';
+    $$('#cutList .cutrow').forEach(b => b.onclick = () => {
+      const e = entries.find(x => x.id === b.dataset.id);
+      if (e) { closeSheets(); openForm(null, e); }
+    });
+  }
+
   /* ══════════════════ 시트 공통 ══════════════════ */
   /* v3.20: 안드로이드 뒤로가기(제스처 포함)로 앱이 꺼지지 않고 열린 시트가 닫히게 — 시트를 열 때 히스토리를 한 칸 쌓습니다 */
   let sheetHist = 0, sheetHistTimer = null;
@@ -3306,7 +3377,7 @@ const SEED_RAW = [
     if (sheetHist) return;
     try { history.pushState({ gbSheet: 1 }, ''); sheetHist = 1; } catch (e) { }
   }
-  const SHEET_SELS = ['#drillSheet', '#pickSheet', '#formSheet', '#settingsSheet', '#importSheet', '#pasteSheet', '#favSheet', '#favForm'];
+  const SHEET_SELS = ['#drillSheet', '#cutSheet', '#pickSheet', '#formSheet', '#settingsSheet', '#importSheet', '#pasteSheet', '#favSheet', '#favForm'];
   function showSheet(sel) {
     SHEET_SELS.forEach(s => { if (s !== sel) $(s).classList.remove('on'); });
     $(sel).classList.add('on');
@@ -4595,6 +4666,7 @@ const SEED_RAW = [
   $('#scrim').onclick = closeSheets;
   $('#closePick').onclick = closeSheets;
   $('#closeDrill').onclick = closeSheets;
+  $('#closeCut').onclick = closeSheets;
   $$('#seg button').forEach(b => b.onclick = () => {
     selType = b.dataset.type;
     $$('#seg button').forEach(x => x.classList.toggle('on', x === b));
@@ -5494,7 +5566,7 @@ const SEED_RAW = [
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-    navigator.serviceWorker.register('sw.js?v=28').then(reg => {
+    navigator.serviceWorker.register('sw.js?v=29').then(reg => {
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;
         if (!w) return;
