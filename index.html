@@ -1268,6 +1268,20 @@
   .ssempty{padding:36px 10px;text-align:center;font-size:11px;font-weight:600;color:#AEB7C2;line-height:1.65}
   .ssempty b{display:block;font-size:12px;font-weight:700;color:var(--ink2)}
 
+  /* ══════════ v3.31: iOS 숫자 키패드 완료 버튼 · 공유 링크 붙여넣기 ══════════ */
+  .idn{display:none;align-items:center;justify-content:center;flex:none;height:28px;padding:0 9px;border-radius:8px;
+    background:#EAF2FF;color:var(--blue-dk);font-size:10.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .idn.on{display:inline-flex}
+  .idn:active{background:#DCE9FF}
+  .qrate .idn,.lprate .idn{height:23px;padding:0 8px;font-size:10px;border-radius:7px}
+  .qrate .idn{margin-left:auto}
+  .qsb .idn,.sbinrow .idn{height:25px;padding:0 8px;font-size:10px;border-radius:7px}
+  .frow.amt .idn{height:30px;padding:0 10px}
+  /* 정식 입력 직접% 편집 중에는 할인 금액 괄호(-N원)를 잠시 숨겨 완료 버튼과 한 줄에 들어가게 */
+  .lprate #lpDirDone.on ~ .lpsum .cut{display:none}
+  .srow .linkbtn{height:34px;padding:0 12px;border-radius:8px;background:var(--blue);color:#fff;font-size:11px;font-weight:800;letter-spacing:-.02em;flex:none}
+  .srow .linkbtn:active{background:var(--blue-dk)}
+
 </style>
 </head>
 <body>
@@ -1333,11 +1347,13 @@
       <button class="rp" data-rate="10"><b>10%</b><i>화성</i></button>
       <button class="rp" data-rate="8"><b>8%</b><i>오산</i></button>
       <span class="rp dir" id="qDirPill" role="button" tabindex="0" aria-label="직접 할인율 입력"><b>직접</b><span class="dwrap"><input id="qDir" class="din" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="직접 할인율"><span>%</span></span></span>
+      <button type="button" class="idn" id="qDirDone" data-done="qDir">완료</button>
     </div>
     <div class="qsb" id="qSilbiRow">
       <span class="lb">실비 보상금</span>
       <span class="qin"><span class="sgn">-</span><input id="qSilbi" inputmode="numeric" maxlength="9" placeholder="0" autocomplete="off" aria-label="실비 보상금"><span class="u">원</span></span>
       <span class="qres"><span class="tick">✓</span>최종 <b id="qSbNet">—</b></span>
+      <button type="button" class="idn" id="qSilbiDone" data-done="qSilbi">완료</button>
     </div>
     <div class="sugg qsugg" id="qSugg"></div>
   </section>
@@ -1380,6 +1396,7 @@
         <span class="fl">금액</span>
         <input id="fAmount" inputmode="numeric" placeholder="0" autocomplete="off">
         <span class="cur">원</span>
+        <button type="button" class="idn" id="fAmountDone" data-done="fAmount">완료</button>
       </div>
       <div class="lpseg" id="lpSeg">
         <button data-v="0" class="on">일반 결제</button>
@@ -1389,6 +1406,7 @@
         <button class="rp" data-rate="10"><b>10%</b><i>화성</i></button>
         <button class="rp" data-rate="8"><b>8%</b><i>오산</i></button>
         <span class="rp dir" id="lpDirPill" role="button" tabindex="0" aria-label="직접 할인율 입력"><b>직접</b><span class="dwrap"><input id="lpDir" class="din" inputmode="numeric" maxlength="2" autocomplete="off" aria-label="직접 할인율"><span>%</span></span></span>
+        <button type="button" class="idn" id="lpDirDone" data-done="lpDir">완료</button>
         <span class="lpsum"><span class="tick">✓</span><span id="lpNetLb">저장</span> <b id="lpNet">—</b><span class="cut" id="lpCut"></span></span>
       </div>
       <div class="sbbox off" id="sbWrap">
@@ -1401,6 +1419,7 @@
           <div class="sbinrow">
             <span class="k">실비 보상금</span>
             <span class="sbin"><span class="sgn">-</span><input id="fSilbi" inputmode="numeric" placeholder="0" autocomplete="off" aria-label="실비 보상금"><span class="u">원</span></span>
+            <button type="button" class="idn" id="fSilbiDone" data-done="fSilbi">완료</button>
           </div>
           <div class="sbres">
             <span class="tick">✓</span><span class="k">최종 지출</span><b id="sbNet">—</b><span class="sv">저장</span>
@@ -1487,6 +1506,7 @@
         <span class="fl">금액</span>
         <input id="ffAmount" inputmode="numeric" placeholder="0" autocomplete="off">
         <span class="cur">원</span>
+        <button type="button" class="idn" id="ffAmountDone" data-done="ffAmount">완료</button>
       </div>
       <div class="lpseg" id="ffLp">
         <button data-v="0" class="on">일반 결제</button>
@@ -1582,6 +1602,8 @@
         <div class="srow"><span class="sl">방 코드</span><input id="setRoom" placeholder="방 이름 입력" autocomplete="off"></div>
         <div class="srow"><span class="sl">Supabase URL</span><input id="setUrl" placeholder="https://xxxx.supabase.co" autocomplete="off" inputmode="url"></div>
         <div class="srow"><span class="sl">anon 키</span><input id="setKey" type="password" placeholder="eyJhbGci..." autocomplete="off" spellcheck="false"><button class="eye" id="keyEye" type="button" aria-label="anon 키 보기">보기</button></div>
+        <div class="srow"><span class="sl">공유 링크</span><input id="setLink" placeholder="공유 링크 붙여넣기" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="공유 링크 붙여넣기"><button class="linkbtn" id="linkApplyBtn" type="button">연결</button></div>
+        <div class="snote" id="iosLinkNote" hidden>링크로 열었는데 ‘혼자 쓰는 중’이면, 남편 폰에서 받은 링크를 복사해 홈 화면 앱 설정 › 공유 링크 붙여넣기에 넣어 주세요.</div>
         <div class="conn" id="connState"><span class="dot"></span><span class="txt" id="connText">공유 설정을 확인하고 있어요</span></div>
         <div class="sbtns">
           <button class="btn primary" id="syncNowBtn">지금 동기화</button>
@@ -1614,7 +1636,7 @@
 
       <div class="sgroup">
         <div class="gt">앱</div>
-        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.30</span></div>
+        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.31</span></div>
         <div class="srow"><span class="sl">홈 화면</span><span class="sv" id="homeHint">Safari 공유 → 홈 화면에 추가</span></div>
         <div class="snote">앱은 오프라인에서도 열리고, 기록은 이 기기에 먼저 저장된 뒤 공유가 켜져 있으면 남편 폰과 맞춰집니다.</div>
       </div>
@@ -1926,9 +1948,14 @@ const SEED_RAW = [
   const V2_SYNC_KEY = 'woorijip-gagebu-v2-sync';
   const OLD_KEY = 'woorijip-gagebu-v1';
   const OLD_SYNC_KEY = 'woorijip-gagebu-sync';
-  const APP_VERSION = 'v3.30';
+  const APP_VERSION = 'v3.31';
   /* v3.20: 안드로이드 여부 — 권한 안내 문구·키보드 문구를 플랫폼에 맞게 */
   const ANDROID = /Android/i.test(navigator.userAgent || '');
+  /* v3.31: iOS · 홈 화면 앱(standalone) 판별 — 공유 링크 붙여넣기 안내 · JSON 백업 공유 · 마이크 권한 문구 분기 */
+  const IS_IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '')
+    || (/Macintosh/i.test(navigator.userAgent || '') && (navigator.maxTouchPoints || 0) > 1);
+  const IS_STANDALONE = window.navigator.standalone === true
+    || (typeof window.matchMedia === 'function' && window.matchMedia('(display-mode: standalone)').matches);
 
   /* 기본 연결값 없음 — 설정에 직접 넣거나 공유 링크로 받아야만 연결됩니다. */
   const DEFAULT_SYNC = { url: '', key: '', room: '' };
@@ -3671,7 +3698,9 @@ const SEED_RAW = [
     ssBack = false;
     ssPaintAll();
     showSheet('#searchSheet');
-    setTimeout(() => { try { $('#ssInput').focus(); } catch (e) { } }, 60);
+    /* v3.31: iOS Safari는 setTimeout(60) 뒤의 focus()를 사용자 제스처 밖으로 보고 키보드를 올리지 않음
+       → 시트를 표시(.on)한 직후 같은 클릭 제스처 안에서 동기로 포커스 */
+    try { $('#ssInput').focus(); } catch (e) { }
   }
   function ssBackToSearch() {
     if (!ssBack) return;
@@ -4432,9 +4461,12 @@ const SEED_RAW = [
     if (!rec || recStopping) return;
     recStopping = true;
     recByUser = !!byUser;
+    const cur = rec;
     recPaint();
     try { rec.stop(); } catch (e) { recEnd(); return; }
-    setTimeout(() => { if (rec) { try { rec.abort(); } catch (e) { } recEnd(); } }, 800);
+    /* v3.31: Android Google 음성의 늦은 final을 살리려 800 → 1800ms.
+       이미 끝난 인스턴스(rec !== cur)는 건드리지 않습니다 */
+    setTimeout(() => { if (rec === cur) { try { cur.abort(); } catch (e) { } recEnd(); } }, 1800);
   }
 
   $('#mic').onclick = () => {
@@ -4442,15 +4474,19 @@ const SEED_RAW = [
     if (!SR) { toast('이 브라우저는 음성 입력을 지원하지 않아요 · 키보드 받아쓰기를 써보세요'); return; }
     if (rec) { recStop(true); return; }
     try {
-      rec = new SR();
-      rec.lang = 'ko-KR';
-      rec.interimResults = true;   /* 말하는 도중에도 입력칸을 바로 갱신 */
-      rec.continuous = false;      /* 발화가 끝나면 바로 확정 */
-      rec.maxAlternatives = 1;
+      const cur = new SR();
+      rec = cur;
+      cur.lang = 'ko-KR';
+      cur.interimResults = true;   /* 말하는 도중에도 입력칸을 바로 갱신 */
+      cur.continuous = false;      /* 발화가 끝나면 바로 확정 */
+      cur.maxAlternatives = 1;
       recBase = q.value.trim(); recFin = ''; recInt = '';
       recHeard = false; recByUser = false; recStopping = false; recNote = '';
-      rec.onstart = () => micUI(true);
-      rec.onresult = ev => {
+      /* v3.31: 중지·재시작 뒤 옛 인스턴스의 늦은 콜백이 #qinput·상태를 덮어쓰지 않게 인스턴스·이벤트 타깃 확인 */
+      const live = ev => rec === cur && (!ev || !ev.target || ev.target === cur);
+      cur.onstart = () => { if (rec === cur) micUI(true); };
+      cur.onresult = ev => {
+        if (!live(ev)) return;
         recHeard = true;
         recArm();
         recFin = ''; recInt = '';
@@ -4462,18 +4498,26 @@ const SEED_RAW = [
         }
         recPaint();
       };
-      rec.onerror = ev => {
+      cur.onerror = ev => {
+        if (!live(ev)) return;
         const err = (ev && ev.error) || '';
-        if (err === 'not-allowed' || err === 'service-not-allowed') recNote = ANDROID ? '마이크 권한을 허용해 주세요 · 크롬 › 주소창 왼쪽 자물쇠 › 마이크' : '마이크 권한을 허용해 주세요 · 아이폰은 설정 › Safari › 마이크';
+        if (err === 'not-allowed' || err === 'service-not-allowed') {
+          /* v3.31: 아이폰은 설정 경로가 Safari 탭과 홈 화면 앱이 다릅니다 */
+          if (ANDROID) recNote = '마이크 권한을 허용해 주세요 · 크롬 › 주소창 왼쪽 자물쇠 › 마이크';
+          else if (IS_IOS && IS_STANDALONE) recNote = '마이크 권한을 허용해 주세요 · 아이폰 설정 → 앱 이름(가계부) → 마이크 허용';
+          else if (IS_IOS) recNote = '마이크 권한을 허용해 주세요 · 아이폰 설정 → Safari → 마이크 허용';
+          else if (IS_STANDALONE) recNote = '마이크 권한을 허용해 주세요 · 브라우저 설정에서 마이크를 허용해 주세요';
+          else recNote = '마이크 권한을 허용해 주세요 · 아이폰은 설정 › Safari › 마이크';
+        }
         else if (err === 'audio-capture') recNote = '마이크를 찾지 못했어요 · 통화·녹음 중인 앱이 있는지 확인해 주세요';
         else if (err === 'network') recNote = '음성 인식 서버에 연결하지 못했어요 · 잠시 뒤 다시 눌러 주세요';
         else if (err === 'no-speech') recNote = '말소리가 들리지 않았어요 · 다시 눌러 말해 주세요';
         else if (err === 'aborted') recNote = '';
         else recNote = '음성 입력을 마치지 못했어요 · 다시 눌러 주세요';
-        if (rec) { recStopping = true; setTimeout(() => { if (rec) recEnd(); }, 600); }
+        if (rec === cur) { recStopping = true; setTimeout(() => { if (rec === cur) recEnd(); }, 600); }
       };
-      rec.onend = () => { if (rec) { recStopping = true; recEnd(); } };
-      rec.start();
+      cur.onend = () => { if (rec === cur) { recStopping = true; recEnd(); } };
+      cur.start();
       micUI(true);
       recArm();
     } catch (e) {
@@ -5286,6 +5330,9 @@ const SEED_RAW = [
     if (hh) hh.textContent = ANDROID ? '크롬 오른쪽 위 ⋮ → 홈 화면에 추가' : 'Safari 공유 → 홈 화면에 추가';
     $('#syncOffBtn').textContent = SYNC.cfg.enabled ? '공유 끄기' : '공유 켜기';
     $('#syncOffBtn').classList.toggle('warn', SYNC.cfg.enabled);
+    /* v3.31: iOS에서만 링크 붙여넣기 안내를 보여 줍니다 */
+    const iln = $('#iosLinkNote');
+    if (iln) iln.hidden = !IS_IOS;
     setStatus(SYNC.status);
   }
   function openSettings() {
@@ -5443,14 +5490,43 @@ const SEED_RAW = [
   /* ══════════════════ 백업 · 복원 ══════════════════ */
   function exportJSON() {
     const data = { app: '우리집 가계부', version: 2, exportedAt: new Date().toISOString(), entries: entries.filter(e => !e.del && !e.ex), settings: store.settings, favs: favs };
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const json = JSON.stringify(data, null, 2);
+    const fname = '우리집가계부-' + TODAY + '.json';
+    const blob = new Blob([json], { type: 'application/json' });
+    /* v3.31: 아이폰 홈 화면 앱(standalone)에는 다운로드 UI가 없어 <a download>가 저장되지 않는 사례가 있음
+       → 파일 공유 시트(navigator.share) → 안 되면 JSON 텍스트 복사로 분기 (항상 '저장했어요'라고 하지 않음) */
+    if (IS_IOS) {
+      let file = null;
+      try { file = new File([blob], fname, { type: 'application/json' }); } catch (e) { file = null; }
+      let canShareFile = false;
+      try { canShareFile = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { canShareFile = false; }
+      if (canShareFile) {
+        let done = false;
+        try {
+          const p = navigator.share({ files: [file], title: fname });
+          if (p && typeof p.then === 'function') {
+            p.then(() => { if (!done) { done = true; toast('JSON 백업 파일을 공유했어요'); } })
+              .catch(err => {
+                if (done) return; done = true;
+                if (err && err.name === 'AbortError') return;   /* 사용자가 공유 취소 — 조용히 무시 */
+                copyText(json, '공유 기능을 쓸 수 없어 백업 내용을 복사했어요 · 메모장에 붙여넣어 두세요');
+              });
+          } else { done = true; toast('JSON 백업 파일을 공유했어요'); }
+        } catch (err) {
+          if (!done) { done = true; copyText(json, '공유 기능을 쓸 수 없어 백업 내용을 복사했어요 · 메모장에 붙여넣어 두세요'); }
+        }
+        return;
+      }
+      copyText(json, '공유 기능을 쓸 수 없어 백업 내용을 복사했어요 · 메모장에 붙여넣어 두세요');
+      return;
+    }
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = '우리집가계부-' + TODAY + '.json';
+    a.download = fname;
     document.body.appendChild(a);
     a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1200);
-    toast('JSON 백업을 저장했어요');
+    toast('백업 파일 다운로드를 시작했어요');
   }
   $('#exportBtn').onclick = exportJSON;
   $('#b64Btn').onclick = () => {
@@ -5890,26 +5966,95 @@ const SEED_RAW = [
   }
 
   /* ══════════════════ 공유 링크로 설정 받기 ══════════════════ */
-  function applyHashConfig() {
-    const m = String(location.hash || '').match(/#s=([A-Za-z0-9\-_]+)/);
-    if (!m) return false;
+  /* v3.31: 전체 URL · #s=… · s=… 를 모두 읽도록 분리 — 주소창 해시 자동 적용과 설정의 붙여넣기에서 함께 사용 */
+  function parseShareCfg(raw) {
+    const m = String(raw || '').trim().match(/(?:^|[#?&])s=([A-Za-z0-9\-_]+)/);
+    if (!m) return null;
     try {
       const o = JSON.parse(unb64url(m[1]));
-      if (!o || !o.u || !o.k || !o.r) return false;
-      SYNC.cfg = { url: String(o.u), key: String(o.k), room: String(o.r), enabled: true };
-      SYNC.mode = 'doc';
-      saveSyncCfg();
-      history.replaceState(null, '', location.pathname + location.search);
-      toast('남편 폰 공유 설정을 불러왔어요');
-      return true;
-    } catch (e) { return false; }
+      if (!o || !o.u || !o.k || !o.r) return null;
+      return { url: String(o.u), key: String(o.k), room: String(o.r) };
+    } catch (e) { return null; }
   }
+  function applyHashConfig() {
+    const cfg = parseShareCfg(location.hash || '');
+    if (!cfg) return false;
+    SYNC.cfg = { url: cfg.url, key: cfg.key, room: cfg.room, enabled: true };
+    SYNC.mode = 'doc';
+    saveSyncCfg();
+    history.replaceState(null, '', location.pathname + location.search);
+    toast('남편 폰 공유 설정을 불러왔어요');
+    return true;
+  }
+  /* v3.31: 설정의 '공유 링크 붙여넣기' → 연결 — iOS는 Safari 탭과 홈 화면 앱 저장소가 분리되어
+     링크를 누르면 Safari에만 저장됩니다. 링크 문자열을 여기에 붙여넣으면 같은 설정을 저장하고 바로 동기화합니다. */
+  function applyLinkCfg() {
+    const el = $('#setLink');
+    const raw = el ? el.value.trim() : '';
+    if (!raw) { toast('공유 링크를 붙여넣어 주세요'); return false; }
+    const cfg = parseShareCfg(raw);
+    if (!cfg) { toast('공유 링크를 읽지 못했어요 · 남편 폰에서 받은 링크를 그대로 붙여넣어 주세요'); return false; }
+    SYNC.cfg = { url: cfg.url, key: cfg.key, room: cfg.room, enabled: true };
+    SYNC.mode = 'doc';
+    saveSyncCfg();
+    if (el) el.value = '';
+    fillSettings();
+    toast('공유 설정을 불러왔어요 · 남편 폰과 연결했어요');
+    syncNow(false);
+    return true;
+  }
+  const linkBtn = $('#linkApplyBtn');
+  if (linkBtn) linkBtn.onclick = applyLinkCfg;
+  const setLinkEl = $('#setLink');
+  if (setLinkEl) setLinkEl.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
+    e.preventDefault();
+    applyLinkCfg();
+  });
+
+  /* ══════════════════ v3.31: 숫자 키패드 완료 버튼 ══════════════════ */
+  /* iOS 숫자 키패드에는 완료/리턴 키가 없어서, inputmode=numeric·decimal 칸이 포커스된 동안만
+     옆에 붙은 '완료' 버튼을 보여 주고 누르면 blur()로 키패드를 내립니다. */
+  (function setupNumDone() {
+    const NUM_SEL = 'input[inputmode="numeric"],input[inputmode="decimal"]';
+    const btnFor = inp => (inp && inp.id) ? document.querySelector('.idn[data-done="' + inp.id + '"]') : null;
+    const hideTimers = {};
+    document.addEventListener('focusin', e => {
+      const t = e.target;
+      if (!t || !t.matches || !t.matches(NUM_SEL)) return;
+      const b = btnFor(t);
+      if (b) { clearTimeout(hideTimers[t.id]); b.classList.add('on'); }
+    });
+    document.addEventListener('focusout', e => {
+      const t = e.target;
+      if (!t || !t.matches || !t.matches(NUM_SEL)) return;
+      /* 완료 버튼을 누르는 중일 수 있어 잠시 뒤에 숨김 */
+      clearTimeout(hideTimers[t.id]);
+      hideTimers[t.id] = setTimeout(() => {
+        if (document.activeElement === t) return;
+        const b = btnFor(t);
+        if (b) b.classList.remove('on');
+      }, 180);
+    });
+    $$('.idn').forEach(b => {
+      /* 누를 때 입력칸이 먼저 blur되어 버튼이 사라지는 것을 막음 */
+      b.addEventListener('pointerdown', e => e.preventDefault());
+      b.addEventListener('mousedown', e => e.preventDefault());
+      b.onclick = e => {
+        e.preventDefault();
+        e.stopPropagation();
+        const inp = document.getElementById(b.dataset.done);
+        if (inp) { clearTimeout(hideTimers[inp.id]); inp.blur(); }
+        b.classList.remove('on');
+      };
+    });
+  })();
 
   /* ══════════════════ PWA ══════════════════ */
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-    navigator.serviceWorker.register('sw.js?v=33').then(reg => {
+    navigator.serviceWorker.register('sw.js?v=34').then(reg => {
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;
         if (!w) return;
