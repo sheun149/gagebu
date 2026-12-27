@@ -1282,6 +1282,122 @@
   .srow .linkbtn{height:34px;padding:0 12px;border-radius:8px;background:var(--blue);color:#fff;font-size:11px;font-weight:800;letter-spacing:-.02em;flex:none}
   .srow .linkbtn:active{background:var(--blue-dk)}
 
+  /* ══════════ v3.32: 분석 — 월간 | 연간 세그먼트 · 연간 분석 화면 ══════════ */
+  .ansegs{
+    display:grid;grid-template-columns:1fr 1fr;gap:3px;
+    background:#E8EDF3;padding:3px;border-radius:12px;margin:0 0 9px;
+  }
+  .ansegs button{
+    min-height:38px;border-radius:9px;font-size:13px;font-weight:700;color:var(--ink3);
+    letter-spacing:-.02em;transition:background .15s ease,color .15s ease,box-shadow .15s ease;
+  }
+  .ansegs button.on{background:#fff;color:var(--ink);font-weight:800;box-shadow:0 1px 3px rgba(23,31,40,.09)}
+  .an.ayear .summary{display:none}
+
+  /* 연간 — 연도 선택 바 */
+  .ynavrow{display:flex;align-items:center;gap:8px;margin:0 2px 10px}
+  .ynav{
+    width:34px;height:34px;border-radius:10px;background:#fff;border:var(--hair);
+    box-shadow:0 1px 2px rgba(23,31,40,.04);font-size:17px;font-weight:700;color:var(--ink2);
+    display:grid;place-items:center;flex:none;
+  }
+  .ynav:disabled{opacity:.32}
+  .ynav:active{background:#F1F4F8}
+  .ytxt{font-size:18px;font-weight:800;letter-spacing:-.04em;color:var(--ink);line-height:1.1}
+  .yside{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--ink3);white-space:nowrap}
+
+  /* 연간 — 총 수입 · 지출 · 잔액 가로 막대 (수입 파랑 · 지출 빨강 · 잔액 검정) */
+  .hbars{display:flex;flex-direction:column;gap:9px}
+  .hbar{display:grid;grid-template-columns:44px minmax(0,1fr) 62px;align-items:center;gap:8px}
+  .hbar .hlb{font-size:10.5px;font-weight:700;color:var(--ink2);white-space:nowrap}
+  .hbar .htr{height:12px;border-radius:6px;background:#F1F4F8;overflow:hidden}
+  .hbar .hfl{height:100%;border-radius:6px}
+  .hbar .hfl.inc{background:var(--blue)}
+  .hbar .hfl.exp{background:var(--red)}
+  .hbar .hfl.bal{background:var(--ink)}
+  .hbar .hvl{font-size:11.5px;font-weight:800;text-align:right;letter-spacing:-.03em;white-space:nowrap}
+  .hbar .hvl.inc{color:var(--blue)}
+  .hbar .hvl.exp{color:var(--red)}
+  .hbar .hvl.bal{color:var(--ink)}
+  .yavg{
+    margin-top:10px;padding-top:9px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;gap:6px;font-size:9.6px;font-weight:600;color:var(--ink3);white-space:nowrap;
+  }
+  .yavg b{color:var(--ink);font-weight:800}
+
+  /* 연간 — 월별 흐름 그래프 */
+  .yleg{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end;row-gap:2px;margin-left:auto}
+  .bh h3 .unit{font-size:9px;font-weight:800;color:#8B95A1;margin-left:4px;letter-spacing:0}
+  .yleg span{display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:600;color:var(--ink3);white-space:nowrap}
+  .yleg i{display:inline-block;flex:none}
+  .yleg i.inc{width:7px;height:7px;border-radius:2px;background:var(--blue)}
+  .yleg i.exp{width:7px;height:7px;border-radius:2px;background:var(--red)}
+  .yleg i.bal{width:11px;height:2.5px;border-radius:2px;background:var(--ink)}
+  .yleg i.spk{width:7px;height:7px;border-radius:50%;background:var(--amber)}
+  .ymo-chart{width:100%;margin:2px -2px 4px}
+  .ymo-chart svg{display:block;width:100%;height:auto;overflow:visible;touch-action:manipulation}
+  .ahit{cursor:default}
+  .ahit.live{cursor:pointer}
+
+  /* 연간 — 선택 달 · 비정기·큰 지출 Top 3 */
+  .selbox{margin-top:8px;background:#F6F8FB;border-radius:12px;padding:10px 11px;border:1px solid transparent}
+  .selbox.spike{background:#FFF6E6;border-color:#FADAA2}
+  .selbox.hint{padding:11px 12px;color:var(--ink3);font-size:10px;font-weight:600;line-height:1.45;letter-spacing:-.01em;word-break:keep-all}
+  .selbox.hint b{color:var(--ink2);font-weight:800}
+  .seltop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .seltop .mo{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.03em;white-space:nowrap}
+  .seltop .vals{display:flex;align-items:baseline;gap:7px;font-size:11px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+  .v-i{color:var(--blue)}
+  .v-e{color:var(--red)}
+  .v-b{color:var(--ink)}
+  .sptag{display:inline-flex;align-items:center;height:17px;padding:0 6px;border-radius:9px;background:#FFE4B3;color:#9A5200;font-size:9px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+  .sptag.norm{background:#E8EDF3;color:#5A6675}
+  .alist{margin-top:8px;padding-top:2px;border-top:1px solid rgba(23,31,40,.07)}
+  .arow{display:flex;align-items:flex-start;gap:7px;padding:6px 0;border-top:1px solid rgba(23,31,40,.05)}
+  .arow:first-child{border-top:0}
+  .arank{flex:none;width:16px;height:16px;border-radius:5px;background:#fff;color:#9A5200;font-size:9px;font-weight:800;display:grid;place-items:center;margin-top:1px;box-shadow:0 0 0 1px rgba(23,31,40,.05)}
+  .abody{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .atitle{font-size:11px;font-weight:700;color:var(--ink);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+  .ameta{display:flex;align-items:center;gap:3px;flex-wrap:wrap;font-size:9px;font-weight:600;color:var(--ink3);line-height:1.3}
+  .albl{font-style:normal;display:inline-flex;align-items:center;height:14px;padding:0 4px;border-radius:4px;font-size:8px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .albl.fx{background:#EEF2F7;color:#3B526B}
+  .albl.va{background:#EAF5F2;color:#2B6A5A}
+  .albl.es{background:#F0F0F8;color:#565073}
+  .albl.op{background:#F8F3EC;color:#8A6238}
+  .aamt{flex:none;font-size:11px;font-weight:800;color:var(--ink);letter-spacing:-.03em;white-space:nowrap;line-height:1.3}
+  .aamt small{font-size:8.5px;font-weight:700;color:var(--ink3);margin-left:1px}
+  .aempty{padding:8px 0 4px;font-size:10px;font-weight:600;color:var(--ink3);text-align:center}
+  .anote{margin-top:5px;font-size:8.8px;font-weight:500;color:#8B95A1;line-height:1.45;word-break:keep-all}
+
+  /* 연간 — 연도별 요약 표 + 원인 펼치기 */
+  .ytable{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px}
+  .ytable th{font-size:9px;font-weight:700;color:var(--ink3);text-align:right;padding:0 0 6px;border-bottom:1px solid var(--line);letter-spacing:-.02em;white-space:nowrap}
+  .ytable th:first-child{text-align:left;padding-left:2px;width:25%}
+  .ytable th .thsub{display:block;font-size:7.5px;font-weight:600;color:#AEB7C2;line-height:1.1;margin-top:1px}
+  .ytable td{text-align:right;padding:8px 0;border-bottom:1px solid var(--line);font-weight:700;letter-spacing:-.03em;vertical-align:top;white-space:nowrap;overflow:hidden}
+  .ytable td:first-child{text-align:left;padding-left:2px}
+  .ytable tr.yrow{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .ytable tr.yrow:active td{background:#F7F9FC}
+  .ytable tr.yrow.on td{background:#F4F8FF}
+  .ytable .ylb{font-weight:800;color:var(--ink)}
+  .ytable .peaktag{display:inline-block;margin-left:3px;font-size:8px;font-weight:800;color:#9A5200;background:#FFE4B3;padding:1px 4px;border-radius:6px;vertical-align:1px}
+  .ytable .ycue{display:block;margin-top:2px;font-size:8.2px;font-weight:800;color:var(--blue);letter-spacing:-.01em}
+  .ytable .ysub{display:block;margin-top:2px;font-size:8px;font-weight:600;color:var(--ink3);letter-spacing:-.02em}
+  .ytable td .num{font-size:11px;font-weight:800}
+  .ytable td.t-inc .num{color:var(--blue)}
+  .ytable td.t-exp .num{color:var(--red)}
+  .ytable td.t-bal .num{color:var(--ink)}
+  .ytable td.t-avg .num{color:var(--ink2)}
+  .ytable tr.yexp-row td{padding:0 0 8px;border-bottom:1px solid var(--line);background:#F4F8FF;text-align:left;white-space:normal;overflow:visible}
+  .yexp-box{background:#fff;border:1px solid #E2E8F0;border-radius:11px;padding:9px 10px 8px}
+  .yexp-hd{display:flex;align-items:baseline;gap:5px;font-size:10px;font-weight:800;color:var(--ink2);letter-spacing:-.02em}
+  .yexp-cmp{margin-left:auto;font-size:8.5px;font-weight:700;color:var(--ink3);white-space:nowrap}
+  .yexp-sd{font-size:8.6px;font-weight:700;color:#8B95A1;margin:6px 0 1px;letter-spacing:-.01em}
+  .yexp-box .arow{padding:4px 0}
+  .yexp-box .arank{background:#F4F6F9;color:#5A6675;box-shadow:none}
+  .yexp-box .ameta{font-size:8.6px}
+  .yexp-box .aamt{font-size:10.5px}
+
 </style>
 </head>
 <body>
@@ -1366,7 +1482,13 @@
 
   <main id="scroll">
     <div class="rec on" id="rec"></div>
-    <div class="an" id="an"><div class="anbody" id="anBody"></div></div>
+    <div class="an" id="an">
+      <div class="ansegs" id="anSeg" role="tablist" aria-label="분석 기간 구분">
+        <button type="button" data-av="month" class="on" role="tab" aria-selected="true">월간</button>
+        <button type="button" data-av="annual" role="tab" aria-selected="false">연간</button>
+      </div>
+      <div class="anbody" id="anBody"></div>
+    </div>
   </main>
 
   <button class="fab" id="fabBtn">
@@ -1636,7 +1758,7 @@
 
       <div class="sgroup">
         <div class="gt">앱</div>
-        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.31</span></div>
+        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.32</span></div>
         <div class="srow"><span class="sl">홈 화면</span><span class="sv" id="homeHint">Safari 공유 → 홈 화면에 추가</span></div>
         <div class="snote">앱은 오프라인에서도 열리고, 기록은 이 기기에 먼저 저장된 뒤 공유가 켜져 있으면 남편 폰과 맞춰집니다.</div>
       </div>
@@ -1948,7 +2070,7 @@ const SEED_RAW = [
   const V2_SYNC_KEY = 'woorijip-gagebu-v2-sync';
   const OLD_KEY = 'woorijip-gagebu-v1';
   const OLD_SYNC_KEY = 'woorijip-gagebu-sync';
-  const APP_VERSION = 'v3.31';
+  const APP_VERSION = 'v3.32';
   /* v3.20: 안드로이드 여부 — 권한 안내 문구·키보드 문구를 플랫폼에 맞게 */
   const ANDROID = /Android/i.test(navigator.userAgent || '');
   /* v3.31: iOS · 홈 화면 앱(standalone) 판별 — 공유 링크 붙여넣기 안내 · JSON 백업 공유 · 마이크 권한 문구 분기 */
@@ -2478,6 +2600,8 @@ const SEED_RAW = [
     vfx: 'all', vess: 'all', inlineK: null, inlineMo: null, inlineSrc: null, inlineSub: null,
     /* v3.21: 카테고리별 월 수입·지출의 소분류 아코디언 — 펼쳐 둔 대분류 */
     accOpen: {},
+    /* v3.32: 분석 상단 월간 | 연간 · 연간 선택 연도(ay: null이면 state.mo 연도) · 선택 달 · 펼친 연도 */
+    av: 'month', ay: null, aMo: null, aYrOpen: null,
   };
 
   function resetDayForMonth(mo) {
@@ -3228,8 +3352,315 @@ const SEED_RAW = [
     ct.addEventListener('pointerleave', end);
   }
 
+  /* ══════════════════ v3.32: 분석 — 월간 | 연간 ══════════════════ */
+  const MANW = 10000;
+  const toMan = n => Math.round((Number(n) || 0) / MANW);
+  const fmtMan = n => { const v = toMan(n); return (v < 0 ? '-' : '') + Math.abs(v).toLocaleString('ko-KR') + '만'; };
+  const sgnMan = n => { const v = toMan(n); return (v > 0 ? '+' : v < 0 ? '-' : '') + Math.abs(v).toLocaleString('ko-KR') + '만'; };
+  /* 기록이 있는 연도 — 오름차순 ('2024','2025','2026') */
+  function recordYears() {
+    const ys = {};
+    live().forEach(e => { ys[e.d.slice(0, 4)] = 1; });
+    return Object.keys(ys).sort();
+  }
+  function yearData(y) {
+    const months = [];
+    for (let m = 1; m <= 12; m++) {
+      const mo = y + '-' + pad(m);
+      const list = inMonth(mo);
+      const inc = sum(list.filter(e => e.kind === '수입').map(e => e.a));
+      const exp = sum(list.filter(e => e.kind === '지출').map(e => e.a));
+      months.push({ m: m, mo: mo, has: list.length > 0, n: list.length, inc: inc, exp: exp, bal: inc - exp });
+    }
+    const nRec = months.filter(x => x.has).length;
+    const inc = sum(months.map(x => x.inc));
+    const exp = sum(months.map(x => x.exp));
+    const bal = inc - exp;
+    return {
+      y: y, months: months, nRec: nRec, inc: inc, exp: exp, bal: bal,
+      avgInc: nRec ? inc / nRec : 0, avgExp: nRec ? exp / nRec : 0, avgBal: nRec ? bal / nRec : 0
+    };
+  }
+  /* 기록 있는 달의 월평균 지출 대비 +25% 이상 — 정수 비교: 월지출 × 기록달수 × 4 ≥ 연지출 × 5 */
+  function isSpikeMo(ms, st) {
+    return !!ms && ms.has && st.nRec > 0 && st.exp > 0 && ms.exp > 0 && ms.exp * st.nRec * 4 >= st.exp * 5;
+  }
+  function spikePct(ms, st) {
+    return st.avgExp > 0 ? Math.round((ms.exp / st.avgExp - 1) * 100) : 0;
+  }
+  /* 그 달의 비정기·큰 지출 Top 3 — 변동(고정 아님)을 금액순으로 먼저, 부족하면 고정을 금액순으로 채움 */
+  function monthTopExp(mo, n) {
+    const ex = expOf(mo);
+    const cmp = (a, b) => b.a - a.a || a.d.localeCompare(b.d) || String(a.id).localeCompare(String(b.id));
+    return ex.filter(e => !e.fx).sort(cmp).concat(ex.filter(e => e.fx).sort(cmp)).slice(0, n || 3);
+  }
+  /* 그해 지출 원인 — ① 분류별 지출 합계 Top 3 ② 고정이 아닌 변동 지출 중 큰 금액 Top 3 */
+  function yearCauses(y) {
+    const list = live().filter(e => e.d.startsWith(y + '-') && e.kind === '지출');
+    const byCat = {};
+    list.forEach(e => { const k = e.m || '기타'; byCat[k] = (byCat[k] || 0) + e.a; });
+    const cats = Object.entries(byCat).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 3);
+    const cmp = (a, b) => b.a - a.a || a.d.localeCompare(b.d) || String(a.id).localeCompare(String(b.id));
+    const bigVar = list.filter(e => !e.fx).sort(cmp).slice(0, 3);
+    return { total: sum(list.map(e => e.a)), cats: cats, bigVar: bigVar };
+  }
+  function ayCur(years) {
+    const want = String(state.mo.slice(0, 4));
+    if (state.ay != null && years.indexOf(String(state.ay)) >= 0) return String(state.ay);
+    if (years.indexOf(want) >= 0) return want;
+    let pick = years[years.length - 1];
+    years.forEach(y => { if (Number(y) <= Number(want)) pick = y; });
+    return pick;
+  }
+  function syncAnSeg() {
+    const seg = $('#anSeg'), root = $('#an');
+    if (root) root.classList.toggle('ayear', state.av === 'annual');
+    if (!seg) return;
+    $$('button', seg).forEach(b => {
+      const on = b.dataset.av === state.av;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  function actBind(scope) {
+    $$('[data-aact]', scope).forEach(b => b.onclick = () => {
+      const a = b.dataset.aact;
+      if (a === 'add') openForm(null);
+      else if (a === 'seed') seedExample();
+      else setTab('record');
+    });
+  }
+  function annualChartHTML(st, selM) {
+    const W = 338, H = 200, pl = 30, pr = 8, pt = 20, pb = 26;
+    const pw = W - pl - pr, ph = H - pt - pb;
+    const vals = st.months.map(x => ({ m: x.m, has: x.has, spike: isSpikeMo(x, st), inc: toMan(x.inc), exp: toMan(x.exp), bal: toMan(x.bal) }));
+    const avgExpM = st.avgExp / MANW;
+    let maxV = Math.max(1, avgExpM);
+    vals.forEach(v => { if (v.has) maxV = Math.max(maxV, v.inc, v.exp); });
+    let minB = 0;
+    vals.forEach(v => { if (v.has && v.bal < minB) minB = v.bal; });
+    const raw = maxV / 4;
+    const p10 = Math.pow(10, Math.floor(Math.log10(Math.max(raw, 1))));
+    const stepY = [1, 2, 2.5, 5, 10].map(k => k * p10).find(c => c >= raw) || 10 * p10;
+    const ymax = Math.ceil(maxV / stepY) * stepY || stepY;
+    const ymin = minB < 0 ? Math.floor(minB / stepY) * stepY : 0;
+    const yy = v => pt + (ymax - v) / (ymax - ymin) * ph;
+    const y0 = yy(0);
+    const stepX = pw / 12;
+    let hl = '', g = '';
+    for (let gv = ymin; gv <= ymax + stepY * 0.001; gv += stepY) {
+      const gy = yy(gv), z = Math.abs(gv) < 1e-9;
+      g += '<line x1="' + pl + '" y1="' + gy.toFixed(1) + '" x2="' + (W - pr) + '" y2="' + gy.toFixed(1) + '" stroke="' + (z ? '#CBD3DD' : '#EDF0F4') + '" stroke-width="' + (z ? '1.2' : '1') + '"' + (z ? '' : ' stroke-dasharray="2 2"') + '/>';
+      g += '<text x="' + (pl - 5) + '" y="' + (gy + 3.1).toFixed(1) + '" text-anchor="end" font-size="8.4" fill="#8B95A1">' + (+gv.toFixed(1)).toLocaleString('ko-KR') + '</text>';
+    }
+    if (st.nRec && avgExpM > 0) {
+      const ay = yy(avgExpM);
+      g += '<line class="avgline" x1="' + pl + '" y1="' + ay.toFixed(1) + '" x2="' + (W - pr) + '" y2="' + ay.toFixed(1) + '" stroke="#F5A623" stroke-width="1" stroke-dasharray="3 3" opacity=".85"/>';
+    }
+    let bars = '', dots = '', labels = '', hits = '', segs = '', seg = [];
+    const flush = () => {
+      if (seg.length > 1) segs += '<polyline points="' + seg.join(' ') + '" fill="none" stroke="#191F28" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>';
+      seg = [];
+    };
+    vals.forEach((v, i) => {
+      const cx = pl + stepX * i + stepX / 2;
+      const isSel = v.has && v.m === selM;
+      if (isSel) hl += '<rect class="selcol" data-m="' + v.m + '" x="' + (cx - stepX * 0.46).toFixed(1) + '" y="' + (pt - 10) + '" width="' + (stepX * 0.92).toFixed(1) + '" height="' + (ph + 10) + '" rx="6" fill="' + (v.spike ? '#FFF3DC' : '#EDF3FC') + '"/>';
+      if (v.has) {
+        const bw = 6.5, gap = 1.6;
+        const ix = cx - bw - gap / 2, ex = cx + gap / 2;
+        if (v.inc > 0) {
+          const iy = yy(v.inc);
+          bars += '<rect class="b-inc" x="' + ix.toFixed(1) + '" y="' + iy.toFixed(1) + '" width="' + bw + '" height="' + Math.max(0, y0 - iy).toFixed(1) + '" rx="2" fill="#3182F6"/>';
+        }
+        if (v.exp > 0) {
+          const ey = yy(v.exp);
+          bars += '<rect class="b-exp' + (v.spike ? ' is-spike' : '') + '" x="' + ex.toFixed(1) + '" y="' + ey.toFixed(1) + '" width="' + bw + '" height="' + Math.max(0, y0 - ey).toFixed(1) + '" rx="2" fill="#F04452"/>';
+          if (v.spike) bars += '<circle class="sp-dot" cx="' + (ex + bw / 2).toFixed(1) + '" cy="' + (ey - 5.5).toFixed(1) + '" r="3.1" fill="#F5A623" stroke="#fff" stroke-width="1.2"/>';
+        }
+        const by = yy(v.bal);
+        seg.push(cx.toFixed(1) + ',' + by.toFixed(1));
+        dots += '<circle class="b-dot" cx="' + cx.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="' + (isSel || v.bal < 0 ? 3.3 : 2.4) + '" fill="' + (isSel ? '#191F28' : '#fff') + '" stroke="#191F28" stroke-width="1.7"/>';
+        if (isSel) {
+          const ly = v.bal < 0 ? by + 13 : by - 8;
+          dots += '<text x="' + cx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="8.2" font-weight="800" fill="#191F28" paint-order="stroke" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round">' + (v.bal > 0 ? '+' : '') + v.bal + '</text>';
+        }
+      } else {
+        flush();
+      }
+      const lbCol = isSel ? '#191F28' : v.spike ? '#C97208' : v.has ? '#6B7684' : '#C4CCD6';
+      const lbW = isSel || v.spike ? '800' : '500';
+      labels += '<text class="m-lb" x="' + cx.toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle" font-size="9.2" font-weight="' + lbW + '" fill="' + lbCol + '">' + v.m + '</text>';
+      hits += '<rect class="ahit' + (v.has ? ' live' : '') + '" data-m="' + v.m + '" data-has="' + (v.has ? '1' : '0') + '" data-spike="' + (v.spike ? '1' : '0') + '" x="' + (pl + stepX * i).toFixed(1) + '" y="0" width="' + stepX.toFixed(1) + '" height="' + H + '" fill="transparent"' + (v.has ? ' role="button" tabindex="0" aria-label="' + v.m + '월 큰 지출 보기"' : '') + '/>';
+    });
+    flush();
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="' + st.y + '년 월별 수입 지출 잔액 흐름">' + hl + g + bars + segs + dots + labels + hits + '</svg>';
+  }
+
+  function renderAnnual() {
+    const body = $('#anBody');
+    const years = recordYears();
+    if (!years.length) {
+      body.innerHTML = '<div class="hintcard anempty">'
+        + '<div class="em">📅</div>'
+        + '<b>아직 연간 기록이 없어요</b>'
+        + '<p>한 줄로 기록하면 <b>월별 흐름</b>과 <b>연도별 요약</b>이 여기에 담겨요.</p>'
+        + '<div class="acts"><button class="btn primary" data-aact="add">가계부 등록</button><button class="btn line" data-aact="rec">기록 탭 보기</button></div></div>';
+      actBind(body);
+      return;
+    }
+    const y = ayCur(years);
+    const st = yearData(y);
+    const yi = years.indexOf(y);
+    const prevY = String(Number(y) - 1);
+    const prev = years.indexOf(prevY) >= 0 ? yearData(prevY) : null;
+    const maxExp = Math.max.apply(null, years.map(ys => yearData(ys).exp));
+    const saveRate = st.inc > 0 ? Math.round(st.bal / st.inc * 100) : null;
+    const expRate = st.inc > 0 ? Math.round(st.exp / st.inc * 100) : null;
+    const baseV = Math.max(st.inc, st.exp, 1);
+    const wInc = (st.inc / baseV * 100).toFixed(1);
+    const wExp = (st.exp / baseV * 100).toFixed(1);
+    const wBal = (Math.max(0, st.bal) / baseV * 100).toFixed(1);
+
+    /* 1. 연도 선택 바 */
+    const pick = '<div class="ynavrow">'
+      + '<button type="button" class="ynav" id="yPrev" aria-label="이전 해"' + (yi <= 0 ? ' disabled' : '') + '>‹</button>'
+      + '<span class="ytxt" id="yTitle">' + y + '년</span>'
+      + '<button type="button" class="ynav" id="yNext" aria-label="다음 해"' + (yi >= years.length - 1 ? ' disabled' : '') + '>›</button>'
+      + '<span class="yside" id="ySide">' + (saveRate != null ? '저축률 ' + saveRate + '%' : '기록 ' + st.nRec + '개월') + '</span>'
+      + '</div>';
+
+    /* 2. {YYYY}년 총 수입 · 지출 · 잔액 */
+    const sumCard = '<div class="block ysum" id="anYearSum">'
+      + '<div class="bh"><h3>' + y + '년 총 수입 · 지출 · 잔액</h3>'
+      + '<span class="num">' + (expRate != null ? '지출률 ' + expRate + '%' : '기록 ' + st.nRec + '개월') + '</span></div>'
+      + '<div class="hbars">'
+      + '<div class="hbar"><span class="hlb">총수입</span><div class="htr"><div class="hfl inc" data-v="inc" style="width:' + wInc + '%"></div></div><span class="hvl inc" data-v="inc">' + fmtMan(st.inc) + '</span></div>'
+      + '<div class="hbar"><span class="hlb">총지출</span><div class="htr"><div class="hfl exp" data-v="exp" style="width:' + wExp + '%"></div></div><span class="hvl exp" data-v="exp">' + fmtMan(st.exp) + '</span></div>'
+      + '<div class="hbar"><span class="hlb">총잔액</span><div class="htr"><div class="hfl bal" data-v="bal" style="width:' + wBal + '%"></div></div><span class="hvl bal" data-v="bal">' + sgnMan(st.bal) + '</span></div>'
+      + '</div>'
+      + '<div class="yavg"><span>월평균 수입 ' + fmtMan(st.avgInc) + ' · 지출 ' + fmtMan(st.avgExp) + '</span><span>평균 잔액 <b>' + sgnMan(st.avgBal) + '</b></span></div>'
+      + '<p class="note">월평균은 기록이 있는 ' + st.nRec + '개월 기준</p>'
+      + '</div>';
+
+    /* 3. 월별 흐름 (1안 · 단위 만원) + 선택 달 Top 3 */
+    const selM = state.aMo;
+    const selMs = selM ? st.months[selM - 1] : null;
+    const selOk = !!(selMs && selMs.has);
+    let selHTML = '';
+    if (!selOk) {
+      selHTML = '<div class="selbox hint" id="selBox">막대를 누르면 그 달의 <b>비정기·큰 지출 Top 3</b>가 여기에 펼쳐져요</div>';
+    } else {
+      const spk = isSpikeMo(selMs, st);
+      const over = spikePct(selMs, st);
+      const items = monthTopExp(selMs.mo, 3);
+      const tag = spk ? '<span class="sptag">평균 +' + over + '%</span>'
+        : '<span class="sptag norm">평균 ' + (over >= 0 ? '+' : '-') + Math.abs(over) + '%</span>';
+      let rows;
+      if (!items.length) rows = '<div class="aempty">이 달에는 지출 기록이 없어요</div>';
+      else rows = '<div class="alist">' + items.map((e, i) => '<div class="arow" data-id="' + esc(e.id) + '">'
+        + '<span class="arank">' + (i + 1) + '</span>'
+        + '<span class="abody"><span class="atitle">' + esc(e.t || '(내용 없음)') + '</span>'
+        + '<span class="ameta">' + esc(e.m || '기타') + (e.s ? ' · ' + esc(e.s) : '')
+        + '<em class="albl ' + (e.fx ? 'fx' : 'va') + '">' + (e.fx ? '고정' : '변동') + '</em>'
+        + '<em class="albl ' + (e.es ? 'es' : 'op') + '">' + (e.es ? '필수' : '선택') + '</em></span></span>'
+        + '<span class="aamt">' + num(e.a) + '<small>원</small></span>'
+        + '</div>').join('') + '</div>';
+      selHTML = '<div class="selbox' + (spk ? ' spike' : '') + '" id="selBox" data-m="' + selMs.m + '" data-spike="' + (spk ? '1' : '0') + '">'
+        + '<div class="seltop"><span class="mo">' + selMs.m + '월' + tag + '</span>'
+        + '<span class="vals"><span class="v-i">' + (selMs.inc ? '+' : '') + fmtMan(selMs.inc) + '</span>'
+        + '<span class="v-e">' + (selMs.exp ? '-' : '') + fmtMan(selMs.exp) + '</span>'
+        + '<span class="v-b">' + sgnMan(selMs.bal) + '</span></span></div>'
+        + rows
+        + '<div class="anote">변동 지출을 금액순으로 먼저, 부족하면 고정 지출로 채운 Top 3 · 다시 누르면 접혀요</div>'
+        + '</div>';
+    }
+    const chartCard = '<div class="block ychart">'
+      + '<div class="bh"><h3>월별 흐름<span class="unit">만원</span></h3>'
+      + '<div class="yleg"><span><i class="inc"></i>수입</span><span><i class="exp"></i>지출</span><span><i class="bal"></i>잔액</span><span><i class="spk"></i>지출 과다</span></div></div>'
+      + '<div class="ymo-chart" id="anMoChart">' + annualChartHTML(st, selOk ? selMs.m : null) + '</div>'
+      + selHTML
+      + '<p class="note">점선은 기록 있는 달의 월평균 지출 · 지출이 월평균보다 25% 이상 높은 달에 주황 점이 붙어요 · 막대를 누르면 그 달의 큰 지출 Top 3가 펼쳐져요</p>'
+      + '</div>';
+
+    /* 4. 연도별 요약 표 (2안 + A안 행 펼치기) */
+    const rows = years.slice().reverse().map(ys => {
+      const c = yearData(ys);
+      const p = years.indexOf(String(Number(ys) - 1)) >= 0 ? yearData(String(Number(ys) - 1)) : null;
+      const isOpen = state.aYrOpen === ys;
+      const isPeak = c.exp > 0 && c.exp === maxExp;
+      const dpct = (cur, pv) => {
+        if (!p || !pv) return '';
+        const d = (cur - pv) / pv * 100;
+        return '<span class="ysub">' + (d > 0 ? '+' : '') + d.toFixed(1) + '%</span>';
+      };
+      const mainRow = '<tr class="yrow' + (isOpen ? ' on' : '') + '" data-y="' + ys + '" tabindex="0" role="button" aria-expanded="' + (isOpen ? 'true' : 'false') + '">'
+        + '<td><span class="ylb">' + ys + '년</span>' + (isPeak ? '<span class="peaktag">최다</span>' : '') + '<span class="ycue">' + (isOpen ? '▾ 원인 접기' : '▸ 원인 보기') + '</span></td>'
+        + '<td class="t-inc"><span class="num">' + toMan(c.inc).toLocaleString('ko-KR') + '</span>' + dpct(c.inc, p && p.inc) + '</td>'
+        + '<td class="t-exp"><span class="num">' + toMan(c.exp).toLocaleString('ko-KR') + '</span>' + dpct(c.exp, p && p.exp) + '</td>'
+        + '<td class="t-bal"><span class="num">' + (c.bal > 0 ? '+' : '') + toMan(c.bal).toLocaleString('ko-KR') + '</span>' + dpct(c.bal, p && p.bal) + '</td>'
+        + '<td class="t-avg"><span class="num">' + toMan(c.avgExp).toLocaleString('ko-KR') + '</span><span class="ysub">기록 ' + c.nRec + '개월</span></td>'
+        + '</tr>';
+      let expRow = '';
+      if (isOpen) {
+        const cz = yearCauses(ys);
+        const catRows = cz.cats.length ? cz.cats.map(([k, v], i) => {
+          const pc = cz.total ? Math.round(v / cz.total * 100) : 0;
+          return '<div class="arow" data-k="' + esc(k) + '"><span class="arank">' + (i + 1) + '</span>'
+            + '<span class="abody"><span class="atitle">' + esc(k) + '</span><span class="ameta">분류 합계 · 지출의 ' + pc + '%</span></span>'
+            + '<span class="aamt">' + fmtMan(v) + '</span></div>';
+        }).join('') : '<div class="aempty">지출 기록이 없어요</div>';
+        const bigRows = cz.bigVar.length ? cz.bigVar.map((e, i) => '<div class="arow" data-id="' + esc(e.id) + '"><span class="arank">' + (i + 1) + '</span>'
+          + '<span class="abody"><span class="atitle">' + esc(e.t || '(내용 없음)') + '</span><span class="ameta">' + esc(e.m || '기타') + ' · ' + Number(e.d.slice(5, 7)) + '.' + Number(e.d.slice(8, 10))
+          + '<em class="albl va">변동</em><em class="albl ' + (e.es ? 'es' : 'op') + '">' + (e.es ? '필수' : '선택') + '</em></span></span>'
+          + '<span class="aamt">' + num(e.a) + '<small>원</small></span></div>').join('') : '<div class="aempty">고정이 아닌 지출 기록이 없어요</div>';
+        const cmpTxt = p ? ('전년 대비 총지출 ' + ((c.exp - p.exp) >= 0 ? '+' : '') + (p.exp ? ((c.exp - p.exp) / p.exp * 100).toFixed(1) : '0.0') + '%') : '첫 기록 연도';
+        expRow = '<tr class="yexp-row"><td colspan="5"><div class="yexp-box">'
+          + '<div class="yexp-hd">' + ys + '년 지출이 컸던 원인 Top 3<span class="yexp-cmp">' + cmpTxt + '</span></div>'
+          + '<div class="yexp-sd">분류별 지출 합계</div>' + catRows
+          + '<div class="yexp-sd">큰 비정기 지출 (변동 · 금액순)</div>' + bigRows
+          + '<div class="anote">분류 합계는 고정비 포함 그해 전체 지출 · 비정기 = 고정이 아닌 변동 지출 중 큰 금액</div>'
+          + '</div></td></tr>';
+      }
+      return mainRow + expRow;
+    }).join('');
+    const tableCard = '<div class="block ytablecard">'
+      + '<div class="bh"><h3>연도별 요약 표<span class="unit">만원</span></h3><span class="num">전체 ' + years.length + '년</span></div>'
+      + '<table class="ytable" id="anYearTable"><thead><tr><th>연도</th><th>수입</th><th>지출</th><th>잔액</th><th>월평균<span class="thsub">지출</span></th></tr></thead><tbody>' + rows + '</tbody></table>'
+      + '<p class="note">월평균은 기록이 있는 달 기준 · 연도 행을 누르면 그해 지출이 컸던 원인 Top 3가 아래에 펼쳐져요</p>'
+      + '</div>';
+
+    body.innerHTML = pick + sumCard + chartCard + tableCard;
+
+    /* 이벤트 — 연도 이동 · 달 선택 · 연도 행 펼치기 */
+    const pv = $('#yPrev', body), nx = $('#yNext', body);
+    if (pv) pv.onclick = () => { const ny = years[yi - 1]; if (!ny) return; state.ay = ny; state.aMo = null; state.aYrOpen = null; renderAnnual(); };
+    if (nx) nx.onclick = () => { const ny = years[yi + 1]; if (!ny) return; state.ay = ny; state.aMo = null; state.aYrOpen = null; renderAnnual(); };
+    $$('#anMoChart .ahit.live', body).forEach(r => {
+      const go = () => {
+        const m = Number(r.dataset.m);
+        state.aMo = state.aMo === m ? null : m;
+        renderAnnual();
+      };
+      r.onclick = go;
+      r.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } };
+    });
+    $$('#anYearTable tr.yrow', body).forEach(tr => {
+      const go = () => {
+        const ys = tr.dataset.y;
+        state.aYrOpen = state.aYrOpen === ys ? null : ys;
+        renderAnnual();
+      };
+      tr.onclick = go;
+      tr.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } };
+    });
+  }
+
   function renderAnalysis() {
     const an = $('#anBody');
+    syncAnSeg();
+    /* v3.32: 연간 탭 */
+    if (state.av === 'annual') { renderAnnual(); return; }
     /* v3.11: 기록이 없는 달은 0%·0원·— 벽 대신 안내 카드 한 장으로 */
     if (!inMonth(state.mo).length) {
       const ml = state.mo === CUR_MO ? '이번 달' : Number(state.mo.slice(5, 7)) + '월';
@@ -5033,11 +5464,22 @@ const SEED_RAW = [
     $('#scroll').scrollTop = 0;
   }
   $$('.tab').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+  /* v3.32: 분석 상단 월간 | 연간 세그먼트 — 열간 기록이 없어도 항상 보임 */
+  $$('#anSeg button').forEach(b => b.onclick = () => {
+    const v = b.dataset.av === 'annual' ? 'annual' : 'month';
+    if (state.av === v) return;
+    state.av = v;
+    if (v === 'month') state.aYrOpen = null;
+    renderAnalysis();
+    $('#scroll').scrollTop = 0;
+  });
 
   function setMonth(mo) {
     state.mo = mo;
     resetDayForMonth(mo);
     state.all = false;
+    /* v3.32: 달을 바꾸면 연간 선택 연도·달·펼친 연도 초기화 (연간 연도 기본값 = 보는 달의 연도) */
+    state.ay = null; state.aMo = null; state.aYrOpen = null;
     /* 직접 지정 기간은 보던 달을 따라 같은 길이로 이동 */
     if (state.cRange === 'c' && state.cFrom && state.cTo) {
       const len = (monthSpan(state.cFrom, state.cTo) || []).length || 6;
@@ -6054,7 +6496,7 @@ const SEED_RAW = [
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-    navigator.serviceWorker.register('sw.js?v=34').then(reg => {
+    navigator.serviceWorker.register('sw.js?v=35').then(reg => {
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;
         if (!w) return;
@@ -6236,6 +6678,11 @@ const SEED_RAW = [
     suggest: (t, n) => suggestFor(t, n),
     topCat: topCat,
     renderAnalysis: renderAnalysis,
+    /* v3.32: 연간 분석 테스트용 */
+    anView: v => {
+      if (v === 'month' || v === 'annual') { state.av = v; renderAnalysis(); }
+      return { av: state.av, year: state.ay, mo: state.aMo, yrOpen: state.aYrOpen };
+    },
     openForm: openForm, saveForm: saveForm,
     formState: fs,
     setTyped: v => { q.value = v; q.dispatchEvent(new Event('input')); },
