@@ -68,46 +68,9 @@
   }
   .fab svg{width:16px;height:16px}
 
-  /* ── 요약 벤토 (비대칭 2열 · 왼쪽 잔액 크게 / 오른쪽 입금·지출) ── */
-  .summary{
-    margin:0 12px 8px;flex:none;
-    display:grid;grid-template-columns:1.42fr 1fr;grid-template-rows:1fr 1fr;gap:7px;height:120px;
-  }
-  .bnBig{
-    grid-row:1/3;position:relative;overflow:hidden;min-width:0;border-radius:16px;height:100%;
-    padding:10px 12px;display:flex;flex-direction:column;
-    background:radial-gradient(circle at 112% -6%,rgba(49,130,246,.16),rgba(49,130,246,0) 62%),var(--card);
-    box-shadow:0 1px 2px rgba(23,31,40,.04),0 4px 14px rgba(23,31,40,.045);
-  }
-  .bnLb{position:relative;z-index:1;display:block;font-size:9.5px;font-weight:700;color:var(--ink3)}
-  .bnBal{position:relative;z-index:1;display:block;margin-top:2px;font-size:21px;font-weight:800;letter-spacing:-.055em;line-height:1.3;color:var(--ink);white-space:nowrap}
-  .bnBal.sm{font-size:17.5px}
-  .bnBal small{font-size:10px;font-weight:700;color:var(--ink3);margin-left:1px;letter-spacing:0}
-  .bnDaily{position:relative;z-index:1;display:block;margin-top:2px;font-size:9.2px;font-weight:600;color:var(--ink3);white-space:nowrap}
-  .bnDaily b{font-weight:800;color:var(--ink2)}
-  .bnRateRow{position:relative;z-index:1;display:flex;align-items:baseline;gap:3px;margin-top:auto}
-  .bnRateRow span{font-size:8.6px;font-weight:600;color:var(--ink3)}
-  .bnRateRow b{margin-left:auto;font-size:11px;font-weight:800;color:var(--blue);letter-spacing:-.03em}
-  .bnGauge{position:relative;z-index:1;height:5px;border-radius:3px;background:#EBF0F7;overflow:hidden;margin:4px 0 3px}
-  .bnGauge i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#5B9BF8,#3182F6)}
-  .bnLeft{position:relative;z-index:1;display:block;font-size:8.4px;font-weight:600;color:#AEB7C2;white-space:nowrap}
-  .bnMini{
-    min-width:0;background:var(--card);border-radius:16px;padding:7px 11px;height:100%;
-    display:flex;flex-direction:column;justify-content:center;
-    box-shadow:0 1px 2px rgba(23,31,40,.04),0 4px 14px rgba(23,31,40,.045);
-  }
-  .bnMini .lb{display:flex;align-items:center;gap:4px;font-size:9.5px;line-height:1.2;font-weight:700;color:var(--ink3);white-space:nowrap}
-  .bnMini .lb i{width:5px;height:5px;border-radius:50%;display:block;flex:none}
-  .bnMini .vl{display:block;margin-top:1px;font-size:12.5px;font-weight:800;letter-spacing:-.045em;line-height:1.3;white-space:nowrap}
-  .bnMini .vl.sm{font-size:11px}
-  .bnMini .vl small{font-size:8.5px;font-weight:700;color:var(--ink3);margin-left:1px;letter-spacing:0}
-  .bnMini .sb{display:block;font-size:8px;line-height:1.2;font-weight:600;color:#AEB7C2}
-  .bnMini.inc{background:linear-gradient(152deg,#EDF4FF,#FFFFFF 66%)}
-  .bnMini.inc .lb i{background:var(--blue);box-shadow:0 0 0 2.5px var(--blue-soft)}
-  .bnMini.inc .vl{color:var(--blue)}
-  .bnMini.exp{background:linear-gradient(152deg,#FFF3F4,#FFFFFF 66%)}
-  .bnMini.exp .lb i{background:var(--red);box-shadow:0 0 0 2.5px var(--red-soft)}
-  .bnMini.exp .vl{color:var(--ink)}
+  /* v3.33: 기록 탭 요약도 분석 → 월간과 같은 .mo-sum 단일 흰 카드.
+     .summary 는 제자리(#app 달력 앞 · 분석 탭에선 #an 안)와 숨김(fit8·키보드·분석 이동)만 맡는 래퍼입니다. */
+  .summary{margin:0 12px;flex:none}
 
   /* ── 월간 달력 ── */
   .calwrap{
@@ -971,26 +934,8 @@
   .gear{color:#5A6675}
 
   /* ── 카드 표면: 미세 테두리 + 깊이 있는 그림자 ── */
-  .bnBig,.bnMini,.calwrap,.block,.hintcard,.mig{box-shadow:var(--sh-card);border:var(--hair)}
+  .calwrap,.block,.hintcard,.mig{box-shadow:var(--sh-card);border:var(--hair)}
   .cutcard{box-shadow:0 1px 1px rgba(23,31,40,.03),0 6px 16px rgba(245,166,35,.11)}
-
-  /* ── 요약: 숫자 위계 · 수입 파랑 / 지출 빨강 / 잔액 검정 ── */
-  .bnLb{font-size:10px;font-weight:800;color:#7C8794;letter-spacing:-.01em}
-  .bnBal{font-size:22px;font-weight:800;letter-spacing:-.06em;color:var(--ink)}
-  .bnMini .lb{font-size:10px;font-weight:800;color:#7C8794}
-  .bnMini .vl{font-size:13px;font-weight:800;letter-spacing:-.05em}
-  .bnMini.inc .vl{color:var(--blue)}
-  .bnMini.exp .vl{color:var(--red)}
-  .bnMini .sb{font-size:8.6px;font-weight:700;color:#95A0AC}
-  .bnLeft{font-size:8.6px;font-weight:600;color:#8B95A1}
-  .bnLeft.over{color:#D33B4A;font-weight:700}
-  .bnBal.zero{color:#9AA4B0}
-  .bnMini .vl.zero{color:#9AA4B0}
-  .bnGauge{height:5px;background:#EDF1F7}
-  .bnGauge i{background:linear-gradient(90deg,#5B9BF8,#2F6FE0)}
-  .bnGauge i.over{background:linear-gradient(90deg,#FF8A70,#F04452)}
-  .bnRateRow b{font-size:11.5px;color:var(--blue)}
-  .bnRateRow b.over{color:var(--red)}
 
   /* ── 달력: 오늘은 연한 파랑 원 (점•금액 겹칩 없음) ── */
   .cd.today .dn::after{display:none}
@@ -1056,8 +1001,6 @@
   .eye{height:30px;padding:0 9px;border-radius:8px;background:#EEF2F7;color:#4E5968;font-size:10.5px;font-weight:800;flex:none}
   .eye.on{background:#E8F1FF;color:#1F63D6}
 
-  /* ── 분석 탭: 요약 카드까지 함께 스크롤 ── */
-  .an .summary{margin:0 0 9px;height:120px}
   .app.antab main{padding-bottom:calc(30px + env(safe-area-inset-bottom, 0px))}
 
   /* ══════════ v3.18: 즐겨찾기 — 빠른 입력 위 ★ 버튼 · 내역 행 ☆/★ · 선택 시트 · 항목 시트 제목 ★ ══════════ */
@@ -1292,7 +1235,25 @@
     letter-spacing:-.02em;transition:background .15s ease,color .15s ease,box-shadow .15s ease;
   }
   .ansegs button.on{background:#fff;color:var(--ink);font-weight:800;box-shadow:0 1px 3px rgba(23,31,40,.09)}
-  .an.ayear .summary{display:none}
+  /* v3.33: 분석 탭에서는 기록 탭 .summary 를 쓰지 않음 — 월간은 #anBody 첫 자리 .mo-sum(#anMoSum), 연간은 자체 요약 카드 */
+  .an .summary{display:none}
+
+  /* ══════════ v3.33: 분석 → 월간 상단 요약 카드 (시안 v2 .mo-sum 단일 흰 카드) ══════════ */
+  .mo-sum{
+    background:#fff;border-radius:16px;padding:15px 15px 14px;margin:0 0 9px;
+    border:var(--hair);box-shadow:var(--sh-card);
+  }
+  .mo-bal-lbl{font-size:11.5px;font-weight:600;color:var(--ink3)}
+  .mo-bal-val{font-size:26px;font-weight:800;letter-spacing:-.04em;color:var(--ink);margin-top:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .mo-ie{
+    display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;
+    padding-top:11px;border-top:1px solid var(--line);
+  }
+  .mo-ie-box{background:#F6F8FB;border-radius:11px;padding:9px 11px;min-width:0}
+  .mo-ie-box span{display:block;font-size:10.5px;font-weight:600;color:var(--ink3)}
+  .mo-ie-box b{display:block;font-size:15px;font-weight:800;letter-spacing:-.03em;margin-top:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .mo-ie-box b.inc{color:var(--blue)}
+  .mo-ie-box b.exp{color:var(--red)}
 
   /* 연간 — 연도 선택 바 */
   .ynavrow{display:flex;align-items:center;gap:8px;margin:0 2px 10px}
@@ -1421,16 +1382,14 @@
   </header>
 
   <section class="summary">
-    <div class="bnBig" id="s-balwrap">
-      <span class="bnLb" id="s-balLb">이번 달 잔액</span>
-      <b class="bnBal" id="s-bal"></b>
-      <span class="bnDaily" id="s-daily"></span>
-      <div class="bnRateRow"><span>지출률</span><b id="s-rate">0%</b></div>
-      <div class="bnGauge"><i id="s-gauge" style="width:0%"></i></div>
-      <span class="bnLeft" id="s-left"></span>
+    <div class="mo-sum" id="recMoSum">
+      <div class="mo-bal-lbl">이번 달 잔액</div>
+      <div class="mo-bal-val">0원</div>
+      <div class="mo-ie">
+        <div class="mo-ie-box"><span>수입</span><b class="inc">0원</b></div>
+        <div class="mo-ie-box"><span>지출</span><b class="exp">0원</b></div>
+      </div>
     </div>
-    <div class="bnMini inc"><span class="lb"><i></i>수입</span><b class="vl" id="s-inc"></b><span class="sb" id="s-incSub">이번 달</span></div>
-    <div class="bnMini exp"><span class="lb"><i></i>지출</span><b class="vl" id="s-exp"></b><span class="sb" id="s-expSub">이번 달</span></div>
   </section>
 
   <section class="calwrap">
@@ -1758,7 +1717,7 @@
 
       <div class="sgroup">
         <div class="gt">앱</div>
-        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.32</span></div>
+        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.33</span></div>
         <div class="srow"><span class="sl">홈 화면</span><span class="sv" id="homeHint">Safari 공유 → 홈 화면에 추가</span></div>
         <div class="snote">앱은 오프라인에서도 열리고, 기록은 이 기기에 먼저 저장된 뒤 공유가 켜져 있으면 남편 폰과 맞춰집니다.</div>
       </div>
@@ -2070,7 +2029,7 @@ const SEED_RAW = [
   const V2_SYNC_KEY = 'woorijip-gagebu-v2-sync';
   const OLD_KEY = 'woorijip-gagebu-v1';
   const OLD_SYNC_KEY = 'woorijip-gagebu-sync';
-  const APP_VERSION = 'v3.32';
+  const APP_VERSION = 'v3.33';
   /* v3.20: 안드로이드 여부 — 권한 안내 문구·키보드 문구를 플랫폼에 맞게 */
   const ANDROID = /Android/i.test(navigator.userAgent || '');
   /* v3.31: iOS · 홈 화면 앱(standalone) 판별 — 공유 링크 붙여넣기 안내 · JSON 백업 공유 · 마이크 권한 문구 분기 */
@@ -2611,40 +2570,29 @@ const SEED_RAW = [
   }
 
   /* ══════════════════ 렌더: 요약 · 달력 · 내역 ══════════════════ */
-  function renderSummary() {
+  /* v3.33: 월간 요약 카드 1벌 — 기록 탭 .summary 안(#recMoSum)과 분석 → 월간 #anBody 첫 자리(#anMoSum)가
+     같은 모양(.mo-sum) · 같은 totals(state.mo) · 같은 표기 규칙을 씁니다.
+     잔액은 적자·0원과 무관하게 항상 검정(--ink), 수입 파랑, 지출 빨강.
+     부호: 잔액 >0 '+', 수입 >0 '+', 지출 >0 '-', 0원은 부호 없이 '0원'.
+     라벨: 이번 달이면 '이번 달 잔액', 아니면 'M월 잔액'. */
+  function moSumHTML(id) {
     const t = totals(state.mo);
-    const dayCnt = state.mo === CUR_MO ? Math.max(1, TODAY_DAY) : daysIn(state.mo);
-    const daily = dayCnt ? Math.round(t.exp / dayCnt) : 0;
-    const rate = t.inc > 0 ? pct(t.exp, t.inc) : 0;
-    const balTxt = (t.bal > 0 ? '+' : '') + num(t.bal);
-    const $bal = $('#s-bal');
-    $bal.innerHTML = balTxt + '<small>원</small>';
-    $bal.classList.toggle('sm', balTxt.length > 11);
-    $bal.classList.toggle('zero', !t.bal);
-    /* v3.11: 보고 있는 달에 맞춰 '이번 달' → '11월' */
     const ml = state.mo === CUR_MO ? '이번 달' : Number(state.mo.slice(5, 7)) + '월';
-    $('#s-balLb').textContent = ml + ' 잔액';
-    $('#s-incSub').textContent = ml;
-    $('#s-expSub').textContent = ml;
-    $('#s-daily').innerHTML = '하루 평균 <b>' + num(daily) + '원</b>';
-    const over = t.inc > 0 && rate > 100;
-    $('#s-rate').textContent = t.inc > 0 ? rate + '%' : (t.exp ? '—' : '0%');
-    $('#s-rate').classList.toggle('over', over);
-    $('#s-gauge').style.width = Math.min(100, Math.max(0, rate)) + '%';
-    $('#s-gauge').classList.toggle('over', over);
-    const $left = $('#s-left');
-    $left.classList.toggle('over', over);
-    $left.textContent = t.inc > 0
-      ? (t.bal < 0 || over ? '수입보다 많이 썼어요' : '남은 비율 ' + Math.max(0, 100 - rate) + '%')
-      : '수입을 넣으면 지출률이 보여요';
-    const incTxt = (t.inc ? '+' : '') + num(t.inc), expTxt = (t.exp ? '-' : '') + num(t.exp);
-    const $inc = $('#s-inc'), $exp = $('#s-exp');
-    $inc.innerHTML = incTxt + '<small>원</small>';
-    $exp.innerHTML = expTxt + '<small>원</small>';
-    $inc.classList.toggle('sm', incTxt.length > 11);
-    $exp.classList.toggle('sm', expTxt.length > 11);
-    $inc.classList.toggle('zero', !t.inc);
-    $exp.classList.toggle('zero', !t.exp);
+    const balTxt = (t.bal > 0 ? '+' : '') + num(t.bal);
+    const incTxt = (t.inc ? '+' : '') + num(t.inc);
+    const expTxt = (t.exp ? '-' : '') + num(t.exp);
+    return '<div class="mo-sum"' + (id ? ' id="' + id + '"' : '') + '>'
+      + '<div class="mo-bal-lbl">' + ml + ' 잔액</div>'
+      + '<div class="mo-bal-val">' + balTxt + '원</div>'
+      + '<div class="mo-ie">'
+      + '<div class="mo-ie-box"><span>수입</span><b class="inc">' + incTxt + '원</b></div>'
+      + '<div class="mo-ie-box"><span>지출</span><b class="exp">' + expTxt + '원</b></div>'
+      + '</div></div>';
+  }
+
+  function renderSummary() {
+    const sum = $('.summary');
+    if (sum) sum.innerHTML = moSumHTML('recMoSum');
   }
 
   /* v3.23: 달을 바꾸면 달력 행 수(5행↔6행)가 달라져 높이가 바뀌므로 fitApp을 다시 돌릴 통로 */
@@ -3656,6 +3604,9 @@ const SEED_RAW = [
     });
   }
 
+  /* v3.33: 분석 → 월간 상단 요약 카드 — 기록 탭 .summary 와 같은 moSumHTML('anMoSum') 하나로 그립니다.
+     (수치·표기·색 규칙은 위 moSumHTML · totals(state.mo) 한 곳에만 있습니다.) */
+
   function renderAnalysis() {
     const an = $('#anBody');
     syncAnSeg();
@@ -3684,7 +3635,7 @@ const SEED_RAW = [
     /* v3.21: 소분류 내역이 열려 있으면 그 대분류는 펼친 채로 다시 그립니다 */
     if (state.inlineK && state.inlineSrc === 'cmp' && state.inlineSub) state.accOpen[state.inlineK] = true;
     /* v3.9: 월별 수입·지출 막대 카드 제거 — 첫 카드는 지출 구조입니다 */
-    an.innerHTML = renderStruct() + renderVolume() + renderCompare();
+    an.innerHTML = moSumHTML('anMoSum') + renderStruct() + renderVolume() + renderCompare();
     setupMonthScroll();
     /* v3.26: 줄일 수 있는 돈 박스 → 선택 지출 내역 시트 */
     const cutBtn = $('#cutcard', an);
@@ -6496,7 +6447,7 @@ const SEED_RAW = [
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-    navigator.serviceWorker.register('sw.js?v=35').then(reg => {
+    navigator.serviceWorker.register('sw.js?v=36').then(reg => {
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;
         if (!w) return;
