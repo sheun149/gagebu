@@ -1463,6 +1463,102 @@
   .mocell.on{background:var(--blue);color:#fff;box-shadow:0 2px 8px rgba(49,130,246,.3)}
   .mocur{margin-top:10px;width:100%;height:44px;border-radius:12px;background:#EAF2FF;color:var(--blue-dk);font-size:13px;font-weight:800}
   .mocur.on{background:#F2F5F9;color:var(--ink3)}
+
+  /* ══════════════════ v3.36: 시안 A — 헤더 3버튼(56px) · 요약 슬림 1.5단 · 한 줄 기록 달력 위(46px) · 달력 44px · 내역 48px ══════════════════ */
+  /* 상단: ＋ 제거 → 월 텍스트(탭하면 월 선택) · 검색 · 설정 3버튼 · 높이 56px */
+  .topbar{min-height:56px;padding-top:max(calc(env(safe-area-inset-top, 0px) + 8px), 20px);padding-bottom:4px;padding-right:10px;padding-left:6px;gap:4px}
+  .topbar .month{margin-right:auto}
+  .topbar .month .mo-btn{height:28px;font-size:19px;padding:0 4px 0 5px}
+  .topbar .month .mo-btn .mchev{width:12px;height:12px}
+  .topbar .srchbtn,.topbar .gear{width:32px;height:32px}
+  .topbar .srchbtn svg{width:16px;height:16px}
+  .topbar .gear svg{width:17px;height:17px}
+
+  /* 요약 — 기록 탭(.summary)만 슬림 1.5단. 분석 탭 #anMoSum(.mo-sum)은 그대로 둡니다 */
+  .summary{margin:6px 12px 6px}
+  .summary .mo-sum{margin:0;padding:7px 12px 6px;border-radius:14px}
+  .summary .mo-top{align-items:center;gap:7px}
+  .summary .mo-main{display:flex;align-items:baseline;gap:6px;min-width:0}
+  .summary .mo-bal-lbl{font-size:10px;line-height:1.2;white-space:nowrap}
+  .summary .mo-bal-val{font-size:21px;line-height:1.05;margin-top:0;letter-spacing:-.04em}
+  .summary .mo-rate{width:92px;min-width:92px;gap:1.5px}
+  .summary .mo-chip{height:17px;padding:0 6px;font-size:9px;border-radius:9px}
+  .summary .mo-bar{height:4px}
+  .summary .mo-rate-lb{font-size:9px;line-height:1.15}
+  .summary .mo-ie{margin-top:4px;padding-top:4px;gap:6px}
+  .summary .mo-ie-box{display:flex;align-items:baseline;justify-content:space-between;gap:4px;padding:3px 8px;border-radius:8px}
+  .summary .mo-ie-box span{display:inline;font-size:9px;line-height:1.2}
+  .summary .mo-ie-box b{display:inline;font-size:12px;line-height:1.2;margin-top:0;letter-spacing:-.03em}
+
+  /* 한 줄 기록 + 즐겨찾기 — 달력 위 · 46px */
+  .quick{margin:0 12px 6px}
+  .quick .qrow{gap:6px}
+  .qbar{padding:0 5px 0 14px;border-radius:15px;gap:5px;height:46px}
+  .qbar input{font-size:14.5px;letter-spacing:-.02em}
+  .qbar input::placeholder{color:#5E6B7E;opacity:1}
+  .mic{width:36px;height:36px;border-radius:50%}
+  .mic .mici{width:17px;height:17px}
+  .qsave{width:36px;height:36px}
+  .favpill{height:46px;padding:0 10px;border-radius:15px;gap:5px;font-size:12.5px}
+  .favpill .st svg{width:14px;height:14px}
+  .favpill .cnt{min-width:20px;height:20px;padding:0 5px;border-radius:10px;font-size:11px}
+
+  /* 달력 카드 — 칸 44px · 요일 줄 16px(10px 700) · 날짜 11px(원 20px) · 금액 9.0px(행간 10.5px) */
+  .calwrap{margin:0 12px 6px;padding:8px 2px 6px;border-radius:14px}
+  .dow{height:16px;align-items:center}
+  .dow span{font-size:10px;font-weight:700;color:#5E6B7E}
+  .dow span:first-child{color:#C81E1E}
+  .dow span:last-child{color:#2563EB}
+  .calgrid{grid-auto-rows:minmax(44px,auto)}
+  .cd{padding:1.5px 0}
+  .cd .dn{width:20px;height:20px;font-size:11px;line-height:1;flex:none}
+  .cd .ci,.cd .ce{font-size:9px;line-height:10.5px;font-weight:800;letter-spacing:-.05em;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .cd .ci{color:#2563EB;margin-top:0}
+  .cd .ce{color:#C81E1E}
+  .cd.empty .dn{color:#5E6B7E;font-weight:500}
+  .cd.sun .dn{color:#C81E1E}
+  .cd.sat .dn{color:#2563EB}
+  .cd.today:not(.sel) .dn{background:transparent;color:#2563EB;font-weight:800;box-shadow:inset 0 0 0 2px #2563EB}
+  .cd.sel .dn{background:#2563EB;color:#fff;font-weight:800;box-shadow:0 2px 6px rgba(37,99,235,.30)}
+  .cd.void .dn{color:#CDD4DD}
+
+  /* 선택일 헤더 · 그날 내역 행 48px */
+  .daybar{padding:0 12px 4px;gap:5px}
+  .daybar b{font-size:11.5px}
+  .daybar .dm{font-size:10px}
+  .daybar .all{font-size:9.5px}
+  .app:not(.antab) main{padding:0 12px calc(6px + env(safe-area-inset-bottom, 0px))}
+  #rec .row{gap:7px;padding:4px 9px;margin-bottom:4px;border-radius:11px;min-height:48px}
+  #rec .row .l1{gap:4px;margin-bottom:0}
+  #rec .row .name{font-size:12px}
+  #rec .row .l2{font-size:9.5px;line-height:1.2;gap:4px}
+  #rec .badge{width:26px;height:26px;border-radius:8px;font-size:8.5px}
+  #rec .who{font-size:9px;line-height:13px}
+  #rec .tag{font-size:8.5px;padding:1px 4px}
+  #rec .amt{font-size:12.5px}
+
+  /* fitApp 축소 사다리 — 새 기준(칸 44 / 원 20 / 날짜 11 / 금액 9.0 · 행간 10.5)에 비례 조정 */
+  .app.fit1 .calgrid{grid-auto-rows:minmax(40px,auto)}
+  .app.fit1 .cd{padding:1px 0}
+  .app.fit1 .cd .dn{width:18px;height:18px;font-size:10px}
+  .app.fit1 .cd .ci,.app.fit1 .cd .ce{font-size:8.4px;line-height:9.6px}
+  .app.fit3 .topbar{min-height:48px;padding-top:max(calc(env(safe-area-inset-top, 0px) + 4px), 14px);padding-bottom:2px}
+  .app:not(.antab).fit2 main,.app:not(.antab).fit3 main,.app:not(.antab).fit5 main,.app:not(.antab).fit6 main{padding-bottom:calc(6px + env(safe-area-inset-bottom, 0px))}
+  .app.fit4 .calgrid{grid-auto-rows:minmax(36px,auto)}
+  .app.fit4 .cd{padding:0}
+  .app.fit4 .cd .dn{width:17px;height:17px;font-size:9.6px}
+  .app.fit4 .cd .ci,.app.fit4 .cd .ce{font-size:8px;line-height:9px}
+  .app.fit5 .calgrid{grid-auto-rows:minmax(33px,auto)}
+  .app.fit5 .cd .dn{width:15.5px;height:15.5px;font-size:9px}
+  .app.fit5 .cd .ci,.app.fit5 .cd .ce{font-size:7.6px;line-height:8.4px}
+  .app.fit6 .calgrid{grid-auto-rows:minmax(30px,auto)}
+  .app.fit6 .cd .dn{width:14px;height:14px;font-size:8.4px}
+  .app.fit6 .cd .ci,.app.fit6 .cd .ce{font-size:7.2px;line-height:7.8px}
+  .app.fit7 .calgrid{grid-auto-rows:minmax(28px,auto)}
+  .app.fit7 .cd .dn{width:12.5px;height:12.5px;font-size:8px}
+  .app.fit7 .cd .ci,.app.fit7 .cd .ce{font-size:6.8px;line-height:7.4px}
+  .app.fit7 .qbar{height:40px}
+
 </style>
 </head>
 <body>
@@ -1476,9 +1572,6 @@
     </div>
     <button class="srchbtn" id="searchBtn" aria-label="내역 검색">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    </button>
-    <button class="addbtn" id="addBtn" aria-label="가계부 등록">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
     </button>
     <button class="gear" id="gearBtn" aria-label="설정">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .32 1.77l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.6 1.6 0 0 0-1.77-.32 1.6 1.6 0 0 0-1 1.47V21a2 2 0 1 1-4 0v-.11a1.6 1.6 0 0 0-1.05-1.47 1.6 1.6 0 0 0-1.77.32l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.6 1.6 0 0 0 4.6 15a1.6 1.6 0 0 0-1.47-1H3a2 2 0 1 1 0-4h.11A1.6 1.6 0 0 0 4.6 8.9a1.6 1.6 0 0 0-.32-1.77l-.06-.06A2 2 0 1 1 7.05 4.24l.06.06A1.6 1.6 0 0 0 8.88 4.6 1.6 1.6 0 0 0 9.9 3.13V3a2 2 0 1 1 4 0v.11a1.6 1.6 0 0 0 1 1.47 1.6 1.6 0 0 0 1.77-.32l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.6 1.6 0 0 0-.32 1.77V8.9c.2.6.68 1.03 1.3 1.1H21a2 2 0 1 1 0 4h-.11a1.6 1.6 0 0 0-1.47 1z"/></svg>
@@ -1503,11 +1596,6 @@
         <div class="mo-ie-box"><span>지출</span><b class="exp">0원</b></div>
       </div>
     </div>
-  </section>
-
-  <section class="calwrap">
-    <div class="dow"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
-    <div class="calgrid" id="calgrid"></div>
   </section>
 
   <section class="quick">
@@ -1544,6 +1632,12 @@
     </div>
     <div class="sugg qsugg" id="qSugg"></div>
   </section>
+
+  <section class="calwrap">
+    <div class="dow"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+    <div class="calgrid" id="calgrid"></div>
+  </section>
+
 
   <div class="daybar">
     <b id="dayTitle">12월 12일 (토)</b>
@@ -1838,7 +1932,7 @@
 
       <div class="sgroup">
         <div class="gt">앱</div>
-        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.35</span></div>
+        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.36</span></div>
         <div class="srow"><span class="sl">홈 화면</span><span class="sv" id="homeHint">Safari 공유 → 홈 화면에 추가</span></div>
         <div class="snote">앱은 오프라인에서도 열리고, 기록은 이 기기에 먼저 저장된 뒤 공유가 켜져 있으면 남편 폰과 맞춰집니다.</div>
       </div>
@@ -2150,7 +2244,7 @@ const SEED_RAW = [
   const V2_SYNC_KEY = 'woorijip-gagebu-v2-sync';
   const OLD_KEY = 'woorijip-gagebu-v1';
   const OLD_SYNC_KEY = 'woorijip-gagebu-sync';
-  const APP_VERSION = 'v3.35';
+  const APP_VERSION = 'v3.36';
   /* v3.20: 안드로이드 여부 — 권한 안내 문구·키보드 문구를 플랫폼에 맞게 */
   const ANDROID = /Android/i.test(navigator.userAgent || '');
   /* v3.31: iOS · 홈 화면 앱(standalone) 판별 — 공유 링크 붙여넣기 안내 · JSON 백업 공유 · 마이크 권한 문구 분기 */
@@ -5535,7 +5629,7 @@ const SEED_RAW = [
     r.silbi = r.sb ? qSilbiVal() : 0;
     openForm(r);
   };
-  $('#addBtn').onclick = openFormFromBar;
+  if ($('#addBtn')) $('#addBtn').onclick = openFormFromBar;
 
   /* ══════════════════ 탭 · 월 이동 ══════════════════ */
   function setTab(t) {
@@ -5545,7 +5639,7 @@ const SEED_RAW = [
     const sum = $('.summary');
     if (sum) {
       if (t === 'analysis') { if (sum.parentElement !== $('#an')) $('#an').insertBefore(sum, $('#anBody')); }
-      else if (sum.parentElement !== $('#app')) $('#app').insertBefore(sum, $('.calwrap'));
+      else if (sum.parentElement !== $('#app')) $('#app').insertBefore(sum, $('.quick') || $('.calwrap'));
     }
     $('#app').classList.toggle('antab', t === 'analysis');
     $('#rec').classList.toggle('on', t === 'record');
@@ -6636,7 +6730,7 @@ const SEED_RAW = [
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-    navigator.serviceWorker.register('sw.js?v=38').then(reg => {
+    navigator.serviceWorker.register('sw.js?v=39').then(reg => {
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;
         if (!w) return;
@@ -6696,7 +6790,11 @@ const SEED_RAW = [
       const tb = document.querySelector('.tabbar');
       if (!tb) return;
       if (kbup) { FIT_STEPS.forEach(c => appEl.classList.remove(c)); return; }
-      const fits = () => tb.getBoundingClientRect().bottom <= appEl.getBoundingClientRect().bottom + 0.5;
+      /* v3.36: 달력·요약이 작아져 보통 화면에선 탭바가 넘치지 않으므로, 아주 짧은 화면(360×640 등)에서
+         그날 내역 자리가 3줄(152px + 아래 여백 6px = 158px) 미만으로 줄면 달력을 한 단계씩 접습니다 */
+      const scEl = document.getElementById('scroll');
+      const fits = () => tb.getBoundingClientRect().bottom <= appEl.getBoundingClientRect().bottom + 0.5
+        && (!scEl || scEl.clientHeight >= 158);
       FIT_STEPS.forEach(c => appEl.classList.remove(c));
       for (const c of FIT_STEPS) {
         if (fits()) break;
