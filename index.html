@@ -232,25 +232,6 @@
   .stbar i.v{background:linear-gradient(90deg,#4FD2BE,#00C2A8)}
   .stbar i.e{background:linear-gradient(90deg,#3B6FD4,#5B93F0)}
   .stbar i.o{background:linear-gradient(90deg,#FFC24B,#FF9F1C)}
-  /* 줄일 수 있는 돈 · 전체 너비 앰버 카드 */
-  .cutcard{
-    margin-bottom:7px;border-radius:16px;padding:11px 13px 12px;border:1px solid #FFE8C4;
-    background:linear-gradient(135deg,#FFF8EC,#FFFDF8 64%);
-    box-shadow:0 1px 2px rgba(23,31,40,.03),0 4px 14px rgba(245,166,35,.10);
-  }
-  .cutTop{display:flex;align-items:baseline;gap:6px}
-  .cutTop .cl{font-size:11.5px;font-weight:700;color:#8A6218;letter-spacing:-.02em}
-  .cutTop b{margin-left:auto;font-size:17.5px;font-weight:800;color:#E07A00;letter-spacing:-.05em;white-space:nowrap}
-  .cutTop b i{font-style:normal;font-size:10px;font-weight:800;margin-left:1px;letter-spacing:0}
-  .cutSub{display:block;margin-top:3px;font-size:9px;font-weight:600;color:#B08A45;line-height:1.4;word-break:keep-all}
-  /* v3.26: 줄일 수 있는 돈 — 누르면 선택 지출 내역 시트가 열립니다 */
-  button.cutcard{display:block;width:100%;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .1s ease,filter .1s ease}
-  button.cutcard:active{transform:scale(.992);filter:brightness(.975)}
-  .cutTop .cutv{
-    flex:none;align-self:center;width:20px;height:20px;margin-left:1px;border-radius:50%;
-    background:#FFEFD2;color:#D88A1B;display:grid;place-items:center;
-  }
-  .cutTop .cutv svg{width:10px;height:10px;display:block}
   /* 줄일 수 있는 돈 내역 시트 */
   .sheet.cut .dhead .badge{background:#FFF3E0;color:#B57709}
   /* v3.27: 분류 칩을 누르면 그 대분류만 필터 — 맨 앞 '전체' 칩이 기본 선택 */
@@ -930,7 +911,6 @@
 
   /* ── 카드 표면: 미세 테두리 + 깊이 있는 그림자 ── */
   .calwrap,.block,.hintcard,.mig{box-shadow:var(--sh-card);border:var(--hair)}
-  .cutcard{box-shadow:0 1px 1px rgba(23,31,40,.03),0 6px 16px rgba(245,166,35,.11)}
 
   /* ── 달력: 오늘은 연한 파랑 원 (점•금액 겹칩 없음) ── */
   .cd.today .dn::after{display:none}
@@ -1743,81 +1723,84 @@
   .mo-budget .br b{color:var(--blue-dk)}
   .mo-budget.over .br i,.mo-budget.over .br b{color:#C22F3D}
 
-  /* ── 이번 달 소비 돌아보기 카드 (접힘 진입 → 펼침 4블록) ── */
+  /* ── 이번 달 소비 돌아보기 카드 (v3.40 r2 — 접힘 진입 → 통일 3블록) ── */
   .rv-block{background:#fff;border-radius:16px;padding:10px 13px 10px;margin-bottom:8px;border:var(--hair);box-shadow:var(--sh-card)}
   .rv-block:not(.open){cursor:pointer}
   .rv-head{display:flex;align-items:center;gap:6px}
   .rv-ic{width:19px;height:19px;border-radius:6px;background:#EAF2FF;color:#1F63D6;display:grid;place-items:center;flex:none}
   .rv-ic svg{width:12px;height:12px;display:block}
   .rv-title{font-size:12.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
-  .rv-mode{display:inline-flex;align-items:center;height:17px;padding:0 6px;border-radius:5px;background:var(--vc-soft);color:var(--vc-dk);font-size:8.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;flex:none}
+  .rv-mode{display:inline-flex;align-items:center;height:17px;padding:0 6px;border-radius:5px;background:#EDF1F6;color:#334155;font-size:8.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;flex:none}
   .rv-toggle{margin-left:auto;display:inline-flex;align-items:center;gap:1px;height:19px;padding:0 1px 0 6px;font-size:10.5px;font-weight:700;color:#4E5968;letter-spacing:-.02em;flex:none;position:relative}
   .rv-toggle::after{content:'';position:absolute;inset:-10px -4px}
   .rv-toggle svg{width:11px;height:11px;color:#6B7684;transition:transform .15s}
   .rv-block.open .rv-toggle svg{transform:rotate(180deg)}
-  .rv-lead{margin:4px 0 0;font-size:10px;font-weight:600;color:#5E6B7E;line-height:1.45;letter-spacing:-.01em;word-break:keep-all}
-  .rv-block.open .rv-lead{display:none}
-  .rv-peek{display:flex;gap:5px;margin-top:8px}
-  .rv-block.open .rv-peek,.rv-block.open .rv-peekn,.rv-block.open .rv-peek-empty{display:none}
   .rv-block:not(.open) .rv-foot,.rv-block:not(.open) .rv-body{display:none}
-  .rv-pk{background:#F6F8FB;border-radius:10px;padding:6px 8px 7px;min-width:0;flex:1 1 0}
-  .rv-pk .k{display:flex;align-items:center;gap:4px;font-size:9.5px;font-weight:700;color:#4E5968;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+  .rv-block.open .rv-key,.rv-block.open .rv-peekcap,.rv-block.open .rv-peek,.rv-block.open .rv-peekn,.rv-block.open .rv-peek-empty{display:none}
+  /* 접힘 — 선택 지출 요약 행 + 확 뛴 지출 미니 타일 3개 (모두 같은 #F7F9FC 톤) */
+  .rv-key{display:flex;align-items:center;gap:8px;margin-top:9px;padding:10px 11px 10px 12px;border-radius:12px;background:#F7F9FC;border:1px solid #E9EEF5}
+  .rv-key .lb{font-size:10.8px;font-weight:700;color:#4E5968;letter-spacing:-.02em;white-space:nowrap}
+  .rv-key .lb em{font-style:normal;font-weight:700;color:#5E6B7E}
+  .rv-key b{margin-left:auto;font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.045em;white-space:nowrap;line-height:1.12;font-variant-numeric:tabular-nums}
+  .rv-key b i{font-style:normal;font-size:9.5px;font-weight:800;margin-left:1px;letter-spacing:0}
+  .rv-peekcap{margin:9px 1px 0;font-size:9px;font-weight:800;color:#5E6B7E;letter-spacing:-.01em}
+  .rv-peek{display:flex;gap:5px;margin-top:5px}
+  .rv-pk{background:#F7F9FC;border:1px solid #E9EEF5;border-radius:10px;padding:6px 8px 7px;min-width:0;flex:1 1 0}
+  .rv-pk .k{display:flex;align-items:center;gap:4px;font-size:9.5px;font-weight:700;color:#4E5968;white-space:nowrap;overflow:hidden;letter-spacing:-.01em}
   .rv-pk .k i{width:6px;height:6px;border-radius:2px;flex:none;display:block}
-  .rv-pk b{display:block;margin-top:2px;font-size:12px;font-weight:800;letter-spacing:-.035em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+  .rv-pk .k .tn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .rv-pk .k .rvb{height:15px;padding:0 4px;font-size:8px}
+  .rv-pk b{display:block;margin-top:2px;font-size:12.5px;font-weight:800;letter-spacing:-.035em;color:#C81E1E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
   .rv-pk b i{font-style:normal;font-size:9px;font-weight:800;margin-left:1px}
-  .rv-pk.up b{color:#C81E1E}
-  .rv-peekn{margin-top:6px;font-size:9px;font-weight:600;color:#5E6B7E;letter-spacing:-.01em;white-space:nowrap}
+  /* 360 폭: 미니 타일 이름이 말줄임으로 잘리지 않도록 패딩·간격만 살짝 조임 (390 시안 그대로) */
+  @media (max-width:375px){ .rv-pk{padding:6px 6px 7px} .rv-pk .k{gap:3px} .rv-pk .k .rvb{padding:0 3px} }
+  .rv-peekn{margin-top:7px;font-size:9px;font-weight:600;color:#5E6B7E;letter-spacing:-.01em;white-space:nowrap}
   .rv-peekn b{font-weight:800;color:#1F63D6}
   .rv-peek-empty{margin-top:8px}
-  .rv-body{display:none;flex-direction:column;gap:4px;margin-top:8px}
-  .rv-block.open .rv-body{display:flex}
   .rvempty{padding:9px 2px 4px;font-size:10px;font-weight:600;color:#5E6B7E;line-height:1.45;letter-spacing:-.01em;word-break:keep-all}
-  .rvp{border-radius:13px;padding:6px 10px 7px;border:1px solid transparent}
-  .rvp-up{background:#F6F8FB}
-  .rvp-need{background:#F3FAF8;border-color:#CFE9E3}
-  .rvp-chk{background:#F4F8FF;border-color:#D3E3FC}
-  .rvp-h{display:flex;align-items:center;gap:5px;margin-bottom:3px}
-  .rvp-h .ic{width:18px;height:18px;border-radius:6px;display:grid;place-items:center;flex:none}
-  .rvp-h .ic svg{width:11px;height:11px;display:block}
-  .rvp-up .ic{background:#EAF2FF;color:#1F63D6}
-  .rvp-need .ic{background:#DFF3EE;color:#0B5E58}
-  .rvp-chk .ic{background:#E3EEFF;color:#1F63D6}
-  .rvp-h b{font-size:11px;font-weight:800;letter-spacing:-.025em;color:var(--ink);white-space:nowrap}
-  .rvp-h .sub{margin-left:auto;font-size:8.8px;font-weight:700;color:#5E6B7E;white-space:nowrap;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-  .rvup{display:block;width:100%;text-align:left;padding:5px 0;border-top:1px solid rgba(23,31,40,.05)}
-  .rvup:first-of-type{border-top:0;padding-top:1px}
-  .rvup:last-of-type{padding-bottom:0}
+  /* 3블록 공통 컨테이너 — 배경·테두리·라운드·패딩·헤더·타이포 전부 동일 */
+  .rv-body{display:none;flex-direction:column;gap:6px;margin-top:9px}
+  .rv-block.open .rv-body{display:flex}
+  .rvp{background:#F7F9FC;border:1px solid #E9EEF5;border-radius:14px;padding:10px 12px 11px}
+  .rvp-h{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+  .rvp-h .ic{width:24px;height:24px;border-radius:8px;background:#E8F1FF;color:#1F63D6;display:grid;place-items:center;flex:none}
+  .rvp-h .ic svg{width:13px;height:13px;display:block}
+  .rvp-h b{font-size:12px;font-weight:800;letter-spacing:-.025em;color:var(--ink);white-space:nowrap}
+  .rvp-h b em{font-style:normal;font-weight:700;color:#5E6B7E}
+  .rvp-h .sub{margin-left:auto;font-size:9.5px;font-weight:700;color:#5E6B7E;white-space:nowrap;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  /* 공통 칩(단일 톤) — 신규 · +81% · 미분류 · 지원금 포함 기준 */
+  .rvb{flex:none;display:inline-flex;align-items:center;height:16px;padding:0 5px;border-radius:5px;background:#EDF1F6;color:#334155;font-size:8.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;line-height:1}
+  /* ① 줄일 수 있는 돈 (선택 지출) — 금액 + 상위 3개 대분류 */
+  .rvcut{display:block;width:100%;min-height:46px;text-align:left;padding:3px 0 1px;-webkit-tap-highlight-color:transparent;transition:transform .1s ease,filter .1s ease}
+  .rvcut:active{transform:scale(.992);filter:brightness(.975)}
+  .rvcut .c1{display:flex;align-items:center;gap:4px}
+  .rvcut .amt{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.045em;white-space:nowrap;line-height:1.15;font-variant-numeric:tabular-nums}
+  .rvcut .amt i{font-style:normal;font-size:10px;font-weight:800;margin-left:1px;letter-spacing:0}
+  .rvcut .chev{margin-left:auto;width:16px;height:16px;color:#8B95A1;display:grid;place-items:center}
+  .rvcut .chev svg{width:11px;height:11px;display:block}
+  .rvcut .c2{margin-top:3px;font-size:9.5px;font-weight:600;color:#5E6B7E;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+  /* ② 지난달보다 확 뛴 지출 — 행: 이름 · 우측 +증가액 · 보조 +% / 신규 */
+  .rvup{display:block;width:100%;min-height:42px;text-align:left;padding:4px 0 3px}
   .rvup .u1{display:flex;align-items:center;gap:5px;min-width:0}
-  .rvup .rk{width:15px;height:15px;border-radius:5px;background:#fff;color:#4E5968;font-size:8.5px;font-weight:800;display:grid;place-items:center;flex:none;box-shadow:0 0 0 1px rgba(23,31,40,.06)}
+  .rvup .rk{width:15px;height:15px;border-radius:5px;background:#fff;color:#4E5968;font-size:8.5px;font-weight:800;display:grid;place-items:center;flex:none;box-shadow:0 0 0 1px #E3E8EF}
   .rvup .dot{width:6px;height:6px;border-radius:2px;flex:none;display:block}
   .rvup .nm{font-size:11.5px;font-weight:800;letter-spacing:-.025em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-  .rvup .amt{margin-left:auto;font-size:12px;font-weight:800;letter-spacing:-.03em;color:#C81E1E;white-space:nowrap;flex:none;font-variant-numeric:tabular-nums}
+  .rvup .amt{margin-left:auto;font-size:12.5px;font-weight:800;letter-spacing:-.03em;color:#C81E1E;white-space:nowrap;flex:none;font-variant-numeric:tabular-nums}
   .rvup .amt i{font-style:normal;font-size:9px;font-weight:800;margin-left:1px}
-  .rvup .chev{width:12px;height:12px;color:#6B7684;flex:none;display:grid;place-items:center}
-  .rvup .chev svg{width:10px;height:10px;display:block}
-  .rvup .u2{display:flex;align-items:center;gap:5px;margin-top:2px;padding-left:31px;min-width:0}
+  .rvup .chev{width:11px;height:11px;color:#8B95A1;flex:none;display:grid;place-items:center}
+  .rvup .chev svg{width:9px;height:9px;display:block}
+  .rvup .u2{display:flex;align-items:center;gap:5px;margin-top:1px;padding-left:31px;padding-right:16px;min-width:0}
   .rvup .mt{font-size:9px;font-weight:600;color:#5E6B7E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em;font-variant-numeric:tabular-nums;min-width:0}
-  .rvup .pc{margin-left:auto;flex:none;font-size:9px;font-weight:800;color:#C81E1E;white-space:nowrap;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-  .rvp-foot{margin:5px 0 0;padding-top:4px;border-top:1px dashed rgba(23,31,40,.08);font-size:8.6px;font-weight:600;color:#5E6B7E;line-height:1.45;letter-spacing:-.01em;word-break:keep-all}
-  .rvp-chk .rvp-foot{border-top-color:rgba(49,130,246,.15);color:#4E5F77}
-  .rvneed{display:flex;align-items:flex-start;gap:6px;padding:4px 0;border-top:1px solid rgba(15,118,110,.11)}
-  .rvneed:first-of-type{border-top:0;padding-top:1px}
-  .rvneed:last-of-type{padding-bottom:0}
-  .rvneed .b{flex:1;min-width:0}
-  .rvneed .nm{display:block;font-size:10.6px;font-weight:800;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
-  .rvneed .sb{display:block;margin-top:1px;font-size:9px;font-weight:600;color:#3F6360;line-height:1.4;word-break:keep-all;letter-spacing:-.01em}
-  .rvneed .amt{font-size:11.5px;font-weight:800;color:var(--ink);letter-spacing:-.03em;white-space:nowrap;flex:none;font-variant-numeric:tabular-nums}
-  .rvchk{display:flex;align-items:center;gap:6px;padding:4.5px 0;border-top:1px solid rgba(49,130,246,.11)}
-  .rvchk:first-of-type{border-top:0;padding-top:1px}
-  .rvchk .rtag{flex:none;display:inline-flex;align-items:center;justify-content:center;height:17px;min-width:40px;padding:0 5px;border-radius:5px;font-size:8.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
-  .rtag.mis{background:#FFF0DC;color:#A35200}
-  .rvchk .b{flex:1;min-width:0;display:flex;align-items:baseline;gap:3px;overflow:hidden}
-  .rvchk .nm{font-size:10.2px;font-weight:800;color:var(--ink);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .rvchk .sm{font-size:9px;font-weight:600;color:#5E6B7E;letter-spacing:-.01em;white-space:nowrap;flex:none}
-  .rvchk .amt{margin-left:auto;font-size:10.6px;font-weight:800;color:var(--ink);letter-spacing:-.03em;white-space:nowrap;flex:none;font-variant-numeric:tabular-nums}
-  .rvbtn{margin-top:6px;width:100%;height:32px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px #B9D3FA;color:#1F63D6;font-size:11.5px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center;gap:2px}
+  .rvup .u2 .rvb{margin-left:auto}
+  .rvp-foot{margin:6px 0 0;font-size:8.8px;font-weight:600;color:#5E6B7E;line-height:1.45;letter-spacing:-.01em;word-break:keep-all}
+  /* ③ 먼저 확인할 내역 — 미분류 행 + 3블록 톤의 필 버튼(44px) */
+  .rvck{display:flex;align-items:center;gap:6px;min-height:30px;padding:1px 0}
+  .rvck .tag{flex:none;display:inline-flex;align-items:center;justify-content:center;height:17px;padding:0 5px;border-radius:5px;font-size:8.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;background:#EDF1F6;color:#334155}
+  .rvck .nm{font-size:11px;font-weight:800;color:var(--ink);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .rvck .amt{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--ink);letter-spacing:-.03em;white-space:nowrap;flex:none;font-variant-numeric:tabular-nums}
+  .rvbtn{margin-top:7px;width:100%;height:44px;border-radius:11px;background:#EDF1F6;color:#1F63D6;font-size:12px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center;gap:3px}
   .rvbtn svg{width:11px;height:11px;display:block}
-  .rv-foot{margin-top:5px;font-size:8.6px;font-weight:600;color:#5E6B7E;line-height:1.45;word-break:keep-all;letter-spacing:-.01em}
+  .rv-foot{margin-top:6px;font-size:8.8px;font-weight:600;color:#5E6B7E;line-height:1.45;word-break:keep-all;letter-spacing:-.01em}
 
   /* ── 미분류 확인 시트(기존 #searchSheet 재사용) — rvmode 헤더 · 미분류 칩 · 이유 태그/설명 줄 ── */
   .sheet.search .rvsheet-t{display:none}
@@ -2252,7 +2235,7 @@
 
       <div class="sgroup">
         <div class="gt">앱</div>
-        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.39</span></div>
+        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.40</span></div>
         <div class="srow"><span class="sl">홈 화면</span><span class="sv" id="homeHint">Safari 공유 → 홈 화면에 추가</span></div>
         <div class="snote">앱은 오프라인에서도 열리고, 기록은 이 기기에 먼저 저장된 뒤 공유가 켜져 있으면 남편 폰과 맞춰집니다.</div>
       </div>
@@ -2584,7 +2567,7 @@ const SEED_RAW = [
   const V2_SYNC_KEY = 'woorijip-gagebu-v2-sync';
   const OLD_KEY = 'woorijip-gagebu-v1';
   const OLD_SYNC_KEY = 'woorijip-gagebu-sync';
-  const APP_VERSION = 'v3.39';
+  const APP_VERSION = 'v3.40';
   /* v3.20: 안드로이드 여부 — 권한 안내 문구·키보드 문구를 플랫폼에 맞게 */
   const ANDROID = /Android/i.test(navigator.userAgent || '');
   /* v3.31: iOS · 홈 화면 앱(standalone) 판별 — 공유 링크 붙여넣기 안내 · JSON 백업 공유 · 마이크 권한 문구 분기 */
@@ -3935,39 +3918,54 @@ const SEED_RAW = [
     shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l7 3v5.4c0 4.1-2.9 7-7 8.6-4.1-1.6-7-4.5-7-8.6V6.2z"/><path d="M9 12l2.2 2.2 4-4.2"/></svg>',
     mag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
     chevD: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
-    chevR: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>'
+    chevR: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+    coin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M8.8 8.6L12 12.2l3.2-3.6M12 12.2V17M9.2 13.3h5.6M9.2 15.5h5.6"/></svg>'
   };
-  function pct1(a, b) { return b ? (Math.round(a / b * 1000) / 10) : 0; }
   function rvCatCol(k) { const i = catIx(k); return i >= 0 ? pal[i] : '#8B95A1'; }
-  function rvCatNm(k) { return k ? esc(k) : '미분류'; }
 
   /* 먼저 확인할 내역(v3.39) — 미분류(대분류 없음) 지출만. 아니면 null */
   function rvCheckInfo(e) {
     if (!e || e.kind !== '지출' || e.m) return null;
     return { cls: 'mis', tag: '미분류', why: '대분류 없음 · ' + (e.by || ''), note: '분류를 정하면 늘어난 항목과 카테고리별 지출이 더 정확해져요' };
   }
-  /* 필요하거나 일시적인 지출 — 고정 생활비 · 병원/약국(실비 차감 반영) · 경조사·일회성 (겹치지 않게 한 곳에만) */
-  function rvNeedParts(ex) {
-    const isHosp = e => e.m === '건강/의료' && e.s === '병원/약국';
-    const hosp = ex.filter(isHosp);
-    const fixed = ex.filter(e => !isHosp(e) && e.fx && e.es);
-    const once = ex.filter(e => !isHosp(e) && !(e.fx && e.es) && (e.m === '경조사/선물/용돈' || e.s === '여가' || e.s === '여행'));
-    const subList = (list, lim) => {
-      const m = {};
-      list.forEach(e => { const k = e.s || '기타'; m[k] = (m[k] || 0) + e.a; });
-      const arr = Object.entries(m).sort((a, b) => b[1] - a[1]);
-      return arr.slice(0, lim).map(([k, v]) => k + ' ' + num(v)).join(' · ') + (arr.length > lim ? ' 외 ' + (arr.length - lim) + '개' : '');
+
+  /* ══════════════════ v3.40: 이번 달 소비 돌아보기 — ① 선택 지출 · ② 확 뛴 지출(소분류) · ③ 미분류 ══════════════════ */
+  const RV_MIN_DIFF = 20000; /* 증가액 하한 — 2만원 미만 소액 변동은 안 띄움 */
+  const RV_RATIO = 1.5;      /* 급증 기준 — 전월 대비 150% 이상 */
+  const RV_MAX = 4;          /* 확 뛴 지출 최대 표시 수 (증가액 내림차순) */
+  function rvPctTxt(x) { return '+' + Math.round(x.diff / x.prev * 100) + '%'; }
+  /* ② 확 뛴 지출 후보 — 고정비(fx=1)·미분류 제외, '대분류+소분류' 합계로 전월 비교.
+     양쪽 달 모두 같은 토글(내 돈만/지원금 포함) 기준의 expOf()를 쓴다. */
+  function rvSpikes(mo) {
+    const prevMo = prevMonthKey(mo);
+    const prevEx = expOf(prevMo);
+    const hasPrev = prevEx.length > 0;
+    const cur = {}, prev = {};
+    const add = (map, e) => {
+      if (e.fx || !e.m) return;
+      const sk = e.m + '\u0001' + subKey(e);
+      const o = map[sk] || (map[sk] = { m: e.m, s: subKey(e), sum: 0, n: 0, top: null });
+      o.sum += e.a; o.n += 1;
+      if (!o.top || e.a > o.top.a) o.top = e;
     };
-    let silbi = 0;
-    hosp.forEach(e => { const mm = String(e.memo || '').match(SB_MEMO_RE); if (mm) silbi += Number(mm[1].replace(/,/g, '')) || 0; });
-    const rows = [];
-    if (fixed.length) rows.push({ nm: '고정 생활비', sb: subList(fixed, 3), amt: sum(fixed.map(e => e.a)) });
-    if (hosp.length) {
-      const net = sum(hosp.map(e => e.a));
-      rows.push({ nm: '병원/약국', sb: silbi > 0 ? ('실비 차감 반영 · 결제 ' + num(net + silbi) + '원 중 ' + num(silbi) + '원 보상') : ('병원·약국 지출 ' + hosp.length + '건 · 실비 보상 없음'), amt: net });
-    }
-    if (once.length) rows.push({ nm: '경조사·일회성', sb: subList(once, 3), amt: sum(once.map(e => e.a)) });
-    return { rows: rows, total: sum(rows.map(r => r.amt)) };
+    expOf(mo).forEach(e => add(cur, e));
+    prevEx.forEach(e => add(prev, e));
+    const all = Object.keys(cur).map(k => {
+      const c = cur[k], p = prev[k];
+      const pv = p ? p.sum : 0;
+      const diff = c.sum - pv;
+      const ratio = pv > 0 ? c.sum / pv : 0;
+      return { m: c.m, s: c.s, cur: c.sum, prev: pv, diff: diff, ratio: ratio, isNew: pv === 0, n: c.n, top: c.top };
+    }).filter(x => x.diff >= RV_MIN_DIFF && (x.isNew || x.ratio >= RV_RATIO))
+      .sort((a, b) => b.diff - a.diff || b.cur - a.cur);
+    return { hasPrev: hasPrev, all: hasPrev ? all : [], shown: hasPrev ? all.slice(0, RV_MAX) : [] };
+  }
+  /* 보조 표기 — 신규는 '신규', 전월이 있으면 증가율 '+81%' (단일 중립 칩) */
+  function rvBadge(x) {
+    return '<span class="rvb">' + (x.isNew ? '신규' : rvPctTxt(x)) + '</span>';
+  }
+  function rvSpikeMeta(x) {
+    return esc(x.m) + ' · 지난달 ' + num(x.prev) + ' → ' + num(x.cur) + '원';
   }
 
   function renderReview() {
@@ -3977,71 +3975,63 @@ const SEED_RAW = [
     const isAll = vcAllMode();
     const vchExp = sum(ex.filter(isVoucher).map(e => e.a));
 
-    /* ① 지난달보다 늘어난 항목 — 보는 달 vs 직전 달, 대분류별 지출 합계 (양쪽 달 모두 같은 토글 기준) */
-    const prevMo = prevMonthKey(mo);
-    const prevEx = expOf(prevMo);
-    const curBy = {}, prevBy = {};
-    ex.forEach(e => { const k = e.m || ''; curBy[k] = (curBy[k] || 0) + e.a; });
-    prevEx.forEach(e => { const k = e.m || ''; prevBy[k] = (prevBy[k] || 0) + e.a; });
-    const incKeys = Object.keys(curBy).concat(Object.keys(prevBy).filter(k => !(k in curBy)));
-    const incAll = incKeys.map(k => ({ k: k, cur: curBy[k] || 0, prev: prevBy[k] || 0, diff: (curBy[k] || 0) - (prevBy[k] || 0) }))
-      .filter(x => x.diff > 0).sort((a, b) => b.diff - a.diff);
-    const hasPrev = prevEx.length > 0;
-    const incShow = hasPrev ? incAll.slice(0, 3) : [];
-    const incSum = sum(incShow.map(x => x.diff));
-    const incRow = (x, i) => {
-      const nm = rvCatNm(x.k);
-      const pc = x.prev > 0 ? ('+' + pct1(x.diff, x.prev) + '%') : '신규';
-      return '<button type="button" class="rvup" data-rvcat="' + esc(x.k) + '" aria-label="' + nm + ' 이번 달 내역 보기">'
-        + '<span class="u1"><span class="rk">' + (i + 1) + '</span><i class="dot" style="background:' + rvCatCol(x.k) + '"></i><span class="nm">' + nm + '</span>'
-        + '<span class="amt">+' + num(x.diff) + '<i>원</i></span><span class="chev">' + RV_SV.chevR + '</span></span>'
-        + '<span class="u2"><span class="mt">지난달 ' + num(x.prev) + ' → ' + num(x.cur) + '원</span><span class="pc">' + pc + '</span></span></button>';
-    };
-    const upHTML = incShow.map(incRow).join('');
-    const upEmpty = hasPrev ? '지난달보다 늘어난 항목이 없어요' : '비교할 지난달 기록이 없어요';
-    const upSub = !hasPrev ? '비교할 기록 없음' : (!incAll.length ? '늘어난 항목 없음' : ((incAll.length >= 3 ? 'Top 3' : incAll.length + '개') + ' · 합계 +' + num(incSum) + '원'));
-    const pkHTML = incShow.length
-      ? '<div class="rv-peek">' + incShow.map(x => '<div class="rv-pk up"><span class="k"><i style="background:' + rvCatCol(x.k) + '"></i>' + rvCatNm(x.k) + '</span><b>+' + num(x.diff) + '<i>원</i></b></div>').join('') + '</div>'
-      : '<div class="rvempty rv-peek-empty">' + upEmpty + '</div>';
+    /* ① 줄일 수 있는 돈 (선택 지출) — 선택 지출 전체 합계 + 상위 3개 대분류 요약 → 탭하면 선택 지출 전체 목록 시트 */
+    const optItems = ex.filter(e => !e.es);
+    const opt = sum(optItems.map(e => e.a));
+    const optPct = pct(opt, total);
+    const optBy = {};
+    optItems.forEach(e => { if (e.m) optBy[e.m] = (optBy[e.m] || 0) + e.a; });
+    const optTop = Object.entries(optBy).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    const optTopTxt = optTop.length ? optTop.map(([k, v]) => esc(k) + ' ' + shortWon(v)).join(' · ') : '';
+    const optRow = '<button type="button" class="rvcut" id="rvCutBtn" aria-haspopup="dialog" aria-label="줄일 수 있는 돈 선택 지출 ' + num(opt) + '원 내역 보기">'
+      + '<span class="c1"><span class="amt">' + num(opt) + '<i>원</i></span><span class="chev">' + RV_SV.chevR + '</span></span>'
+      + '<span class="c2">' + (optTopTxt || (total ? '선택 지출이 없어요' : '이 달 지출이 없어요')) + '</span>'
+      + '</button>';
 
-    /* ② 필요하거나 일시적인 지출 */
-    const need = rvNeedParts(ex);
-    const needPct = pct1(need.total, total);
-    const needRows = need.rows.map(r => '<div class="rvneed"><span class="b"><span class="nm">' + esc(r.nm) + '</span><span class="sb">' + esc(r.sb) + '</span></span><span class="amt">' + num(r.amt) + '원</span></div>').join('');
-    const needHTML = needRows || '<div class="rvempty">이번 달엔 필요하거나 일시적인 지출이 없어요</div>';
-    const needSub = total > 0 ? ('지출의 ' + needPct + '%') : '—';
-    const needFoot = '생활에 영향 없는 범위에서 점검해요';
+    /* ② 지난달보다 확 뛴 지출 — 소분류 기준(고정비·미분류 제외 · +2만원↑ & 전월 대비 150%↑ 또는 신규) */
+    const sp = rvSpikes(mo);
+    const spSum = sum(sp.shown.map(x => x.diff));
+    const spRow = (x, i) => '<button type="button" class="rvup rvsp" data-rvcat="' + esc(x.m) + '" data-rvsub="' + esc(x.s) + '" aria-label="' + esc(x.m + ' ' + x.s) + ' 이번 달 내역 보기">'
+      + '<span class="u1"><span class="rk">' + (i + 1) + '</span><i class="dot" style="background:' + rvCatCol(x.m) + '"></i><span class="nm">' + esc(x.s) + '</span>'
+      + '<span class="amt">+' + num(x.diff) + '<i>원</i></span><span class="chev">' + RV_SV.chevR + '</span></span>'
+      + '<span class="u2"><span class="mt">' + rvSpikeMeta(x) + '</span>' + rvBadge(x) + '</span></button>';
+    const spEmpty = !sp.hasPrev ? '비교할 지난달 기록이 없어요' : '지난달보다 크게 늘어난 소분류가 없어요';
+    const spSub = !sp.hasPrev ? '비교할 기록 없음' : (sp.shown.length ? ((sp.all.length > sp.shown.length ? 'Top ' + sp.shown.length : sp.shown.length + '개') + ' · 합계 +' + num(spSum) + '원') : '늘어난 항목 없음');
+
+    /* 접힘 — 확 뛴 지출 미니 타일 최대 3개 (증가액순) */
+    const tiles = sp.shown.slice(0, 3);
+    const pkHTML = tiles.length
+      ? '<div class="rv-peek">' + tiles.map(x => '<div class="rv-pk"><span class="k"><i style="background:' + rvCatCol(x.m) + '"></i><span class="tn">' + esc(x.s) + '</span>' + rvBadge(x) + '</span><b>+' + num(x.diff) + '<i>원</i></b></div>').join('') + '</div>'
+      : '<div class="rvempty rv-peek-empty">' + spEmpty + '</div>';
+    const peekCap = tiles.length ? '<div class="rv-peekcap">확 뛴 지출</div>' : '';
 
     /* ③ 먼저 확인할 내역(v3.39) — 미분류만. 지원금 포함 모드에선 미분류 지원금 결제도 포함 */
     const checks = ex.filter(e => rvCheckInfo(e)).sort((a, b) => b.a - a.a);
     const chkN = checks.length;
     const chkSum = sum(checks.map(e => e.a));
-    const chkRow = (cls, tag, nm, sm, a) => '<div class="rvchk"><span class="rtag ' + cls + '">' + tag + '</span><span class="b"><span class="nm">' + nm + '</span>' + (sm ? '<span class="sm">' + sm + '</span>' : '') + '</span><span class="amt">' + num(a) + '원</span></div>';
-    const chkHTML = checks.slice(0, 3).map(e => chkRow('mis', '미분류', esc(e.t), '', e.a)).join('');
+    const chkRow = (tag, nm, a) => '<div class="rvck"><span class="tag">' + tag + '</span><span class="nm">' + nm + '</span><span class="amt">' + num(a) + '원</span></div>';
+    const chkHTML = checks.slice(0, 3).map(e => chkRow('미분류', esc(e.t), e.a)).join('');
     const chkBody = chkHTML || '<div class="rvempty">이번 달 미분류 내역이 없어요</div>';
     const chkSub = chkN ? ('미분류 ' + chkN + '건 · ' + num(chkSum) + '원') : '미분류 0건';
 
     const modeChip = isAll ? '<span class="rv-mode">지원금 포함 기준</span>' : '';
-    const lead = (isAll && total > 0)
-      ? '총 생활비 ' + num(total) + '원(지원금 포함) 기준으로 지난달과 비교했어요.'
-      : '지난달보다 늘어난 항목과 미분류 내역을 정리했어요.';
     const foot = (isAll && vchExp > 0)
       ? '지원금 포함 기준 · 첫만남이용권 결제 ' + num(vchExp) + '원이 함께 계산돼요'
-      : '‘지출 구조’·‘줄일 수 있는 돈’과 같은 기록, 같은 기준으로 계산했어요';
+      : '‘지출 구조’와 같은 기록, 같은 기준으로 계산했어요';
     const open = !!state.rvOpen;
 
     return '<div class="block rv-block' + (open ? ' open' : '') + '" id="rvCard" data-mode="' + (isAll ? 'all' : 'own') + '" tabindex="0" aria-label="이번 달 소비 돌아보기">'
       + '<div class="rv-head"><span class="rv-ic">' + RV_SV.spark + '</span><b class="rv-title">이번 달 소비 돌아보기</b>' + modeChip
       + '<button type="button" class="rv-toggle" id="rvToggle" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="rvBody"><span id="rvTgTxt">' + (open ? '접기' : '펼치기') + '</span>' + RV_SV.chevD + '</button></div>'
-      + '<p class="rv-lead">' + lead + '</p>'
-      + pkHTML
+      + '<div class="rv-key"><span class="lb">줄일 수 있는 돈 <em>(선택 지출)</em></span><b>' + num(opt) + '<i>원</i></b></div>'
+      + peekCap + pkHTML
       + '<div class="rv-peekn">' + (chkN ? '미분류 <b>' + chkN + '건</b>' : '미분류 없음') + ' · 눌러서 펼치기</div>'
       + '<div class="rv-body" id="rvBody">'
-      + '<section class="rvp rvp-up"><div class="rvp-h"><span class="ic">' + RV_SV.bars + '</span><b>지난달보다 늘어난 항목</b><span class="sub">' + upSub + '</span></div>'
-      + (upHTML || '<div class="rvempty">' + upEmpty + '</div>') + '</section>'
-      + '<section class="rvp rvp-need"><div class="rvp-h"><span class="ic">' + RV_SV.shield + '</span><b>필요하거나 일시적인 지출</b><span class="sub">' + needSub + '</span></div>' + needHTML
-      + (need.rows.length ? '<p class="rvp-foot">' + needFoot + '</p>' : '') + '</section>'
-      + '<section class="rvp rvp-chk"><div class="rvp-h"><span class="ic">' + RV_SV.mag + '</span><b>먼저 확인할 내역</b><span class="sub">' + chkSub + '</span></div>' + chkBody
+      + '<section class="rvp"><div class="rvp-h"><span class="ic">' + RV_SV.coin + '</span><b>줄일 수 있는 돈 <em>(선택 지출)</em></b><span class="sub">' + (total ? '선택 지출 ' + optPct + '%' : '') + '</span></div>' + optRow + '</section>'
+      + '<section class="rvp"><div class="rvp-h"><span class="ic">' + RV_SV.bars + '</span><b>지난달보다 확 뛴 지출</b><span class="sub">' + spSub + '</span></div>'
+      + (sp.shown.length ? sp.shown.map(spRow).join('') : '<div class="rvempty">' + spEmpty + '</div>')
+      + '<p class="rvp-foot">소분류 기준 · 고정비 제외 · 2만 원 이상 크게 늘어난 항목</p></section>'
+      + '<section class="rvp"><div class="rvp-h"><span class="ic">' + RV_SV.mag + '</span><b>먼저 확인할 내역</b><span class="sub">' + chkSub + '</span></div>' + chkBody
       + (chkN ? '<button type="button" class="rvbtn" id="rvChkBtn">미분류 ' + chkN + '건 보기' + RV_SV.chevR + '</button>' : '') + '</section>'
       + '</div>'
       + '<p class="rv-foot">' + foot + '</p></div>';
@@ -4069,10 +4059,14 @@ const SEED_RAW = [
       if (ev.target !== card) return;
       if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); rvSetOpen(!state.rvOpen); }
     };
-    $$('.rvup', card).forEach(b => b.onclick = ev => {
+    /* ② 행 → 그 소분류의 이번 달 내역 드릴 시트 */
+    $$('.rvup.rvsp', card).forEach(b => b.onclick = ev => {
       ev.stopPropagation();
-      openCatSheet(b.dataset.rvcat || '', state.mo);
+      openCatSheet(b.dataset.rvcat || '', state.mo, b.dataset.rvsub || '');
     });
+    /* ① 카드 → 기존 선택 지출 전체 목록 시트 */
+    const cut = $('#rvCutBtn', card);
+    if (cut) cut.onclick = ev => { ev.stopPropagation(); openCutSheet(); };
     const cb = $('#rvChkBtn', card);
     if (cb) cb.onclick = ev => { ev.stopPropagation(); openCheckSheet(); };
   }
@@ -4085,10 +4079,6 @@ const SEED_RAW = [
     const variable = t.exp - fixed;
     const ess = sum(ex.filter(e => e.es).map(e => e.a));
     const opt = t.exp - ess;
-    const optTop = {};
-    ex.filter(e => !e.es).forEach(e => { optTop[e.m] = (optTop[e.m] || 0) + e.a; });
-    const tops = Object.entries(optTop).sort((a, b) => b[1] - a[1]).slice(0, 3)
-      .map(([k, v]) => (catIx(k) >= 0 ? CATS[catIx(k)].k : k) + ' ' + shortWon(v) + '원').join(' · ');
     const fP = pct(fixed, t.exp), eP = pct(ess, t.exp);
     const vP = t.exp ? 100 - fP : 0, oP = t.exp ? 100 - eP : 0;
     const seg = (c, w) => w > 0 ? '<i class="' + c + '" style="width:' + w + '%"></i>' : '';
@@ -4106,13 +4096,7 @@ const SEED_RAW = [
       + '<div class="s2b">'
       + box('고정비 · 변동비', fP, vP, '', seg('f', fP) + seg('v', vP), '고정', fixed, '변동', variable)
       + box('필수 · 선택', eP, oP, 'amb', seg('e', eP) + seg('o', oP), '필수', ess, '선택', opt)
-      + '</div></div>'
-      + '<button type="button" class="cutcard" id="cutcard" aria-haspopup="dialog" aria-label="줄일 수 있는 돈 ' + num(opt) + '원 내역 보기">'
-      + '<span class="cutTop"><span class="cl">줄일 수 있는 돈</span><b>' + num(opt) + '<i>원</i></b><span class="cutv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></span>'
-      + '<span class="cutSub">' + (opt
-          ? '선택 지출 ' + oP + '%' + (tops ? ' · ' + tops : '')
-          : (t.exp ? ml + '은 선택 지출이 없어요' : ml + ' 지출이 아직 없어요'))
-      + '</span></button>';
+      + '</div></div>';
   }
 
   const isCurMo = mo => mo === CUR_MO;
@@ -4820,9 +4804,6 @@ const SEED_RAW = [
     const vcSetBtn = $('#vcSetBtn', an);
     if (vcSetBtn) vcSetBtn.onclick = openVoucherSheet;
     setupMonthScroll();
-    /* v3.26: 줄일 수 있는 돈 박스 → 선택 지출 내역 시트 */
-    const cutBtn = $('#cutcard', an);
-    if (cutBtn) cutBtn.onclick = () => openCutSheet();
     $$('.segr button', an).forEach(b => { if (b.dataset.r) b.onclick = () => { state.range = Number(b.dataset.r); renderAnalysis(); }; });
     /* v3.8: 카테고리별 월 수입·지출 기간 선택 (3개월·6개월·1년·직접) */
     $$('.segr.crng button', an).forEach(b => b.onclick = () => {
@@ -5005,17 +4986,19 @@ const SEED_RAW = [
   }
   function openDrill(k, mo) { openInline(k, mo || state.mo); }
   /* v3.38: 이번 달 소비 돌아보기 Top 3 행 → 그 대분류의 그 달 내역 시트 */
-  function openCatSheet(k, mo) {
+  function openCatSheet(k, mo, sub) {
     state.drillK = k || '';
     state.drillMo = mo || state.mo;
+    state.drillSub = sub || '';
     drawDrill();
     showSheet('#drillSheet');
   }
   function drawDrill() {
     const k = state.drillK, mo = state.drillMo;
     const kd = k || '';
-    const disp = kd || '미분류';
-    const items = expOf(mo).filter(e => (e.m || '') === kd).sort((a, b) => b.d.localeCompare(a.d) || b.a - a.a);
+    const sub = state.drillSub || '';
+    const disp = (kd || '미분류') + (sub ? ' › ' + sub : '');
+    const items = expOf(mo).filter(e => (e.m || '') === kd && (!sub || subKey(e) === sub)).sort((a, b) => b.d.localeCompare(a.d) || b.a - a.a);
     const total = sum(items.map(e => e.a));
     $('#dBadgeWrap').innerHTML = (kd && catIx(kd) >= 0) ? badgeHTML(kd) : '<div class="badge" style="background:#EFF2F6;color:#5B6777">' + (kd ? '기타' : '미분류') + '</div>';
     $('#dTitle').textContent = disp + ' · ' + monthLabel(mo);
@@ -8080,7 +8063,7 @@ const SEED_RAW = [
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-    navigator.serviceWorker.register('sw.js?v=42').then(reg => {
+    navigator.serviceWorker.register('sw.js?v=43').then(reg => {
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;
         if (!w) return;
