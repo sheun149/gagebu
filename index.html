@@ -112,6 +112,8 @@
     box-shadow:0 1px 2px rgba(23,31,40,.05);
   }
   .qbar.on{border-color:var(--blue);box-shadow:0 2px 10px rgba(49,130,246,.12)}
+  /* v3.41: 위젯·단축어로 바로 들어왔을 때도 입력칸 강조(포커스 링)를 유지 */
+  .qbar:focus-within,.qbar.qhi{border-color:var(--blue);box-shadow:0 2px 10px rgba(49,130,246,.12)}
   .qbar input{flex:1;font-size:12.5px;font-weight:500;height:100%}
   .qbar input::placeholder{color:#AEB7C2;font-weight:400}
   .mchip{
@@ -2235,7 +2237,7 @@
 
       <div class="sgroup">
         <div class="gt">앱</div>
-        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.40</span></div>
+        <div class="srow"><span class="sl">버전</span><span class="sv" id="verText">v3.41</span></div>
         <div class="srow"><span class="sl">홈 화면</span><span class="sv" id="homeHint">Safari 공유 → 홈 화면에 추가</span></div>
         <div class="snote">앱은 오프라인에서도 열리고, 기록은 이 기기에 먼저 저장된 뒤 공유가 켜져 있으면 남편 폰과 맞춰집니다.</div>
       </div>
@@ -2567,7 +2569,7 @@ const SEED_RAW = [
   const V2_SYNC_KEY = 'woorijip-gagebu-v2-sync';
   const OLD_KEY = 'woorijip-gagebu-v1';
   const OLD_SYNC_KEY = 'woorijip-gagebu-sync';
-  const APP_VERSION = 'v3.40';
+  const APP_VERSION = 'v3.41';
   /* v3.20: 안드로이드 여부 — 권한 안내 문구·키보드 문구를 플랫폼에 맞게 */
   const ANDROID = /Android/i.test(navigator.userAgent || '');
   /* v3.31: iOS · 홈 화면 앱(standalone) 판별 — 공유 링크 붙여넣기 안내 · JSON 백업 공유 · 마이크 권한 문구 분기 */
@@ -6081,7 +6083,7 @@ const SEED_RAW = [
     qDirIn.addEventListener('blur', () => { qTyping = false; qRatePaint(); });
   }
 
-  q.addEventListener('input', () => { if (!q.value) st.typed = false; renderInput(); });
+  q.addEventListener('input', () => { const qb = $('#qbar'); if (qb) qb.classList.remove('qhi'); if (!q.value) st.typed = false; renderInput(); });
   /* v3.20: 안드로이드 키보드의 완료(↵)를 눌러도 바로 기록되게 (한글 조합 중에는 무시) */
   q.addEventListener('keydown', e => {
     if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
@@ -6122,6 +6124,7 @@ const SEED_RAW = [
     rememberHist(ne);
     saveStore();
     q.value = ''; st.typed = false; st.amount = 0; st.lp = false; st.lpAuto = false; st.lpMute = false;
+    { const qb = $('#qbar'); if (qb) qb.classList.remove('qhi'); }
     st.rate = LP_DEF; st.rateFromText = 0; st.sb = false;
     st.vch = false; st.vchAuto = false; st.vchMute = false; st.fcur = ''; st.famt = 0; st.frate = 0; st.fdate = ''; st.fxKey = '';
     const qsb = $('#qSilbi'); if (qsb) qsb.value = '';
@@ -8063,7 +8066,7 @@ const SEED_RAW = [
   function registerSW() {
     if (!('serviceWorker' in navigator)) return;
     if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-    navigator.serviceWorker.register('sw.js?v=43').then(reg => {
+    navigator.serviceWorker.register('sw.js?v=44').then(reg => {
       reg.addEventListener('updatefound', () => {
         const w = reg.installing;
         if (!w) return;
@@ -8202,6 +8205,40 @@ const SEED_RAW = [
     }, true);
   }
 
+  /* ══════════════════ v3.41: 위젯 · 단축어 바로 진입 (?quick=1 · ?q=…) ══════════════════ */
+  /*  · ?quick=1 → 기록 탭의 한 줄 입력칸을 화면 가운데로 올리고 포커스(강조 .qbar.qhi).
+      iOS Safari 는 사용자 제스처 없는 focus() 를 막을 수 있어 실패해도 조용히 넘어갑니다.
+      ?q=… → 입력칸에 값을 넣고 input 이벤트를 쏴서 기존 분류·미리보기(quickState)를 그대로 태움.
+      자동 저장하지 않음 — 사용자가 확인 후 등록/엔터를 눌러야 저장됩니다.
+      주소의 q·quick 은 1회만 적용하고 history.replaceState 로 정리(캐시 버전 v=44 는 유지). */
+  function applyQuickUrl() {
+    let sp;
+    try { sp = new URLSearchParams(location.search || ''); } catch (e) { return; }
+    const quick = sp.get('quick') === '1';
+    const hasQ = sp.has('q');
+    if (!quick && !hasQ) return;
+    try {
+      if (state.tab !== 'record') setTab('record');
+      if (hasQ) {
+        q.value = sp.get('q') || '';
+        q.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      const bar = $('#qbar');
+      if (bar) bar.classList.add('qhi');
+      const go = () => {
+        try { q.scrollIntoView({ block: 'center' }); } catch (e) { }
+        try { q.focus({ preventScroll: true }); } catch (e) { try { q.focus(); } catch (e2) { } }
+      };
+      go();
+      setTimeout(go, 80);
+    } catch (e) { }
+    try {
+      sp.delete('q'); sp.delete('quick');
+      const qs = sp.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + (location.hash || ''));
+    } catch (e) { }
+  }
+
   /* ══════════════════ 시작 ══════════════════ */
   function boot() {
     const local = loadLocal();
@@ -8227,6 +8264,7 @@ const SEED_RAW = [
     detectMigration();
     registerSW();
     setupKeyboard();
+    applyQuickUrl();
     if (SYNC.cfg.enabled) setTimeout(() => syncNow(false), gotHash ? 300 : 900);
     startPoll();
   }
